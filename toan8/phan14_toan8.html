@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Phượng Hoàng Lửa - Đại Thắng Cuối Kỳ I Toán 8</title>
+
+    <!-- MathJax 3 cho công thức toán học sắc nét -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' },
+            startup: { typeset: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-purple: #a855f7;
+            --neon-cyan: #00f0ff;
+            --neon-yellow: #ffea00;
+            --neon-orange: #ff5500;
+            --neon-green: #00ff66;
+            --bg: #090514;
+            --surface: #140d28;
+            --card-bg: #1e133d;
+            --border: rgba(255, 0, 127, 0.3);
+            --text-main: #f8fafc;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text-main); line-height: 1.6; padding: 15px; min-height: 100vh; }
+        .container { max-width: 920px; margin: 0 auto; }
+
+        /* HUD Thanh Trạng Thái Neon */
+        .hud-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            background: rgba(20, 13, 40, 0.95);
+            backdrop-filter: blur(14px);
+            border: 2px solid var(--neon-orange);
+            border-radius: 24px;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(255, 85, 0, 0.4);
+            margin-bottom: 25px;
+        }
+        .hud-item { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.95rem; }
+        .hud-val { color: var(--neon-yellow); font-size: 1.35rem; font-weight: 900; }
+        .mana-track { width: 140px; height: 14px; background: #090514; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); }
+        .mana-fill { height: 100%; transition: width 0.4s ease; background: linear-gradient(90deg, #ff5500, #ffea00); width: 0%; }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #ff007f 0%, #ff5500 50%, #7928ca 100%);
+            border-radius: 26px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 40px rgba(255, 85, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hero h1 { font-size: 2.05rem; font-weight: 900; margin-bottom: 6px; letter-spacing: 0.5px; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+        .hero p { color: #fef08a; font-size: 1.05rem; font-weight: 600; }
+
+        /* MINIGAME: PHƯỢNG HOÀNG LỬA TỐI THƯỢNG */
+        .phoenix-zone {
+            background: var(--surface);
+            border: 2px solid var(--neon-pink);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.25);
+            position: relative;
+        }
+        .phoenix-avatar {
+            font-size: 4.5rem;
+            display: inline-block;
+            margin: 10px 0;
+            transition: all 0.5s ease;
+            animation: phoenixFly 2.8s infinite ease-in-out;
+        }
+        @keyframes phoenixFly {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            50% { transform: translateY(-12px) scale(1.1) rotate(3deg); }
+        }
+        .phoenix-title { font-size: 1.35rem; font-weight: 900; color: var(--neon-yellow); margin-bottom: 6px; }
+        .phoenix-story { font-size: 0.95rem; color: #cbd5e1; max-width: 700px; margin: 0 auto; }
+
+        /* Khối Châm Ngôn Học Tập */
+        .quote-card {
+            background: linear-gradient(90deg, rgba(255,0,127,0.15), rgba(0,240,255,0.15));
+            border-left: 5px solid var(--neon-cyan);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            font-style: italic;
+            font-size: 0.98rem;
+            color: #38bdf8;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Khối Bí Kíp Ôn Tập Nhanh */
+        .cheat-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+        }
+        .cheat-title { font-size: 1.2rem; font-weight: 800; color: var(--neon-yellow); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        .cheat-box {
+            background: rgba(10, 5, 20, 0.7);
+            border-left: 4px solid var(--neon-pink);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+        }
+        .cheat-box.cyan { border-left-color: var(--neon-cyan); }
+        .cheat-box strong { color: #fff; display: block; margin-bottom: 5px; }
+
+        /* Khối Bài Tập */
+        .quest-box {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid var(--border);
+        }
+        .quest-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            transition: all 0.2s ease;
+        }
+        .quest-card:hover { border-color: var(--neon-yellow); transform: translateY(-2px); }
+        .quest-header { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+        .quest-badge {
+            background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink));
+            color: #fff;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            margin-right: 6px;
+            font-weight: 800;
+        }
+
+        .img-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 14px 0;
+            background: #090514;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px dashed rgba(255,255,255,0.2);
+        }
+
+        .ans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 600px) { .ans-grid { grid-template-columns: 1fr; } }
+
+        .btn-opt {
+            background: rgba(20, 13, 40, 0.85);
+            color: #e2e8f0;
+            border: 2px solid #3b2866;
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+        }
+        .btn-opt:hover { background: #372463; border-color: var(--neon-cyan); }
+        .btn-opt.correct { background: rgba(0, 255, 102, 0.25) !important; border-color: var(--neon-green) !important; color: #6ee7b7 !important; }
+        .btn-opt.wrong { background: rgba(255, 0, 127, 0.25) !important; border-color: var(--neon-pink) !important; color: #fca5a5 !important; }
+
+        .explain-box {
+            display: none;
+            margin-top: 12px;
+            background: #090514;
+            border-left: 4px solid var(--neon-yellow);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+            color: #fde047;
+        }
+
+        .math-fb { font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; color: #38bdf8; font-weight: 600; }
+        .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; padding: 0 4px; font-style: normal; }
+        .frac .num { border-bottom: 1.5px solid currentColor; padding-bottom: 1px; }
+        .frac .den { padding-top: 1px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HUD THANH TRẠNG THÁI NEON -->
+    <div class="hud-bar">
+        <div class="hud-item">
+            <span>🔥 NỘ KHÍ:</span>
+            <div class="mana-track">
+                <div class="mana-fill" id="mana-bar"></div>
+            </div>
+            <span id="score-val" class="hud-val">0/20</span>
+        </div>
+        <div class="hud-item">
+            <span id="rank-name" style="color: var(--neon-yellow); font-weight: 800;">🔥 Phượng Hoàng Cất Cánh</span>
+        </div>
+    </div>
+
+    <!-- BANNER -->
+    <div class="hero">
+        <h1>👑 ĐẠI THẮNG CUỐI KỲ I TOÁN 8</h1>
+        <p>Cùng Phượng Hoàng Lửa Chinh Phục 20 Tinh Thể Phép Thuật Cốt Lõi</p>
+    </div>
+
+    <!-- MINIGAME: TIẾP TỤC CÂU CHUYỆN PHƯỢNG HOÀNG LỬA -->
+    <div class="phoenix-zone">
+        <div class="phoenix-avatar" id="phoenix-avatar">🔥👑</div>
+        <div class="phoenix-title" id="phoenix-name">Phượng Hoàng Lửa Tối Thượng</div>
+        <div class="phoenix-story" id="phoenix-story">
+            <em>"Buổi trước Bảo Bảo đã giúp Phượng Hoàng thức tỉnh! Giờ là lúc hai thầy trò sải cánh vượt qua 4 ải lớn: Đa Thức, Hằng Đẳng Thức, Tứ Giác và Định Lí Thalès để gom trọn 20 Tinh Thể Phép Thuật đem về điểm 9+ Cuối Kỳ!"</em>
+        </div>
+    </div>
+
+    <!-- CÁC CÂU CHÂM NGÔN TOÁN HỌC TRUYỀN CẢM HƯỚNG -->
+    <div class="quote-card">
+        💡 <strong>Lời nhắn nhủ từ Trạm Trí Tuệ:</strong> 
+        <span id="quote-text">"Toán học không đòi hỏi con phải là người thông minh nhất ngay từ đầu, mà tôn vinh người kiên trì đi đến bước cuối cùng!"</span>
+    </div>
+
+    <!-- KHỐI BÍ KÍP TỔNG HỢP CUỐI KỲ I -->
+    <div class="cheat-card">
+        <div class="cheat-title">📖 4 BẢO BỐI CUỐI KỲ I BẢO BẢO CẦN NHỚ</div>
+        <div class="cheat-grid">
+            <div class="cheat-box">
+                <strong>⚡ 1. Đa Thức & 7 Hằng Đẳng Thức:</strong>
+                • $A^2 - B^2 = (A - B)(A + B)$<br>
+                • $A^3 - B^3 = (A - B)(A^2 + AB + B^2)$<br>
+                • Bỏ ngoặc dấu trừ: $-(a - b) = -a + b$
+            </div>
+            <div class="cheat-box cyan">
+                <strong>📐 2. Bộ Ba Công Thức Đoạn Thẳng:</strong>
+                • Thalès ($MN \parallel BC$): $\frac{AM}{AB} = \frac{AN}{AC}$<br>
+                • Đường trung bình: $MN = \frac{1}{2}BC \Leftrightarrow BC = 2 \cdot MN$<br>
+                • Đường phân giác: $\frac{DB}{DC} = \frac{AB}{AC}$
+            </div>
+        </div>
+    </div>
+
+    <!-- KHỐI 20 BÀI TẬP VỀ NHÀ -->
+    <div class="quest-box">
+        <div style="font-size: 1.25rem; font-weight: 900; color: #fff; margin-bottom: 16px;">
+            🎯 20 THỬ THÁCH THẦN THOẠI CUỐI KỲ I
+        </div>
+        <div id="quest-container"></div>
+    </div>
+
+</div>
+
+<script>
+// TẠO ÂM THANH BẰNG WEB AUDIO API
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playAudio(type) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'correct') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+        osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+    } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(110, audioCtx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.25);
+    } else if (type === 'ultimate') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(554.37, audioCtx.currentTime + 0.1);
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.2);
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.8);
+    }
+}
+
+// BỘ CHUYỂN ĐỔI TOÁN HỌC DỰ PHÒNG OFFLINE (KHÔNG BAO GIỜ LỖI HIỂN THỊ)
+function parseMath(str) {
+    return str.replace(/\$([^$]+)\$/g, function(m, f) {
+        let r = f.replace(/\\Delta\s*([A-Za-z]+)/g, 'Δ$1')
+                 .replace(/\\parallel/g, '//')
+                 .replace(/\\text\{\s*cm\s*\}/g, ' cm')
+                 .replace(/\\text\{\s*m\s*\}/g, ' m')
+                 .replace(/\\cdot/g, '·')
+                 .replace(/\\Rightarrow/g, '⇒')
+                 .replace(/\^2/g, '²')
+                 .replace(/\^3/g, '³')
+                 .replace(/\^\circ/g, '°');
+        r = r.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+        return '<span class="math-fb">' + r + '</span>';
+    });
+}
+
+// 20 CÂU HỎI TỔNG HỢP CUỐI KỲ I KÈM HÌNH VECTOR SVG RÕ NÉT
+const hwList = [
+    // 10 câu Đại số tổng hợp
+    { q: "Thu gọn đa thức $C = 2x^2y - xy + 3 - 2x^2y + xy$. Đa thức thu gọn có bậc là:", a: ["$0$", "$1$", "$2$", "$3$"], c: 0, exp: "$C = (2x^2y - 2x^2y) + (-xy + xy) + 3 = 3$. Đa thức là số khác 0 nên có bậc 0." },
+    { q: "Rút gọn biểu thức $A = 3x(x - 2) - (3x^2 - 5x + 4)$ ta được:", a: ["$-x - 4$", "$-x + 4$", "$x - 4$", "$-11x - 4$"], c: 0, exp: "$3x^2 - 6x - 3x^2 + 5x - 4 = -x - 4$." },
+    { q: "Khai triển hằng đẳng thức $x^3 - 27$ thành tích ta được:", a: ["$(x - 3)(x^2 + 3x + 9)$", "$(x - 3)(x^2 - 3x + 9)$", "$(x + 3)(x^2 - 3x + 9)$", "$(x - 3)^3$"], c: 0, exp: "$x^3 - 3^3 = (x - 3)(x^2 + 3x + 9)$." },
+    { q: "Rút gọn biểu thức $P = (x + 2)^2 - (x - 2)^2$ ta được:", a: ["$8x$", "$4x$", "$2x^2 + 8$", "$0$"], c: 0, exp: "$(x^2 + 4x + 4) - (x^2 - 4x + 4) = 8x$." },
+    { q: "Phân tích đa thức $3x^2 - 12x$ thành nhân tử:", a: ["$3x(x - 4)$", "$3x(x + 4)$", "$3(x^2 - 4)$", "$x(3x - 12)$"], c: 0, exp: "Đặt nhân tử chung $3x$: $3x(x - 4)$." },
+    { q: "Phân tích đa thức $x^2 - 9y^2$ thành nhân tử:", a: ["$(x - 3y)(x + 3y)$", "$(x - 9y)(x + 9y)$", "$(x - 3y)^2$", "$(x + 3y)^2$"], c: 0, exp: "$x^2 - (3y)^2 = (x - 3y)(x + 3y)$." },
+    { q: "Phân tích đa thức nhóm 3-1: $x^2 - 6x + 9 - y^2$ thành nhân tử:", a: ["$(x - 3 - y)(x - 3 + y)$", "$(x - 3 - y)^2$", "$(x + 3 - y)(x + 3 + y)$", "$(x - 9 - y)(x + 9 + y)$"], c: 0, exp: "$(x - 3)^2 - y^2 = (x - 3 - y)(x - 3 + y)$." },
+    { q: "Tìm $x$, biết: $(x - 5)(2x + 6) = 0$:", a: ["$x = 5$ hoặc $x = -3$", "$x = 5$ hoặc $x = 3$", "$x = -5$ hoặc $x = -3$", "$x = 5$"], c: 0, exp: "$x - 5 = 0 \\Rightarrow x = 5$; $2x + 6 = 0 \\Rightarrow x = -3$." },
+    { q: "Rút gọn phân thức đại số: $\\frac{x^2 - 9}{x - 3}$ ta được:", a: ["$x + 3$", "$x - 3$", "$3$", "$1$"], c: 0, exp: "$\\frac{(x - 3)(x + 3)}{x - 3} = x + 3$." },
+    { q: "Dữ liệu nào sau đây là số liệu rời rạc?", a: ["Số học sinh trong lớp", "Chiều cao học sinh", "Cân nặng học sinh", "Nhiệt độ trong ngày"], c: 0, exp: "Số học sinh là số nguyên đếm được (số liệu rời rạc)." },
+
+    // 10 câu Hình học tổng hợp
+    { q: "Tổng 4 góc trong một tứ giác bất kì luôn bằng:", a: ["$360^\\circ$", "$180^\\circ$", "$90^\\circ$", "$720^\\circ$"], c: 0, exp: "Định lí: Tổng bốn góc của một tứ giác luôn bằng $360^\\circ$." },
+    { q: "Hình thang cân có hai góc kề đáy lớn bằng $70^\\circ$. Hai góc kề đáy nhỏ bằng:", a: ["$110^\\circ$ và $110^\\circ$", "$70^\\circ$ và $70^\\circ$", "$90^\\circ$ và $90^\\circ$", "$120^\\circ$ và $120^\\circ$"], c: 0, exp: "Góc đáy nhỏ $= 180^\\circ - 70^\\circ = 110^\\circ$." },
+    { q: "Tứ giác có hai đường chéo cắt nhau tại trung điểm của mỗi đường là hình gì?", a: ["Hình bình hành", "Hình thang cân", "Hình chữ nhật", "Hình thoi"], c: 0, exp: "Dấu hiệu nhận biết hình bình hành." },
+    { q: "Hình bình hành có hai cạnh kề bằng nhau là hình gì?", a: ["Hình thoi", "Hình chữ nhật", "Hình vuông", "Hình thang cân"], c: 0, exp: "Dấu hiệu nhận biết hình thoi." },
+    { q: "Hình chữ nhật có hai đường chéo vuông góc với nhau là hình gì?", a: ["Hình vuông", "Hình thoi", "Hình bình hành", "Hình thang"], c: 0, exp: "Hình chữ nhật có 2 đường chéo vuông góc là hình vuông." },
+    { 
+        q: "Cho $\\Delta ABC$ có $MN \\parallel BC$. Biết $AM = 2\\text{ cm}, MB = 4\\text{ cm}, AN = 3\\text{ cm}$. Đoạn $NC$ dài:", 
+        svg: `<svg width="220" height="120" viewBox="0 0 220 120">
+                <polygon points="110,15 30,105 190,105" fill="none" stroke="#00f0ff" stroke-width="2.5"/>
+                <line x1="70" y1="60" x2="150" y2="60" stroke="#ff007f" stroke-width="2.5"/>
+                <text x="105" y="12" fill="#fff">A</text>
+                <text x="18" y="112" fill="#fff">B</text>
+                <text x="195" y="112" fill="#fff">C</text>
+                <text x="50" y="58" fill="#ff007f">M</text>
+                <text x="156" y="58" fill="#ff007f">N</text>
+                <text x="45" y="38" fill="#ffea00" font-size="12">2 cm</text>
+                <text x="25" y="85" fill="#ffea00" font-size="12">4 cm</text>
+                <text x="135" y="38" fill="#ffea00" font-size="12">3 cm</text>
+                <text x="165" y="85" fill="#ff007f" font-size="13" font-weight="bold">x = ?</text>
+              </svg>`,
+        a: ["$6\\text{ cm}$", "$5\\text{ cm}$", "$8\\text{ cm}$", "$4\\text{ cm}$"], 
+        c: 0, 
+        exp: "$\\frac{2}{4} = \\frac{3}{NC} \\Rightarrow NC = \\frac{4 \\cdot 3}{2} = 6\\text{ cm}$." 
+    },
+    { q: "Cho $\\Delta ABC$ có $BC = 20\\text{ cm}$. Gọi $M, N$ là trung điểm của $AB, AC$. Độ dài $MN$ là:", a: ["$10\\text{ cm}$", "$40\\text{ cm}$", "$5\\text{ cm}$", "$20\\text{ cm}$"], c: 0, exp: "$MN = \\frac{BC}{2} = \\frac{20}{2} = 10\\text{ cm}$." },
+    { q: "Cho $\\Delta ABC$ vuông tại $A$ có cạnh huyền $BC = 16\\text{ cm}$. Đường trung tuyến $AM$ dài bao nhiêu?", a: ["$8\\text{ cm}$", "$16\\text{ cm}$", "$32\\text{ cm}$", "$4\\text{ cm}$"], c: 0, exp: "Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền: $16 : 2 = 8\\text{ cm}$." },
+    { 
+        q: "Cho $\\Delta ABC$ có $AD$ là phân giác góc $A$. Biết $AB = 4\\text{ cm}, AC = 6\\text{ cm}, BD = 3\\text{ cm}$. Đoạn $DC$ dài:", 
+        svg: `<svg width="220" height="120" viewBox="0 0 220 120">
+                <polygon points="100,15 30,105 190,105" fill="none" stroke="#00f0ff" stroke-width="2.5"/>
+                <line x1="100" y1="15" x2="110" y2="105" stroke="#ff5500" stroke-width="2.5"/>
+                <text x="95" y="12" fill="#fff">A</text>
+                <text x="18" y="112" fill="#fff">B</text>
+                <text x="195" y="112" fill="#fff">C</text>
+                <text x="108" y="118" fill="#ff5500">D</text>
+                <text x="50" y="55" fill="#ffea00" font-size="12">4 cm</text>
+                <text x="150" y="55" fill="#ffea00" font-size="12">6 cm</text>
+                <text x="60" y="115" fill="#00f0ff" font-size="12">3 cm</text>
+                <text x="145" y="115" fill="#ff5500" font-size="13" font-weight="bold">x = ?</text>
+              </svg>`,
+        a: ["$4,5\\text{ cm}$", "$4\\text{ cm}$", "$5\\text{ cm}$", "$6\\text{ cm}$"], 
+        c: 0, 
+        exp: "$\\frac{3}{x} = \\frac{4}{6} \\Rightarrow x = \\frac{3 \\cdot 6}{4} = 4,5\\text{ cm}$." 
+    },
+    { q: "Cho $\\Delta ABC$ có phân giác $AD$. Biết $AB = 3\\text{ cm}, AC = 5\\text{ cm}$. Tỉ số diện tích $\\frac{S_{\\Delta ABD}}{S_{\\Delta ACD}}$ là:", a: ["$\\frac{3}{5}$", "$\\frac{5}{3}$", "$\\frac{3}{8}$", "$\\frac{1}{2}$"], c: 0, exp: "Tỉ số diện tích hai tam giác con bằng tỉ số hai cạnh bên: $\\frac{AB}{AC} = \\frac{3}{5}$." }
+];
+
+// CÁC CÂU CHÂM NGÔN TOÁN HỌC TRUYỀN CẢM HƯỚNG
+const mathQuotes = [
+    "Toán học không đòi hỏi con phải là người thông minh nhất, mà tôn vinh người kiên trì đi đến bước cuối cùng!",
+    "Mỗi lần con dừng lại 3 giây để kiểm tra dấu âm là con đang tiến thêm một bước đến danh hiệu Cao Thủ!",
+    "Người thành công không bao giờ sợ làm sai; họ chỉ học từ lỗi sai và giải bài tập một cách chính xác hơn!",
+    "Bộ óc của con giống như một cơ bắp, càng rèn luyện nhiều bài toán thì con sẽ càng thông minh và sắc bén!"
+];
+
+// RENDER DANH SÁCH BÀI TẬP
+function renderCards() {
+    const box = document.getElementById('quest-container');
+    let html = '';
+    hwList.forEach((item, idx) => {
+        const opts = item.a.map((txt, i) => ({ txt, isC: i === item.c }));
+        opts.sort(() => Math.random() - 0.5);
+
+        html += `
+        <div class="quest-card" id="card-${idx}">
+            <div class="quest-header">
+                <span class="quest-badge">Thử thách ${idx + 1}</span> ${item.q}
+            </div>
+            ${item.svg ? `<div class="img-wrap">${item.svg}</div>` : ''}
+            <div class="ans-grid">
+                ${opts.map(o => `
+                    <button class="btn-opt" onclick="pickAns(${idx}, ${o.isC}, this)">${o.txt}</button>
+                `).join('')}
+            </div>
+            <div class="explain-box" id="exp-${idx}">
+                💡 <strong>Bí kíp chiến thắng:</strong> ${item.exp}
+            </div>
+        </div>
+        `;
+    });
+    box.innerHTML = html;
+    applyMath();
+}
+
+function applyMath() {
+    if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise().catch(() => offlineMath());
+    } else {
+        setTimeout(offlineMath, 400);
+    }
+}
+
+function offlineMath() {
+    document.querySelectorAll('.quest-header, .btn-opt, .explain-box, .cheat-box').forEach(el => {
+        if (el.innerHTML.includes('$')) el.innerHTML = parseMath(el.innerHTML);
+    });
+}
+
+let score = 0;
+const answered = {};
+
+function pickAns(idx, isCorrect, btn) {
+    if (answered[idx]) return;
+    answered[idx] = true;
+
+    const parent = document.getElementById(`card-${idx}`);
+    const exp = document.getElementById(`exp-${idx}`);
+    const btns = parent.querySelectorAll('.btn-opt');
+
+    if (isCorrect) {
+        btn.classList.add('correct');
+        score++;
+        playAudio('correct');
+    } else {
+        btn.classList.add('wrong');
+        playAudio('wrong');
+        btns.forEach(b => {
+            if (b.innerText.trim() === hwList[idx].a[hwList[idx].c].trim() ||
+                b.innerHTML.includes(hwList[idx].a[hwList[idx].c])) {
+                b.classList.add('correct');
+            }
+        });
+    }
+
+    exp.style.display = 'block';
+    if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([exp]);
+    } else {
+        exp.innerHTML = parseMath(exp.innerHTML);
+    }
+
+    // Cập nhật điểm & thanh nộ khí
+    document.getElementById('score-val').innerText = `${score}/20`;
+    document.getElementById('mana-bar').style.width = `${(score / 20) * 100}%`;
+
+    // Thay đổi câu châm ngôn ngẫu nhiên
+    if (score % 4 === 0) {
+        document.getElementById('quote-text').innerText = mathQuotes[Math.floor(Math.random() * mathQuotes.length)];
+    }
+
+    // Cập nhật cấp độ Phượng Hoàng
+    checkPhoenixPower(score);
+}
+
+function checkPhoenixPower(s) {
+    const avatar = document.getElementById('phoenix-avatar');
+    const name = document.getElementById('phoenix-name');
+    const story = document.getElementById('phoenix-story');
+    const rank = document.getElementById('rank-name');
+
+    if (s >= 20) {
+        avatar.innerText = "🔥👑✨";
+        name.innerText = "PHƯỢNG HOÀNG LỬA TỐI THƯỢNG - ĐẠI THÀNH CÔNG!";
+        story.innerHTML = "🎉 <strong>XUẤT SẮC BẢO BẢO ƠI!</strong> Con đã gom trọn 20 Tinh Thể Phép Thuật, mở toang Cánh Cổng Đại Thắng Cuối Kỳ I Toán 8! Thầy và mẹ vô cùng tự hào về con!";
+        rank.innerText = "👑 ĐẠI THẮNG CUỐI KỲ I";
+        rank.style.color = "#00ff66";
+        playAudio('ultimate');
+    } else if (s >= 15) {
+        avatar.innerText = "🔥🦅";
+        name.innerText = "Phượng Hoàng Vỗ Cánh Sấm Sét";
+        story.innerText = "Tuyệt vời! Con đã hoàn thành 15/20 câu! Đôi cánh lửa đã bừng sáng rực rỡ, chỉ còn 5 câu nữa thôi!";
+        rank.innerText = "⚡ Chiến Tướng Toán 8";
+        rank.style.color = "#ffea00";
+    } else if (s >= 10) {
+        avatar.innerText = "🔥🐣";
+        name.innerText = "Phượng Hoàng Lửa Tiến Hóa Cấp 2";
+        story.innerText = "Đã đạt mốc 10/20 câu! Tinh thần và năng lượng học tập của con đang ở mức cực kỳ mạnh mẽ!";
+        rank.innerText = "⚔️ Hiệp Sĩ Nỗ Lực";
+        rank.style.color = "#00f0ff";
+    }
+}
+
+window.onload = renderCards;
+</script>
+
+</body>
+</html>
