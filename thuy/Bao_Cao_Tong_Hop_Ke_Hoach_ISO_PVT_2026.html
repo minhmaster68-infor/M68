@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kế hoạch &amp; Tổng hợp Đánh giá Bộ Hồ sơ ISO Phòng Vật tư (Chốt ký 30/12/2026)</title>
+<style>
+  :root {
+    --navy: #0f296b;
+    --blue: #0284c7;
+    --teal: #0d9488;
+    --purple: #7c3aed;
+    --orange: #ea580c;
+    --red: #dc2626;
+    --green: #059669;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Sticky Top Action Bar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(15, 41, 107, 0.96);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .toolbar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .toolbar-nav a {
+    color: #e0f2fe;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+  }
+  .toolbar-nav a:hover { background: rgba(255,255,255,0.22); }
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: .95; }
+  .btn-pdf {
+    background: linear-gradient(135deg, #f97316, #dc2626);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45);
+  }
+  .btn-sec {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 22px auto;
+    padding: 0 18px 40px;
+  }
+
+  /* Hero Banner */
+  .hero {
+    background: linear-gradient(135deg, #0f296b 0%, #0369a1 55%, #0d9488 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 25px rgba(15, 41, 107, 0.22);
+    margin-bottom: 22px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .hero-brand {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .hero h1 {
+    margin: 6px 0 8px;
+    font-size: 24px;
+    line-height: 1.3;
+  }
+  .hero p {
+    margin: 0;
+    color: #e0f2fe;
+    font-size: 14px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+  }
+  .kpi-val { font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .kpi-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+  /* Sections */
+  .section {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  }
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    font-size: 18px;
+    color: var(--navy);
+  }
+  .sec-num {
+    background: var(--navy);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  /* Quote cards */
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .quote-card {
+    background: #f0f9ff;
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .quote-meta { font-size: 12.5px; color: #0369a1; margin-bottom: 8px; }
+  .time-pill {
+    background: #bae6fd;
+    color: #0c4a6e;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+  .quote-card blockquote {
+    margin: 0 0 8px;
+    font-style: italic;
+    color: #0f172a;
+    background: #fff;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px dashed #7dd3fc;
+  }
+  .quote-goal { font-size: 13px; color: #0f172a; }
+
+  /* SVG Containers */
+  .svg-wrap {
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+  .iso-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 9px 10px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #0f296b;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .tc { text-align: center; }
+
+  /* Badges & Tags */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge-crit { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .badge-high { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+  .badge-med  { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+  .badge-ok   { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .badge-gray { background: #e2e8f0; color: #475569; }
+  .tag-group {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .file-title { font-weight: 700; color: #0f172a; font-size: 13.5px; }
+  .file-loc { font-size: 12px; color: #475569; margin-top: 4px; }
+  .cite-box {
+    background: #fefce8;
+    border-left: 3px solid #eab308;
+    padding: 5px 8px;
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    color: #713f12;
+    margin-bottom: 6px;
+    border-radius: 4px;
+  }
+  .problem-txt { color: #991b1b; font-size: 12.5px; }
+  .fix-txt { color: #065f46; font-size: 12.5px; font-weight: 500; }
+  .text-warn { color: #b45309; font-weight: 700; }
+  .text-muted { color: #64748b; }
+
+  /* Filter Bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .filter-bar input, .filter-bar select {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  /* Roadmap Grid */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .phase-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .phase-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .phase-tag {
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .phase-date { font-weight: 700; font-size: 12.5px; color: #334155; }
+  .phase-card h4 { margin: 4px 0 8px; color: #0f172a; font-size: 15px; }
+  .phase-card ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .phase-card li { margin-bottom: 5px; }
+
+  /* Collapsible details */
+  details {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    background: #fcfcfd;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 14.5px;
+  }
+  .code-pill {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #0f172a;
+  }
+
+  /* Checklist */
+  .chk-list { list-style: none; padding: 0; margin: 0; }
+  .chk-list li {
+    padding: 8px 10px;
+    border-bottom: 1px dashed #e2e8f0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .chk-list input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
+    accent-color: var(--green);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .quote-grid, .roadmap-grid { grid-template-columns: 1fr; }
+  }
+
+  /* PRINT TO PDF OPTIMIZATION */
+  @page {
+    size: A4 portrait;
+    margin: 11mm 10mm;
+  }
+  @media print {
+    body { background: #fff !important; font-size: 11px; }
+    .no-print, .toolbar, .filter-bar { display: none !important; }
+    .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    .section, .hero, .kpi-card, .phase-card, .quote-card, details {
+      box-shadow: none !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    tr, .svg-wrap {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .section { padding: 14px 16px; margin-bottom: 14px; }
+    .hero { padding: 18px 20px; margin-bottom: 14px; }
+    .kpi-grid { gap: 8px; margin-bottom: 14px; }
+    table { font-size: 11px; }
+    th, td { padding: 6px 7px; }
+    .page-break { page-break-before: always; break-before: page; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Thanh công cụ cố định -->
+<div class="toolbar no-print">
+  <div class="toolbar-nav">
+    <strong>📘 ISO P.VT 2026–2027</strong>
+    <a href="#sec1">1. Chỉ đạo &amp; Kiểm đếm</a>
+    <a href="#sec2">2. Sơ đồ &amp; Lỗi chi tiết</a>
+    <a href="#sec3">3. Lộ trình 30/12</a>
+    <a href="#sec4">4. Bản dựng sẵn sàng</a>
+    <a href="#sec5">5. Nghiệm thu</a>
+  </div>
+  <div class="toolbar-actions">
+    <button class="btn btn-sec" onclick="toggleAllDetails(true)">📂 Mở hết mục</button>
+    <button class="btn btn-sec" onclick="toggleAllDetails(false)">📁 Thu gọn</button>
+    <button class="btn btn-pdf" onclick="exportToPDF()">🖨️ Xuất bản PDF / In ấn (A4)</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- HERO BANNER -->
+  <div class="hero">
+    <div class="hero-top">
+      <span class="hero-brand">CÔNG TY TNHH MTV ĐÓNG TÀU NAM TRIỆU (SBIC - NASICO) • PHÒNG VẬT TƯ</span>
+      <span class="hero-brand">⏰ CHỐT KÝ ĐỒNG LOẠT: 30/12/2026</span>
+    </div>
+    <h1>BÁO CÁO TỔNG HỢP ĐÁNH GIÁ &amp; KẾ HOẠCH THỰC HIỆN BỘ HỒ SƠ ISO</h1>
+    <p>
+      Tích hợp Lưu đồ cấp phát &amp; Biểu mẫu Kho IHC vào Quy trình QT-VT-04 • Rà soát đồng bộ QT-VT-01..05, NV-VT, BM-ĐDLĐ-01-01
+      • Hoàn thiện Bộ 6 Biểu mẫu cuối năm 2026 &amp; Kế hoạch 2027 • Xuất bản lúc: <strong>12/12/2026 16:54</strong>
+    </p>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--navy);">15+</div>
+      <div class="kpi-lbl">Tài liệu &amp; Biểu mẫu được kiểm định toàn diện</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--red);">10 nhóm</div>
+      <div class="kpi-lbl">Vấn đề lỗi font, sai mã, thiếu công thức &amp; quy trình</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--green);">6 hồ sơ</div>
+      <div class="kpi-lbl">Biểu mẫu cuối năm đồng bộ ngày ký 30/12/2026</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--orange);">11/15</div>
+      <div class="kpi-lbl">File khớp trực tiếp tại thư mục quét (32 file)</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: TRÍCH DẪN CHỈ ĐẠO & KIỂM KÊ THƯ MỤC -->
+  <div class="section" id="sec1">
+    <h2 class="sec-title"><span class="sec-num">1</span> Trích dẫn Chỉ đạo Lãnh đạo &amp; Kết quả Thu thập Dữ liệu Thực tế</h2>
+    <div class="quote-grid">
+      
+        <div class="quote-card">
+          <div class="quote-meta">
+            <strong>👤 Lãnh đạo Phòng Vật tư (Ban Lãnh đạo P.VT)</strong> → <span>@Dinhthuthuymaster</span>
+            <span class="time-pill">🕒 14:01</span>
+          </div>
+          <blockquote>“E nghiên cứu sửa đổi hộ a bộ quy trình ISO của Phòng và bổ sung thêm Lưu đồ cấp phát, biểu mẫu phần Lĩnh hàng kho IHC vào quy trình bảo quản tài sản khách hàng...”</blockquote>
+          <div class="quote-goal">🎯 <strong>Mục tiêu thực hiện:</strong> Sửa đổi toàn bộ QT-VT-01..05, NV-VT, BM-ĐDLĐ-01-01; tích hợp quy trình &amp; biểu mẫu Kho IHC vào QT-VT-04.</div>
+        </div>
+        
+        <div class="quote-card">
+          <div class="quote-meta">
+            <strong>👤 Tư Anh Tú Vật (Phạm Công Tú)</strong> → <span>@Dinhthuthuymaster</span>
+            <span class="time-pill">🕒 14:05 (Kèm file Các BM ISO cuối năm.rar)</span>
+          </div>
+          <blockquote>“Đây là phần cuối năm, Tất cả e để ngày 30/12/2026 ký 1 lần cho xong”</blockquote>
+          <div class="quote-goal">🎯 <strong>Mục tiêu thực hiện:</strong> Hoàn thiện 6 biểu mẫu báo cáo năm 2026 &amp; kế hoạch/đánh giá năm 2027, thống nhất ngày ký 30/12/2026.</div>
+        </div>
+        
+    </div>
+
+    <div style="margin-top:16px;">
+      <details open>
+        <summary>📂 Kết quả Quét &amp; Kiểm tra Tự động tại thư mục: <span class="code-pill">F:\thuy_halong\thuy\phong_vat_tu</span></summary>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;" class="tc">STT</th>
+              <th style="width:95px;">Nhóm</th>
+              <th>Tên file thực tế / Mô tả</th>
+              <th style="width:130px;" class="tc">Trạng thái</th>
+              <th style="width:120px;" class="tc">Dung lượng / Sửa</th>
+              <th>Ghi chú kiểm tra tự động</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="tc">1</td>
+          <td><span class="tag-group">Kho IHC</span></td>
+          <td><strong>LƯU ĐỒ CẤP PHÁT VẬT TƯ.docx</strong><br><small>Lưu đồ kho IHC (tích hợp vào QT-VT-04)</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">76.5 KB<br><small>12/12/2026 16:21</small></td>
+          <td class="text-warn">Sai tên phòng QKDASX</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">2</td>
+          <td><span class="tag-group">Kho IHC</span></td>
+          <td><strong>Chưa đặt trong thư mục quét</strong><br><small>Biên bản bàn giao kho IHC (BM-VT-04-02)</small></td>
+          <td class="tc"><span class="badge badge-gray">Chưa có trong thư mục quét</span></td>
+          <td class="tc">0 KB<br><small>—</small></td>
+          <td class="text-muted">Đánh giá theo hồ sơ gốc đã cung cấp</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">3</td>
+          <td><span class="tag-group">Quy trình</span></td>
+          <td><strong>5. QT-VT-04 Quy trinh nhap xuat quan ly tai san cua khac hang 01.07.2021.DOC</strong><br><small>QT nhập, xuất, quản lý tài sản khách hàng</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">96.0 KB<br><small>13/03/2025 10:39</small></td>
+          <td class="text-muted">Đã kiểm tra cơ bản</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">4</td>
+          <td><span class="tag-group">Quy trình</span></td>
+          <td><strong>2. QT-VT-01 Quy trinh mua hang va danh gia nha cung ung (sủa 25.05.2022).doc</strong><br><small>QT mua hàng và đánh giá nhà cung ứng</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">122.5 KB<br><small>01/08/2024 09:28</small></td>
+          <td class="text-muted">Đã kiểm tra cơ bản</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">5</td>
+          <td><span class="tag-group">Quy trình</span></td>
+          <td><strong>3. QT-VT-02 Quy trinh xuat nhap vat tu va quan ly kho 01.07.2021.doc</strong><br><small>QT xuất nhập vật tư và quản lý kho</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">113.0 KB<br><small>13/03/2025 10:28</small></td>
+          <td class="text-muted">Đã kiểm tra cơ bản</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">6</td>
+          <td><span class="tag-group">Quy trình</span></td>
+          <td><strong>4. QT-VT-03 Quy trinh dieu dong hang hoa 01.07.2021.DOC</strong><br><small>QT điều động hàng hóa</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">104.5 KB<br><small>13/03/2025 10:30</small></td>
+          <td class="text-muted">Đã kiểm tra cơ bản</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">7</td>
+          <td><span class="tag-group">Quy trình</span></td>
+          <td><strong>6. QT-VT-05 Quy trinh nhap khau VT TB 01.07.2021.DOC</strong><br><small>QT nhập khẩu vật tư thiết bị</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">99.5 KB<br><small>13/03/2025 10:40</small></td>
+          <td class="text-muted">Đã kiểm tra cơ bản</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">8</td>
+          <td><span class="tag-group">Quy trình</span></td>
+          <td><strong>1. NV-VT-01- Bản mô tả NV P.VT.DOC</strong><br><small>Bản mô tả công việc Phòng Vật tư</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">88.0 KB<br><small>01/08/2024 09:27</small></td>
+          <td class="text-muted">Đã kiểm tra cơ bản</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">9</td>
+          <td><span class="tag-group">Danh mục</span></td>
+          <td><strong>Chưa đặt trong thư mục quét</strong><br><small>Danh mục tài liệu hệ thống quản lý ISO</small></td>
+          <td class="tc"><span class="badge badge-gray">Chưa có trong thư mục quét</span></td>
+          <td class="tc">0 KB<br><small>—</small></td>
+          <td class="text-muted">Đánh giá theo hồ sơ gốc đã cung cấp</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">10</td>
+          <td><span class="tag-group">Cuối năm</span></td>
+          <td><strong>BM-ĐDLĐ-06-01 Nhận diện, đánh giá rủi ro - P. Vật Tư 2025.xlsx</strong><br><small>Bảng nhận diện, đánh giá rủi ro/cơ hội</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">19.8 KB<br><small>06/01/2026 16:10</small></td>
+          <td class="text-warn">Còn ngày ký cũ 2025, Tiêu đề đang ở Năm 2026, Phát hiện lỗi chính tả, Ô Q8 thiếu công thức, Ô AK11 thiếu công thức</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">11</td>
+          <td><span class="tag-group">Cuối năm</span></td>
+          <td><strong>BM-ĐDLĐ-08-01 Xác định và đánh giá tác động môi trường - P.Vật Tư 2026.xls</strong><br><small>Bảng đánh giá khía cạnh môi trường</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">53.5 KB<br><small>06/01/2026 16:10</small></td>
+          <td class="text-muted">Đã kiểm tra cơ bản</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">12</td>
+          <td><span class="tag-group">Cuối năm</span></td>
+          <td><strong>12.1 BM-ĐDLĐ-09-01 Bảng nhận diện mối nguy ATSKNN - P.VT năm 2026.doc</strong><br><small>Bảng nhận diện mối nguy ATSKNN</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">53.0 KB<br><small>06/01/2026 16:07</small></td>
+          <td class="text-muted">Đã kiểm tra cơ bản</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">13</td>
+          <td><span class="tag-group">Cuối năm</span></td>
+          <td><strong>12.2 BM-ĐDLĐ-09-02 Bảng đánh giá mối nguy và rủi ro ATSKNN - P.Vật Tư năm 2026.doc</strong><br><small>Bảng đánh giá mối nguy và rủi ro ATSKNN</small></td>
+          <td class="tc"><span class="badge badge-ok">✔ Đã tìm thấy</span></td>
+          <td class="tc">68.0 KB<br><small>06/01/2026 16:10</small></td>
+          <td class="text-muted">Đã kiểm tra cơ bản</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">14</td>
+          <td><span class="tag-group">Cuối năm</span></td>
+          <td><strong>Chưa đặt trong thư mục quét</strong><br><small>Mục tiêu chất lượng, môi trường &amp; ATSKNN</small></td>
+          <td class="tc"><span class="badge badge-gray">Chưa có trong thư mục quét</span></td>
+          <td class="tc">0 KB<br><small>—</small></td>
+          <td class="text-muted">Đánh giá theo hồ sơ gốc đã cung cấp</td>
+        </tr>
+        
+        <tr>
+          <td class="tc">15</td>
+          <td><span class="tag-group">Cuối năm</span></td>
+          <td><strong>Chưa đặt trong thư mục quét</strong><br><small>Báo cáo thực hiện MTCL &amp; MT</small></td>
+          <td class="tc"><span class="badge badge-gray">Chưa có trong thư mục quét</span></td>
+          <td class="tc">0 KB<br><small>—</small></td>
+          <td class="text-muted">Đánh giá theo hồ sơ gốc đã cung cấp</td>
+        </tr>
+        
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </div>
+
+  <!-- SECTION 2: BIỂU ĐỒ KIẾN TRÚC & BẢNG ĐÁNH GIÁ CHI TIẾT -->
+  <div class="section" id="sec2">
+    <h2 class="sec-title"><span class="sec-num">2</span> Sơ đồ Hệ thống, Thống kê Lỗi &amp; Hướng dẫn Xử lý theo Vị trí Cụ thể</h2>
+
+    <div class="svg-wrap">
+      
+<svg viewBox="0 0 980 410" xmlns="http://www.w3.org/2000/svg" class="iso-svg">
+  <defs>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="gPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="968" height="398" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">
+    KIẾN TRÚC HỆ THỐNG TÀI LIỆU ISO PHÒNG VẬT TƯ (IMS: 9001 - 14001 - 45001) &amp; CÁC ĐIỂM TÍCH HỢP
+  </text>
+
+  <!-- Tầng 1: Định hướng & Danh mục -->
+  <rect x="40" y="55" width="270" height="72" rx="10" fill="url(#gBlue)"/>
+  <text x="175" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">BM-ĐDLĐ-01-01 (Danh mục ISO)</text>
+  <text x="175" y="102" text-anchor="middle" font-size="11" fill="#e0f2fe">Cập nhật font, mã mới &amp; BM-VT-04-02</text>
+  <rect x="235" y="48" width="84" height="20" rx="10" fill="#fef08a" stroke="#ca8a04"/>
+  <text x="277" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">CẦN CẬP NHẬT</text>
+
+  <rect x="355" y="55" width="270" height="72" rx="10" fill="url(#gBlue)"/>
+  <text x="490" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">NV-VT (Bản mô tả công việc P.VT)</text>
+  <text x="490" y="102" text-anchor="middle" font-size="11" fill="#e0f2fe">Xóa khung trống sơ đồ tr.4, cập nhật nhân sự</text>
+
+  <rect x="670" y="55" width="270" height="72" rx="10" fill="url(#gGreen)"/>
+  <text x="805" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Hồ sơ Cuối năm (6 Biểu mẫu)</text>
+  <text x="805" y="102" text-anchor="middle" font-size="11" fill="#d1fae5">Báo cáo 2026 &amp; Kế hoạch/Rủi ro/AT 2027</text>
+  <rect x="845" y="48" width="102" height="20" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="896" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">KÝ 30/12/2026</text>
+
+  <!-- Đường nối -->
+  <line x1="175" y1="127" x2="175" y2="168" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="490" y1="127" x2="490" y2="168" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="805" y1="127" x2="805" y2="168" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Tầng 2: 5 Quy trình cốt lõi -->
+  <rect x="30" y="175" width="172" height="92" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="30" y="175" width="172" height="28" rx="8" fill="url(#gPurple)"/>
+  <text x="116" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">QT-VT-01 (Mua hàng)</text>
+  <text x="116" y="220" text-anchor="middle" font-size="10.5" fill="#1e293b">• Sửa lưu đồ lỗi font tr.3</text>
+  <text x="116" y="236" text-anchor="middle" font-size="10.5" fill="#1e293b">• Sửa mã → BM-VT-02-01</text>
+  <text x="116" y="252" text-anchor="middle" font-size="10.5" fill="#dc2626">• Chốt bản BM-01-01/02/03</text>
+
+  <rect x="216" y="175" width="172" height="92" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="216" y="175" width="172" height="28" rx="8" fill="url(#gPurple)"/>
+  <text x="302" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">QT-VT-02 (Xuất nhập)</text>
+  <text x="302" y="220" text-anchor="middle" font-size="10.5" fill="#1e293b">• Thêm chuẩn IMS header</text>
+  <text x="302" y="236" text-anchor="middle" font-size="10.5" fill="#1e293b">• Sửa font BM-02-01/02/03</text>
+  <text x="302" y="252" text-anchor="middle" font-size="10.5" fill="#1e293b">• Xóa chữ VINASHIN 01-VT</text>
+
+  <rect x="402" y="175" width="172" height="92" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="402" y="175" width="172" height="28" rx="8" fill="url(#gPurple)"/>
+  <text x="488" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">QT-VT-03 (Điều động)</text>
+  <text x="488" y="220" text-anchor="middle" font-size="10.5" fill="#1e293b">• Thêm chuẩn IMS header</text>
+  <text x="488" y="236" text-anchor="middle" font-size="10.5" fill="#1e293b">• Sửa "5.1 L­u ®å" → Lưu đồ</text>
+  <text x="488" y="252" text-anchor="middle" font-size="10.5" fill="#1e293b">• Chuẩn màu chữ phòng ban</text>
+
+  <!-- QT-VT-04 Nổi bật màu cam -->
+  <rect x="588" y="170" width="194" height="102" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+  <rect x="588" y="170" width="194" height="30" rx="8" fill="url(#gOrange)"/>
+  <text x="685" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">QT-VT-04 (Tài sản KH) ★</text>
+  <text x="685" y="217" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">• Lần BH 05 - Thêm IMS</text>
+  <text x="685" y="233" text-anchor="middle" font-size="10.5" fill="#1e293b">• Sửa 5.1 → BM-VT-04-01</text>
+  <text x="685" y="249" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">• Tích hợp Mục 5.2 (Kho IHC)</text>
+  <text x="685" y="264" text-anchor="middle" font-size="10.5" fill="#1e293b">• Thêm BM-VT-04-02 vào Mục 6</text>
+
+  <rect x="796" y="175" width="154" height="92" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="796" y="175" width="154" height="28" rx="8" fill="url(#gPurple)"/>
+  <text x="873" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">QT-VT-05 (Nhập khẩu)</text>
+  <text x="873" y="220" text-anchor="middle" font-size="10.5" fill="#1e293b">• Thêm chuẩn IMS header</text>
+  <text x="873" y="236" text-anchor="middle" font-size="10.5" fill="#1e293b">• Sửa "Invoil" → Invoice</text>
+  <text x="873" y="252" text-anchor="middle" font-size="10.5" fill="#1e293b">• Dẫn chiếu QT-VT-02</text>
+
+  <!-- Tầng 3: Tích hợp IHC vào QT-VT-04 -->
+  <rect x="275" y="308" width="275" height="72" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="412" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">LƯU ĐỒ CẤP PHÁT VẬT TƯ.docx</text>
+  <text x="412" y="348" text-anchor="middle" font-size="10.5" fill="#7f1d1d">(Mã tạm sai: QT-VT-03.01 | Sai tên QKDASX)</text>
+  <text x="412" y="366" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">→ Gộp làm Mục 5.2 của QT-VT-04</text>
+
+  <rect x="615" y="308" width="320" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="775" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Material Handover.xlsx → BM-VT-04-02</text>
+  <text x="775" y="348" text-anchor="middle" font-size="10.5" fill="#064e3b">Biên bản giao nhận kho IHC (tiếng Anh)</text>
+  <text x="775" y="366" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">→ Gắn mã ISO + Lưu 5 năm tại P.VT</text>
+
+  <path d="M 412 308 Q 412 288 640 272" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <path d="M 775 308 Q 775 288 710 272" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
+
+    </div>
+    <div class="svg-wrap">
+      
+<svg viewBox="0 0 980 230" xmlns="http://www.w3.org/2000/svg" class="iso-svg">
+  <rect x="4" y="4" width="478" height="222" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="243" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">
+    PHÂN BỐ MỨC ĐỘ CÁC VẤN ĐỀ PHÁT HIỆN (10 NHÓM)
+  </text>
+  <!-- Horizontal bars -->
+  <text x="24" y="68" font-size="11.5" font-weight="700" fill="#991b1b">Nghiêm trọng (Critical)</text>
+  <rect x="190" y="52" width="220" height="22" rx="5" fill="#dc2626"/>
+  <text x="418" y="68" font-size="11.5" font-weight="700" fill="#991b1b">5 nhóm</text>
+
+  <text x="24" y="108" font-size="11.5" font-weight="700" fill="#9a3412">Ưu tiên cao (High)</text>
+  <rect x="190" y="92" width="132" height="22" rx="5" fill="#f97316"/>
+  <text x="330" y="108" font-size="11.5" font-weight="700" fill="#9a3412">3 nhóm</text>
+
+  <text x="24" y="148" font-size="11.5" font-weight="700" fill="#854d0e">Trung bình (Medium)</text>
+  <rect x="190" y="132" width="88" height="22" rx="5" fill="#eab308"/>
+  <text x="286" y="148" font-size="11.5" font-weight="700" fill="#854d0e">2 nhóm</text>
+
+  <text x="24" y="190" font-size="10.5" fill="#475569">• 5 nhóm Critical gồm: Lưu đồ IHC, Material Handover,</text>
+  <text x="24" y="207" font-size="10.5" fill="#475569">  QT-VT-04, BM-ĐDLĐ-06-01, Bộ Báo cáo &amp; Mục tiêu 2026/2027.</text>
+
+  <!-- Right Panel: Environmental RI & OHS Scores -->
+  <rect x="498" y="4" width="478" height="222" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="737" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">
+    CHỈ SỐ KHÍA CẠNH MÔI TRƯỜNG (BM-ĐDLĐ-08-01)
+  </text>
+
+  <text x="516" y="66" font-size="11" fill="#1e293b">1. Điện năng (TIÊU HAO)</text>
+  <rect x="690" y="52" width="210" height="18" rx="4" fill="#0284c7"/>
+  <text x="908" y="66" font-size="11" font-weight="700" fill="#0369a1">14 đ</text>
+
+  <text x="516" y="98" font-size="11" fill="#1e293b">2. Xăng, dầu, mỡ (NGUY HẠI)</text>
+  <rect x="690" y="84" width="195" height="18" rx="4" fill="#dc2626"/>
+  <text x="893" y="98" font-size="11" font-weight="700" fill="#991b1b">13 đ</text>
+
+  <text x="516" y="130" font-size="11" fill="#1e293b">3. Bao bì, giấy in (THÔNG THƯỜNG)</text>
+  <rect x="690" y="116" width="195" height="18" rx="4" fill="#f59e0b"/>
+  <text x="893" y="130" font-size="11" font-weight="700" fill="#92400e">13 đ</text>
+
+  <text x="516" y="162" font-size="11" fill="#1e293b">4. Sơn, dung môi, hóa chất</text>
+  <rect x="690" y="148" width="180" height="18" rx="4" fill="#ea580c"/>
+  <text x="878" y="162" font-size="11" font-weight="700" fill="#9a3412">12 đ</text>
+
+  <text x="516" y="194" font-size="11" font-weight="700" fill="#dc2626">5. Thiết bị tồn kho (LỖI Ô Q8)</text>
+  <rect x="690" y="180" width="75" height="18" rx="4" fill="#10b981"/>
+  <text x="772" y="194" font-size="11" font-weight="700" fill="#dc2626">4 → Sửa thành 5 đ (M8=1)</text>
+</svg>
+
+    </div>
+
+    <div class="filter-bar no-print" style="margin-top:16px;">
+      <strong>🔍 Lọc nhanh bảng lỗi:</strong>
+      <input type="text" id="searchBox" placeholder="Nhập tên file, mã BM, trang, ô Excel..." onkeyup="filterAuditTable()" style="min-width:260px;">
+      <select id="levelFilter" onchange="filterAuditTable()">
+        <option value="ALL">Tất cả mức độ</option>
+        <option value="CRITICAL">Chỉ xem Nghiêm trọng (Critical)</option>
+        <option value="HIGH">Ưu tiên cao (High)</option>
+        <option value="MEDIUM">Trung bình (Medium)</option>
+      </select>
+      <select id="groupFilter" onchange="filterAuditTable()">
+        <option value="ALL">Tất cả nhóm</option>
+        <option value="Trọng tâm Kho IHC">Trọng tâm Kho IHC</option>
+        <option value="BM Cuối năm">BM Cuối năm</option>
+        <option value="Quy trình ISO">Quy trình ISO</option>
+        <option value="Danh mục ISO">Danh mục ISO</option>
+      </select>
+    </div>
+
+    <table id="auditTable">
+      <thead>
+        <tr>
+          <th style="width:27%;">Tên file &amp; Vị trí cụ thể</th>
+          <th style="width:38%;">Trích dẫn nguyên văn &amp; Vấn đề phát hiện</th>
+          <th style="width:35%;">Hướng dẫn thực hiện / Sửa lỗi chi tiết</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr class="audit-row" data-level="CRITICAL" data-group="Trọng tâm Kho IHC">
+          <td>
+            <div class="file-title">LƯU ĐỒ CẤP PHÁT VẬT TƯ.docx</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Toàn trang 1; Tiêu đề; Cột ghi chú bên phải</div>
+            <div style="margin-top:6px;"><span class="badge badge-crit">NGHIÊM TRỌNG</span> <span class="tag-group">Trọng tâm Kho IHC</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“Số: QT-VT-03.01 | &quot;Biểu mẫu mới phòng QKDASX đề xuất&quot; | &quot;LẬP HẠNG MỤC...&quot; đè lên logo SBIC”</div>
+            <div class="problem-txt">⚠️ Đặt sai mã quy trình (QT-VT-03.01 thay vì tích hợp vào QT-VT-04); vỡ bố cục chữ tràn lên banner; dùng hình thoi cho bước thực hiện; sai tên phòng QKDASX.</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Gỡ bỏ mã rời QT-VT-03.01. Đưa toàn bộ vào Mục 5.2 của QT-VT-04; vẽ lại theo chuẩn chữ nhật (thực hiện) - thoi (kiểm tra); sửa thành Phòng QLDASX.</div>
+          </td>
+        </tr>
+        
+        <tr class="audit-row" data-level="CRITICAL" data-group="Trọng tâm Kho IHC">
+          <td>
+            <div class="file-title">Material Handover.xlsx (Sheet: Material Handover)</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Dòng 1 (A1:H1), Dòng 5 (A5:H5), Dòng 19, Dòng 21</div>
+            <div style="margin-top:6px;"><span class="badge badge-crit">NGHIÊM TRỌNG</span> <span class="tag-group">Trọng tâm Kho IHC</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“&quot;MATERIAL HANDOVER RECORD&quot; | Chữ ký: IHC WAREHOUSE SUPERVISOR / HEAD OF THE MATERIALS DEPARTMENT”</div>
+            <div class="problem-txt">⚠️ Chưa có mã số biểu mẫu ISO, chưa có logo/khung chuẩn ISO, chưa được liên kết vào Lưu đồ &amp; Mục 6 Tài liệu lưu của QT-VT-04.</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Chèn 2 dòng đầu gắn mã BM-VT-04-02, Rev 01, Date 30/12/2026; bổ sung ghi chú báo cáo Phòng QLDASX sau 07 ngày ở dòng NOTES (A19:H19).</div>
+          </td>
+        </tr>
+        
+        <tr class="audit-row" data-level="CRITICAL" data-group="Quy trình ISO">
+          <td>
+            <div class="file-title">5. QT-VT-04 Quy trinh nhap xuat quan ly tai san cua khac hang 01.07.2021.DOC</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Trang 1 (Header &amp; Ký duyệt); Trang 2 (Mục 3, 4); Trang 3 (5.1 Lưu đồ); Trang 4 (Mục 6)</div>
+            <div style="margin-top:6px;"><span class="badge badge-crit">NGHIÊM TRỌNG</span> <span class="tag-group">Quy trình ISO</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“Góc phải: &quot;ISO9001:2015&quot; | Trang 3: &quot;Biên bản bàn giao vật tư: BM-VT-03-01&quot; | Trang 1: &quot;Phạm Công Tú (Phó TP) - Lê Đình Vinh (TP)&quot;”</div>
+            <div class="problem-txt">⚠️ Thiếu chuẩn IMS (14001/45001); ghi nhầm mã BM-VT-03-01 (đúng là BM-VT-04-01); thiếu mục 5.2 Mô tả quy trình; chưa có phần lĩnh hàng kho IHC; nhân sự ký cũ.</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Ban hành Lần 05 (30/12/2026); thêm ISO14001:2015 &amp; ISO45001:2018; sửa BM-VT-04-01; bổ sung Mục 5.2 (Kho IHC) và BM-VT-04-02 vào Mục 6.</div>
+          </td>
+        </tr>
+        
+        <tr class="audit-row" data-level="HIGH" data-group="Danh mục ISO">
+          <td>
+            <div class="file-title">BM-ĐDLĐ-01-01 (Danh mục tài liệu HTQL ISO)</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Tiêu đề; STT 2, 4c, 5, 6, 8, 9</div>
+            <div style="margin-top:6px;"><span class="badge badge-high">ƯU TIÊN CAO</span> <span class="tag-group">Danh mục ISO</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“&quot;ĐƠN VỊ: Phßng VËt t&quot; | STT 2: &quot;Mục tiêu chất lượng P.VT năm 2021 (MT-VT-2021)&quot; | STT 8: &quot;RR-VT&quot;”</div>
+            <div class="problem-txt">⚠️ Lỗi font chữ TCVN3 ở tên đơn vị; ghi tài liệu cũ năm 2021; thiếu mã BM-VT-01-04, BM-VT-02-02, 06-VT, BM-VT-04-02, BM-ĐDLĐ-09-01/02.</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Sửa font Unicode; cập nhật MTCL-ĐDLĐ, 01/BCMTCLMT, BM-VT-04-02, các BM ĐDLĐ 06/08/09 và các biểu mẫu còn thiếu.</div>
+          </td>
+        </tr>
+        
+        <tr class="audit-row" data-level="CRITICAL" data-group="BM Cuối năm">
+          <td>
+            <div class="file-title">BM-ĐDLĐ-06-01 (Excel Rủi ro / Cơ hội)</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Ô AK11, D12, khối cột AI3:AM18 (Năm 2026)</div>
+            <div style="margin-top:6px;"><span class="badge badge-crit">NGHIÊM TRỌNG</span> <span class="tag-group">BM Cuối năm</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“AK11: giá trị cứng &quot;2&quot; | D12: &quot;phân xưởng náy lình&quot; | AI14:AM14: &quot;Hải Phòng, ngày 31/12/2025&quot;”</div>
+            <div class="problem-txt">⚠️ AK11 mất công thức =AI11*AJ11; sai chính tả D12; thiếu chữ ký Thủ trưởng đơn vị ở khối 2026; chưa có khối cột NĂM 2027 (đánh giá 2026, kiểm soát 2027).</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Sửa công thức AK11; thêm khối cột AN:AR cho NĂM 2027; đề xuất thêm rủi ro số 8 (Kho IHC); điền số liệu thực 2026; ký ngày 30/12/2026.</div>
+          </td>
+        </tr>
+        
+        <tr class="audit-row" data-level="HIGH" data-group="BM Cuối năm">
+          <td>
+            <div class="file-title">BM-ĐDLĐ-08-01 (Excel Khía cạnh Môi trường)</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Ô R1:S1, C8, C9, M8, Q8, Q12:S12, S6..S10</div>
+            <div style="margin-top:6px;"><span class="badge badge-high">ƯU TIÊN CAO</span> <span class="tag-group">BM Cuối năm</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“R1: &quot;Năm 2026&quot; | M8: khoảng trắng | Q8: giá trị cứng &quot;4&quot; | C8: &quot;niloong&quot; | C9: &quot;Bìa catong&quot;”</div>
+            <div class="problem-txt">⚠️ Ô M8 bị trống và Q8 mất công thức =(L8+M8+N8+O8)*P8; lỗi chính tả; vẫn đang để Năm 2026 và ngày 31/12/2025.</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Điền M8=1, nhập lại công thức Q8=(L8+M8+N8+O8)*P8; sửa chính tả; đổi thành Năm 2027 và ngày Hải Phòng, ngày 30/12/2026.</div>
+          </td>
+        </tr>
+        
+        <tr class="audit-row" data-level="MEDIUM" data-group="BM Cuối năm">
+          <td>
+            <div class="file-title">BM-ĐDLĐ-09-01 &amp; BM-ĐDLĐ-09-02 (ATSKNN)</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Header Năm; Ngày ký; Trang 2 (09-01); Cột 11 (09-02)</div>
+            <div style="margin-top:6px;"><span class="badge badge-med">TRUNG BÌNH</span> <span class="tag-group">BM Cuối năm</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“&quot;Năm: 2026&quot; | &quot;Ngày 31 tháng 12 năm 2025&quot; | 09-02: &quot;rữa tay&quot;, &quot;vẩn hành&quot;, &quot;cãn có giá đỡ&quot;, &quot;Rơi đỗ&quot;”</div>
+            <div class="problem-txt">⚠️ Cần chuyển sang Năm 2027 (ký 30/12/2026); trang 2 của BM-ĐDLĐ-09-01 bị trắng thừa; nhiều lỗi chính tả dấu hỏi/ngã.</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Đổi Năm: 2027 và Ngày 30 tháng 12 năm 2026; xóa trang trắng 09-01; sửa toàn bộ lỗi chính tả ở 09-02.</div>
+          </td>
+        </tr>
+        
+        <tr class="audit-row" data-level="CRITICAL" data-group="BM Cuối năm">
+          <td>
+            <div class="file-title">01/BCMTCLMT (Báo cáo) &amp; MTCL-ĐDLĐ (Mục tiêu)</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Tiêu đề Năm/Ngày; Bảng 5 chỉ tiêu; Trang 2 MTCL-ĐDLĐ</div>
+            <div style="margin-top:6px;"><span class="badge badge-crit">NGHIÊM TRỌNG</span> <span class="tag-group">BM Cuối năm</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“BC: &quot;NĂM: 2025 | Ngày: 31/12/2025&quot; | MT: &quot;NĂM: 2026 | Ngày: 01/1/2026 | xuất sứ&quot;”</div>
+            <div class="problem-txt">⚠️ Báo cáo đang ở năm 2025 và lệch tên chỉ tiêu so với Kế hoạch 2026; Kế hoạch cần lập mới cho 2027; còn trang 2 trắng thừa.</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Lập Báo cáo Năm 2026 (đồng bộ 5 chỉ tiêu theo kế hoạch 2026, điền số thực tế) và Kế hoạch Năm 2027 (01/01/2027-31/12/2027), cùng ký 30/12/2026.</div>
+          </td>
+        </tr>
+        
+        <tr class="audit-row" data-level="HIGH" data-group="Quy trình ISO">
+          <td>
+            <div class="file-title">2. QT-VT-01 + BM-VT-01-01/02/03 (bản trùng)</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Trang 3 (Lưu đồ); Trang 4; Các file a/b/c vs 2.1/2.2/2.3</div>
+            <div style="margin-top:6px;"><span class="badge badge-high">ƯU TIÊN CAO</span> <span class="tag-group">Quy trình ISO</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“&quot;KiÓm tra hµng tån kho&quot; | &quot;Biên bản kiểm nghiệm Vật tư: BM-VT-03-01&quot; | a.BM-VT-01-01: &quot;Đánh giá về chất Amiăng&quot;”</div>
+            <div class="problem-txt">⚠️ Lưu đồ lỗi font TCVN3 nặng; sai mã BM-VT-03-01 (đúng là BM-VT-02-01); tồn tại 2 bản khác nhau của BM-VT-01-01, 01-02, 01-03.</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Gõ lại lưu đồ Unicode; sửa mã BM-VT-02-01; xin chốt chọn 1 bản chuẩn cho BM-VT-01-01 (có hay không Amiăng) để đồng nhất với Trang 4 QT-VT-01.</div>
+          </td>
+        </tr>
+        
+        <tr class="audit-row" data-level="MEDIUM" data-group="Quy trình ISO">
+          <td>
+            <div class="file-title">QT-VT-02, QT-VT-03, QT-VT-05, NV-VT &amp; BM rời</div>
+            <div class="file-loc">📍 <strong>Vị trí:</strong> Header; Sơ đồ NV-VT tr.4; 01-VT dòng 10; 2-1/2-2-VT; BM-VT-02-01/02/03</div>
+            <div style="margin-top:6px;"><span class="badge badge-med">TRUNG BÌNH</span> <span class="tag-group">Quy trình ISO</span></div>
+          </td>
+          <td>
+            <div class="cite-box">“QT-03 tr.3: &quot;5.1 L­u ®å&quot; | QT-05 tr.4: &quot;Invoil&quot; | 01-VT: &quot;VINASHIN&quot; | BM-02-03: &quot;Ng­êi vay&quot;”</div>
+            <div class="problem-txt">⚠️ Thiếu chuẩn IMS ở Header QT-02/03/05; khung trống ở sơ đồ NV-VT; lỗi font TCVN3 ở 3.1 BM-VT-02-01, BM-VT-02-02, BM-VT-02-03, 01-VT.</div>
+          </td>
+          <td>
+            <div class="fix-txt">✅ Bổ sung ISO14001/45001; xóa chữ VINASHIN trên 01-VT; dùng bản Unicode sạch cho BM-VT-02-01; sửa lỗi font &amp; chính tả; xóa trang trắng.</div>
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 3: LỘ TRÌNH THỰC HIỆN -->
+  <div class="section page-break" id="sec3">
+    <h2 class="sec-title"><span class="sec-num">3</span> Lộ trình Thực hiện Cụ thể đến Mốc 30/12/2026</h2>
+    <div class="svg-wrap">
+      
+<svg viewBox="0 0 980 250" xmlns="http://www.w3.org/2000/svg" class="iso-svg">
+  <rect x="4" y="4" width="972" height="242" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="490" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">
+    BIỂU ĐỒ TIẾN ĐỘ LỘ TRÌNH THỰC HIỆN (12/12/2026 → CHỐT KÝ 30/12/2026)
+  </text>
+
+  <!-- Timeline axis (Days 12 to 30: 19 days across 580px from x=360 to x=940) -->
+  <line x1="360" y1="54" x2="940" y2="54" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="360" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">12/12</text>
+  <text x="457" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">15/12</text>
+  <text x="682" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">22/12</text>
+  <text x="811" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">26/12</text>
+  <text x="940" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">30/12 (KÝ)</text>
+
+  <!-- Grid lines -->
+  <line x1="457" y1="54" x2="457" y2="228" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <line x1="682" y1="54" x2="682" y2="228" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <line x1="811" y1="54" x2="811" y2="228" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <line x1="940" y1="54" x2="940" y2="228" stroke="#fca5a5" stroke-width="2" stroke-dasharray="4,2"/>
+
+  <!-- Bar 1 -->
+  <text x="20" y="88" font-size="11.5" font-weight="700" fill="#0f172a">GĐ 1: Chốt thông số đầu vào &amp; số liệu 2026</text>
+  <rect x="360" y="70" width="97" height="26" rx="6" fill="#0284c7"/>
+  <text x="408" y="87" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">12–15/12</text>
+
+  <!-- Bar 2 -->
+  <text x="20" y="130" font-size="11.5" font-weight="700" fill="#0f172a">GĐ 2: Sửa QT-VT-01..05, tích hợp IHC vào QT-04</text>
+  <rect x="462" y="112" width="220" height="26" rx="6" fill="#7c3aed"/>
+  <text x="572" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">16–22/12 (7 ngày)</text>
+
+  <!-- Bar 3 -->
+  <text x="20" y="172" font-size="11.5" font-weight="700" fill="#0f172a">GĐ 3: Lập bộ 6 BM cuối năm (BC 2026 &amp; KH 2027)</text>
+  <rect x="687" y="154" width="124" height="26" rx="6" fill="#059669"/>
+  <text x="749" y="171" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">23–26/12</text>
+
+  <!-- Bar 4 -->
+  <text x="20" y="214" font-size="11.5" font-weight="700" fill="#9a3412">GĐ 4: Kiểm tra chéo, in &amp; trình ký đồng loạt</text>
+  <rect x="816" y="196" width="124" height="26" rx="6" fill="#ea580c"/>
+  <text x="878" y="213" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">27–30/12 ★</text>
+</svg>
+
+    </div>
+    <div class="roadmap-grid">
+      
+        <div class="phase-card" style="border-top: 5px solid #0284c7;">
+          <div class="phase-head">
+            <span class="phase-tag" style="background:#0284c7;">Giai đoạn 1</span>
+            <span class="phase-date">12/12 – 15/12/2026</span>
+          </div>
+          <h4>Chốt thông số đầu vào &amp; Phiên bản chuẩn</h4>
+          <ul><li>Xin anh Tú xác nhận danh sách Người viết – Xem xét – Phê duyệt năm 2026 trên bìa QT-VT-01..05 &amp; NV-VT.</li><li>Chốt chọn phiên bản BM-VT-01-01 (có cột đánh giá chất Amiăng hay không), BM-VT-01-02, BM-VT-01-03.</li><li>Thu thập số liệu thực tế năm 2026: số mục cung ứng chậm (01/BCMTCLMT), số lần chậm trả PXK &amp; thu hồi sau quyết toán (BM-ĐDLĐ-06-01).</li></ul>
+        </div>
+        
+        <div class="phase-card" style="border-top: 5px solid #7c3aed;">
+          <div class="phase-head">
+            <span class="phase-tag" style="background:#7c3aed;">Giai đoạn 2</span>
+            <span class="phase-date">16/12 – 22/12/2026</span>
+          </div>
+          <h4>Sửa đổi Bộ Quy trình ISO &amp; Tích hợp Kho IHC</h4>
+          <ul><li>Cập nhật QT-VT-04 (Lần 05): tích hợp Lưu đồ + Mô tả Mục 5.2 (Lĩnh hàng Kho IHC), sửa mã BM-VT-04-01 và thêm BM-VT-04-02.</li><li>Chuẩn hóa file Material Handover.xlsx thành biểu mẫu ISO BM-VT-04-02.</li><li>Đồng bộ Header IMS (9001/14001/45001) cho QT-VT-02/03/04/05; sửa toàn bộ lỗi font TCVN3, lỗi chính tả, trang trắng.</li><li>Cập nhật Danh mục tài liệu BM-ĐDLĐ-01-01.</li></ul>
+        </div>
+        
+        <div class="phase-card" style="border-top: 5px solid #059669;">
+          <div class="phase-head">
+            <span class="phase-tag" style="background:#059669;">Giai đoạn 3</span>
+            <span class="phase-date">23/12 – 26/12/2026</span>
+          </div>
+          <h4>Hoàn thiện Bộ 6 Biểu mẫu ISO cuối năm</h4>
+          <ul><li>Lập Báo cáo thực hiện MTCL &amp; MT Năm 2026 (01/BCMTCLMT) khớp 5 chỉ tiêu của năm 2026.</li><li>Lập Kế hoạch MTCL, MT &amp; ATSKNN Năm 2027 (MTCL-ĐDLĐ).</li><li>Sửa lỗi công thức Excel (AK11 ở 06-01; M8 &amp; Q8 ở 08-01), thêm cụm cột NĂM 2027 cho BM-ĐDLĐ-06-01.</li><li>Cập nhật Năm 2027 cho BM-ĐDLĐ-08-01, 09-01, 09-02; đồng bộ ngày ký 30/12/2026 trên toàn bộ 6 file.</li></ul>
+        </div>
+        
+        <div class="phase-card" style="border-top: 5px solid #ea580c;">
+          <div class="phase-head">
+            <span class="phase-tag" style="background:#ea580c;">Giai đoạn 4</span>
+            <span class="phase-date">27/12 – 30/12/2026</span>
+          </div>
+          <h4>Kiểm tra chéo, Ban hành &amp; Trình ký 30/12/2026</h4>
+          <ul><li>Gửi bản mềm lên nhóm Ban Lãnh đạo P.VT rà soát lần cuối.</li><li>Liên hệ Thư ký ISO Công ty cấp số/đóng dấu ban hành sửa đổi (nếu áp dụng cho QT-VT-01..05).</li><li>In ấn toàn bộ bộ hồ sơ cuối năm và bộ quy trình sửa đổi, trình ký đồng loạt đúng ngày 30/12/2026.</li></ul>
+        </div>
+        
+    </div>
+  </div>
+
+  <!-- SECTION 4: BẢN DỰNG SẴN SÀNG ÁP DỤNG -->
+  <div class="section page-break" id="sec4">
+    <h2 class="sec-title"><span class="sec-num">4</span> Nội dung Xây dựng Sẵn sàng Đưa vào Hồ sơ Chính thức</h2>
+
+    <!-- 4.1 Lưu đồ SVG IHC + Mô tả QT-VT-04 -->
+    <details open>
+      <summary>4.1. Sửa đổi QT-VT-04 (Lần ban hành 05): Lưu đồ &amp; Mô tả Mục 5.2 (Cấp phát Vật tư Kho IHC) + BM-VT-04-02</summary>
+      <div class="svg-wrap" style="margin-top:12px;">
+        
+<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" class="iso-svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="972" height="552" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Header SBIC style -->
+  <rect x="4" y="4" width="972" height="48" rx="12" fill="#0f296b"/>
+  <rect x="4" y="34" width="972" height="18" fill="#0f296b"/>
+  <text x="490" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">
+    LƯU ĐỒ CHUẨN HÓA: CẤP PHÁT VẬT TƯ, THIẾT BỊ TỪ KHO IHC (MỤC 5.2 - QT-VT-04)
+  </text>
+  <text x="490" y="44" text-anchor="middle" font-size="11" fill="#bae6fd">
+    Khắc phục hoàn toàn lỗi nhảy chữ, hình thoi sai quy chuẩn và lỗi tên Phòng QKDASX trong bản thảo cũ
+  </text>
+
+  <!-- Column headers -->
+  <rect x="14" y="60" width="180" height="28" rx="6" fill="#e2e8f0"/>
+  <text x="104" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">ĐƠN VỊ THỰC HIỆN</text>
+  <rect x="204" y="60" width="490" height="28" rx="6" fill="#e2e8f0"/>
+  <text x="449" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">TRÌNH TỰ LƯU ĐỒ QUÁ TRÌNH</text>
+  <rect x="704" y="60" width="262" height="28" rx="6" fill="#e2e8f0"/>
+  <text x="835" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">BIỂU MẪU / GHI CHÚ</text>
+
+  <!-- Row 1: P. KT-KCS -->
+  <rect x="14" y="96" width="952" height="68" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="104" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">P. KT-KCS</text>
+  <rect x="309" y="106" width="280" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="449" y="127" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Lập Hạng mục công nghệ (HMCN)</text>
+  <text x="449" y="144" text-anchor="middle" font-size="11" fill="#1e40af">&amp; Kế hoạch nhận vật tư</text>
+  <text x="720" y="126" font-size="11" fill="#334155">• Căn cứ Bản vẽ &amp; tài liệu</text>
+  <text x="720" y="143" font-size="11" fill="#334155">  kỹ thuật nhận từ IHC</text>
+
+  <!-- Row 2: ĐVSX / Nhà thầu -->
+  <rect x="14" y="170" width="952" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="104" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">ĐƠN VỊ SẢN XUẤT</text>
+  <text x="104" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">/ NHÀ THẦU</text>
+  <rect x="309" y="180" width="280" height="48" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="449" y="201" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">2. Lập Phiếu yêu cầu lĩnh vật tư</text>
+  <text x="449" y="218" text-anchor="middle" font-size="11" fill="#134e4a">theo Hạng mục công nghệ</text>
+  <text x="720" y="201" font-size="11" fill="#334155">• Phiếu Yêu cầu vật tư</text>
+  <text x="720" y="218" font-size="11" fill="#334155">  theo HMCN</text>
+
+  <!-- Row 3: Phòng Vật tư (Kiểm tra + Lập BM) -->
+  <rect x="14" y="244" width="952" height="94" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="104" y="295" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">PHÒNG VẬT TƯ</text>
+  <!-- Diamond -->
+  <polygon points="325,253 415,291 325,329 235,291" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+  <text x="325" y="287" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">3. Kiểm tra</text>
+  <text x="325" y="302" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Phiếu hợp lệ?</text>
+  <!-- Rect step 4 -->
+  <rect x="465" y="262" width="215" height="58" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
+  <text x="572" y="281" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">4. Lập Biên bản bàn giao</text>
+  <text x="572" y="297" text-anchor="middle" font-size="10.5" fill="#78350f">&amp; Gửi Email đăng ký cho IHC</text>
+  <text x="572" y="312" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">trước 1 - 2 ngày</text>
+
+  <text x="720" y="276" font-size="11" font-weight="700" fill="#92400e">• BM-VT-04-02</text>
+  <text x="720" y="293" font-size="11" fill="#334155">  (Material Handover Record)</text>
+  <text x="720" y="310" font-size="10.5" fill="#047857" font-weight="700">• Đề xuất bởi P. QLDASX</text>
+  <text x="720" y="325" font-size="10" fill="#dc2626">(Đã sửa lỗi ghi "QKDASX")</text>
+
+  <!-- Row 4: IHC -->
+  <rect x="14" y="344" width="952" height="68" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="104" y="382" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">KHO IHC</text>
+  <rect x="309" y="354" width="280" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="449" y="375" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">5. Kiểm tra Biên bản bàn giao,</text>
+  <text x="449" y="392" text-anchor="middle" font-size="11" fill="#4c1d95">chuẩn bị VT &amp; báo lịch cấp phát</text>
+  <text x="720" y="375" font-size="11" fill="#334155">• Xác nhận thời gian giao nhận</text>
+  <text x="720" y="392" font-size="11" fill="#334155">  giữa IHC - P.VT - ĐVSX</text>
+
+  <!-- Row 5: ĐVSX / Nhà thầu tiếp nhận & 7 ngày -->
+  <rect x="14" y="418" width="952" height="126" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="104" y="468" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">ĐƠN VỊ SẢN XUẤT</text>
+  <text x="104" y="485" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">/ NHÀ THẦU</text>
+  <text x="104" y="505" text-anchor="middle" font-size="10.5" fill="#047857">(P.VT giám sát &amp; lưu)</text>
+
+  <rect x="235" y="432" width="205" height="54" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+  <text x="337" y="452" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">6. Tiếp nhận VT, ký BM</text>
+  <text x="337" y="468" text-anchor="middle" font-size="10.5" fill="#064e3b">Bảo quản &amp; Lắp đặt</text>
+
+  <polygon points="565,428 665,459 565,490 465,459" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="565" y="455" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Sau 7 ngày</text>
+  <text x="565" y="470" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">đã dùng chưa?</text>
+
+  <rect x="235" y="498" width="205" height="36" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="337" y="520" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">7. P.VT thu hồi &amp; lưu BM-VT-04-02</text>
+
+  <rect x="470" y="500" width="215" height="36" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="577" y="522" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Báo Trưởng phòng QLDASX</text>
+
+  <text x="720" y="452" font-size="11" font-weight="700" fill="#065f46">• Ký 3 bên trên BM-VT-04-02</text>
+  <text x="720" y="470" font-size="11" fill="#dc2626" font-weight="700">• Quá 7 ngày chưa dùng:</text>
+  <text x="720" y="486" font-size="11" fill="#334155">  Báo lại Trưởng Phòng QLDASX</text>
+  <text x="720" y="504" font-size="11" fill="#334155">• P.VT lưu hồ sơ 5 năm</text>
+
+  <!-- Arrows between steps -->
+  <line x1="449" y1="154" x2="449" y2="178" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="449" y1="228" x2="345" y2="256" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- No return arrow from diamond -->
+  <path d="M 235 291 L 210 291 L 210 204 L 307 204" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrRed)"/>
+  <text x="218" y="250" font-size="9.5" font-weight="700" fill="#dc2626">Sai</text>
+  <!-- Yes arrow -->
+  <line x1="415" y1="291" x2="463" y2="291" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="438" y="285" font-size="9.5" font-weight="700" fill="#047857">Đạt</text>
+
+  <line x1="572" y1="320" x2="480" y2="352" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="449" y1="402" x2="360" y2="430" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="440" y1="459" x2="463" y2="459" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="565" y1="490" x2="565" y2="498" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrRed)"/>
+  <text x="588" y="497" font-size="9.5" font-weight="700" fill="#dc2626">Chưa</text>
+  <line x1="337" y1="486" x2="337" y2="496" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+</svg>
+
+      </div>
+      <p><strong>📌 Các sửa đổi bắt buộc trên file <span class="code-pill">5. QT-VT-04...DOC</span>:</strong></p>
+      <ul>
+        <li><strong>Trang 1 (Header &amp; Bảng sửa đổi):</strong> Bổ sung <span class="code-pill">ISO14001:2015</span> và <span class="code-pill">ISO45001:2018</span> dưới dòng ISO9001:2015. Thêm dòng lần ban hành <strong>05 (30/12/2026)</strong>: <em>"Bổ sung lưu đồ, mô tả quy trình cấp phát vật tư kho IHC (Mục 5.2) và biểu mẫu BM-VT-04-02"</em>.</li>
+        <li><strong>Trang 3 (Mục 5.1):</strong> Tại bước kiểm tra vật tư khách hàng, sửa mã <span class="code-pill">BM-VT-03-01</span> thành <span class="code-pill">BM-VT-04-01</span>.</li>
+        <li><strong>Bổ sung Mục 5.2 (Mô tả 7 bước cấp phát vật tư Kho IHC):</strong> (1) P. KT-KCS lập HMCN dựa trên bản vẽ IHC → (2) ĐVSX/Nhà thầu lập Phiếu yêu cầu theo HMCN → (3) P. Vật tư kiểm tra Phiếu → (4) P. Vật tư lập <span class="code-pill">BM-VT-04-02</span> và gửi Email cho IHC trước <strong>1–2 ngày</strong> → (5) IHC chuẩn bị vật tư &amp; thông báo lịch → (6) ĐVSX tiếp nhận, ký 3 bên trên <span class="code-pill">BM-VT-04-02</span>, bảo quản &amp; lắp đặt → (7) Nếu <strong>sau 07 ngày</strong> chưa sử dụng, ĐVSX phải báo lại <strong>Trưởng phòng QLDASX</strong>; P. Vật tư thu hồi &amp; lưu hồ sơ.</li>
+        <li><strong>Trang 4 (Mục 6 Tài liệu lưu):</strong> Sửa mã dòng 2 thành <span class="code-pill">BM-VT-04-01</span> và bổ sung dòng 7: <strong>Biên bản bàn giao vật tư kho IHC (Material Handover Record) | Mã: BM-VT-04-02 | Lưu: 5 năm | Bộ phận lưu: P. Vật tư</strong>.</li>
+      </ul>
+    </details>
+
+    <!-- 4.2 Danh mục BM-ĐDLĐ-01-01 -->
+    <details open>
+      <summary>4.2. Chuẩn hóa Danh mục Tài liệu ISO (BM-ĐDLĐ-01-01)</summary>
+      <table>
+        <thead>
+          <tr><th class="tc" style="width:50px;">STT</th><th>Tên tài liệu / phụ lục / biểu mẫu</th><th style="width:150px;">Mã số chuẩn</th><th>Thay đổi so với bản cũ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="tc">2</td><td>Mục tiêu chất lượng, môi trường &amp; ATSKNN hằng năm</td><td><strong>MTCL-ĐDLĐ</strong></td><td>Thay cho bản cũ <em>MT-VT-2021</em></td></tr>
+          <tr><td class="tc">3</td><td>Báo cáo thực hiện mục tiêu chất lượng &amp; môi trường</td><td><strong>01/BCMTCLMT</strong></td><td>Bổ sung mới vào danh mục</td></tr>
+          <tr><td class="tc">4d</td><td>Phiếu đánh giá nhà cung ứng (cuối năm)</td><td><strong>BM-VT-01-04</strong></td><td>Bổ sung (đang thiếu dù QT-VT-01 có dùng)</td></tr>
+          <tr><td class="tc">5b, 5f</td><td>Sổ bảo dưỡng VT-TB &amp; Bảng tổng hợp Nhập-Xuất-Tồn</td><td><strong>BM-VT-02-02; 06-VT</strong></td><td>Bổ sung theo QT-VT-02 &amp; QT-VT-03</td></tr>
+          <tr><td class="tc">7b</td><td>Biên bản bàn giao vật tư kho IHC (Material Handover Record)</td><td><strong>BM-VT-04-02</strong></td><td>Bổ sung mới (tích hợp từ file Excel IHC)</td></tr>
+          <tr><td class="tc">9–12</td><td>Các bảng Rủi ro, Môi trường, Nhận diện &amp; Đánh giá ATSKNN</td><td><strong>BM-ĐDLĐ-06/08/09</strong></td><td>Cập nhật đúng mã ĐDLĐ thay cho chữ RR-VT cũ</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <!-- 4.3 Bộ 6 biểu mẫu cuối năm -->
+    <details open>
+      <summary>4.3. Hướng dẫn Cập nhật Bộ 6 Biểu mẫu Cuối năm (Thống nhất ngày ký: 30/12/2026)</summary>
+      <table>
+        <thead>
+          <tr><th style="width:160px;">Mã biểu mẫu</th><th style="width:130px;">Kỳ áp dụng mới</th><th>Thao tác kỹ thuật &amp; Dữ liệu cần điền</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01/BCMTCLMT</strong><br>(PL IV-ĐDLĐ)</td>
+            <td><strong>Năm 2026</strong><br>(Ký 30/12/2026)</td>
+            <td>Đồng bộ 5 dòng chỉ tiêu theo đúng kế hoạch 2026: (1) Vật tư kịp thời [điền số mục chậm thực tế], (2) Nguồn gốc xuất xứ [100%], (3) Thất thoát hư hỏng [Không xảy ra], (4) Tràn dầu hóa chất [Không xảy ra], (5) Cháy nổ TNLĐ [Không xảy ra].</td>
+          </tr>
+          <tr>
+            <td><strong>MTCL-ĐDLĐ</strong><br>(PL III-ĐDLĐ)</td>
+            <td><strong>Năm 2027</strong><br>(Ký 30/12/2026)</td>
+            <td>Đổi thời gian thực hiện từ <span class="code-pill">01/01/2027</span> đến <span class="code-pill">31/12/2027</span>; sửa lỗi <em>"xuất sứ" → "xuất xứ"</em>; xóa trang 2 trắng thừa; bổ sung ý giám sát vật tư kho IHC theo QT-VT-04.</td>
+          </tr>
+          <tr>
+            <td><strong>BM-ĐDLĐ-06-01</strong><br>(Rủi ro/Cơ hội)</td>
+            <td><strong>Cột NĂM 2027</strong><br>(Ký 30/12/2026)</td>
+            <td>Sửa công thức ô <span class="code-pill">AK11 = AI11*AJ11</span>; sửa D12 <em>"náy lình" → "này lĩnh"</em>; thêm khối cột <span class="code-pill">AN:AR</span> cho NĂM 2027; thêm STT 8 (Rủi ro chậm chứng từ / quá 7 ngày không báo cáo kho IHC); bổ sung đủ chữ ký Thủ trưởng đơn vị &amp; Người lập.</td>
+          </tr>
+          <tr>
+            <td><strong>BM-ĐDLĐ-08-01</strong><br>(Khía cạnh MT)</td>
+            <td><strong>Năm 2027</strong><br>(Ký 30/12/2026)</td>
+            <td>Điền <span class="code-pill">M8 = 1</span>; nhập công thức <span class="code-pill">Q8 = (L8+M8+N8+O8)*P8</span> (ra 5 điểm); sửa <em>"niloong" → "nilon"</em>, <em>"Bìa catong" → "Bìa carton"</em>, <em>"qui định" → "quy định"</em>; đổi R1 thành <strong>Năm 2027</strong> và Q12 thành <strong>Hải Phòng, ngày 30 tháng 12 năm 2026</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>BM-ĐDLĐ-09-01</strong><br>(Nhận diện ATSKNN)</td>
+            <td><strong>Năm 2027</strong><br>(Ký 30/12/2026)</td>
+            <td>Đổi <strong>Năm: 2027</strong>; ngày <strong>30 tháng 12 năm 2026</strong>; xóa trang 2 trắng thừa; chuẩn hóa cột Mối nguy &amp; Nguyên nhân ở mục ổ cắm điện dưới gầm bàn.</td>
+          </tr>
+          <tr>
+            <td><strong>BM-ĐDLĐ-09-02</strong><br>(Đánh giá ATSKNN)</td>
+            <td><strong>Năm 2027</strong><br>(Ký 30/12/2026)</td>
+            <td>Đổi <strong>Năm: 2027</strong>; ngày <strong>30 tháng 12 năm 2026</strong>; sửa chính tả: <em>"rữa tay" → "rửa tay"</em>, <em>"phòng chông" → "phòng chống"</em>, <em>"vẩn hành" → "vận hành"</em>, <em>"cãn có" → "cần có"</em>, <em>"Rơi đỗ" → "Rơi đổ"</em>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+
+  <!-- SECTION 5: CHECKLIST NGHIỆM THU -->
+  <div class="section" id="sec5">
+    <h2 class="sec-title"><span class="sec-num">5</span> Bảng Kiểm tra Nghiệm thu Trước khi Trình ký (30/12/2026)</h2>
+    <ul class="chk-list" id="checklist">
+      <li><input type="checkbox" id="chk1"> <label for="chk1"><strong>[Xác nhận đầu vào]</strong> Đã chốt danh sách Người viết – Xem xét – Phê duyệt năm 2026 và phiên bản chuẩn BM-VT-01-01 (có hay không Amiăng).</label></li>
+      <li><input type="checkbox" id="chk2"> <label for="chk2"><strong>[Số liệu 2026]</strong> Đã điền số thực tế năm 2026 vào Báo cáo <span class="code-pill">01/BCMTCLMT</span> và Bảng Rủi ro <span class="code-pill">BM-ĐDLĐ-06-01</span>.</label></li>
+      <li><input type="checkbox" id="chk3"> <label for="chk3"><strong>[QT-VT-04 &amp; Kho IHC]</strong> Đã gộp Lưu đồ + Mô tả Kho IHC vào Mục 5.2 của QT-VT-04, sửa tên Phòng QLDASX, mã hóa Material Handover thành <span class="code-pill">BM-VT-04-02</span>.</label></li>
+      <li><input type="checkbox" id="chk4"> <label for="chk4"><strong>[Sạch lỗi kỹ thuật]</strong> Toàn bộ QT-VT-01..05 đã có đủ header IMS (9001/14001/45001), hết lỗi font TCVN3, hết chữ VINASHIN ở 01-VT và không còn trang trắng thừa.</label></li>
+      <li><input type="checkbox" id="chk5"> <label for="chk5"><strong>[Công thức Excel]</strong> Đã sửa công thức ô <span class="code-pill">AK11</span> (BM-ĐDLĐ-06-01) và ô <span class="code-pill">M8, Q8</span> (BM-ĐDLĐ-08-01).</label></li>
+      <li><input type="checkbox" id="chk6"> <label for="chk6"><strong>[Ngày ký đồng bộ]</strong> Tất cả 6 biểu mẫu cuối năm và hồ sơ sửa đổi đều để ngày ký thống nhất: <strong>30/12/2026</strong>.</label></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  function toggleAllDetails(openState) {
+    document.querySelectorAll('details').forEach(d => { d.open = openState; });
+  }
+
+  function exportToPDF() {
+    // Tự động mở tất cả các mục trước khi gọi trình in PDF để không bị sót nội dung
+    toggleAllDetails(true);
+    // Reset bộ lọc để đảm bảo in đủ 100% bảng kiểm định
+    document.getElementById('searchBox').value = '';
+    document.getElementById('levelFilter').value = 'ALL';
+    document.getElementById('groupFilter').value = 'ALL';
+    filterAuditTable();
+    setTimeout(() => { window.print(); }, 150);
+  }
+
+  function filterAuditTable() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const lvl = document.getElementById('levelFilter').value;
+    const grp = document.getElementById('groupFilter').value;
+    document.querySelectorAll('#auditTable tbody tr.audit-row').forEach(tr => {
+      const txt = tr.innerText.toLowerCase();
+      const rowLvl = tr.getAttribute('data-level');
+      const rowGrp = tr.getAttribute('data-group');
+      const matchQ = !q || txt.includes(q);
+      const matchL = lvl === 'ALL' || rowLvl === lvl;
+      const matchG = grp === 'ALL' || rowGrp === grp;
+      tr.style.display = (matchQ && matchL && matchG) ? '' : 'none';
+    });
+  }
+
+  // Lưu trạng thái checkbox vào localStorage của trình duyệt
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+    const saved = localStorage.getItem('iso_pvt_' + cb.id);
+    if (saved === 'true') cb.checked = true;
+    cb.addEventListener('change', () => {
+      localStorage.setItem('iso_pvt_' + cb.id, cb.checked);
+    });
+  });
+</script>
+</body>
+</html>
