@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bí Kíp Giải Toán Hình Học 8 - Dành Riêng Cho Bảo Bảo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            --card-bg: #ffffff;
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --purple: #6C5CE7;
+            --blue: #0984E3;
+            --green: #00B894;
+            --text-dark: #2D3436;
+            --text-muted: #636E72;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            line-height: 1.75;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header Banner */
+        .header-banner {
+            background: linear-gradient(135deg, #6C5CE7, #a29bfe);
+            color: white;
+            border-radius: 25px;
+            padding: 35px 30px;
+            text-align: center;
+            box-shadow: 0 12px 25px rgba(108, 92, 231, 0.3);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-banner h1 {
+            font-size: 2.15rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header-banner .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--text-dark);
+            font-weight: 800;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Teacher Message Card */
+        .teacher-note {
+            background: #FFF9E6;
+            border-left: 8px solid #FDCB6E;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .teacher-avatar {
+            flex: 0 0 110px;
+            text-align: center;
+        }
+
+        .teacher-content {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .teacher-content h2 {
+            color: #D35400;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        /* Problem Box */
+        .problem-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            border: 3px solid #74B9FF;
+            box-shadow: 0 10px 25px rgba(116, 185, 255, 0.2);
+        }
+
+        .problem-card h2 {
+            color: var(--blue);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .problem-text {
+            background: #F1F8FF;
+            padding: 18px 22px;
+            border-radius: 15px;
+            font-size: 1.12rem;
+            font-weight: 600;
+        }
+
+        .highlight-c {
+            background: #FFEAA7;
+            padding: 6px 14px;
+            border-radius: 10px;
+            color: #D63031;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 10px;
+            border: 2px solid #FDCB6E;
+        }
+
+        /* Visual Diagram Card */
+        .diagram-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 3px dashed #55EFC4;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .diagram-card h3 {
+            color: var(--green);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* Clue Cards (Knowledge from a & b) */
+        .clues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .clue-box {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+            border-top: 6px solid var(--secondary);
+            transition: transform 0.2s;
+        }
+
+        .clue-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .clue-box.clue-2 { border-top-color: var(--primary); }
+        .clue-box.clue-3 { border-top-color: var(--purple); }
+
+        .clue-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .math-pill {
+            display: inline-block;
+            background: #EDF2F7;
+            color: #2B6CB0;
+            font-weight: 800;
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            margin: 6px 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Step-by-Step Guide */
+        .steps-container {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .steps-container h2 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.65rem;
+            margin-bottom: 25px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 25px;
+            padding: 22px;
+            border-radius: 18px;
+            background: #FAFAFA;
+            border: 2px solid #EAEAEA;
+            align-items: flex-start;
+        }
+
+        .step-item.step-1 { border-color: #74B9FF; background: #F4F9FF; }
+        .step-item.step-2 { border-color: #55EFC4; background: #F2FDFB; }
+        .step-item.step-3 { border-color: #FDA7DF; background: #FFF5FB; }
+        .step-item.step-4 { border-color: #FFEAA7; background: #FFFDF2; }
+
+        .step-num {
+            background: var(--blue);
+            color: white;
+            font-weight: 900;
+            font-size: 1.3rem;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .step-2 .step-num { background: var(--green); }
+        .step-3 .step-num { background: #E84393; }
+        .step-4 .step-num { background: #F39C12; }
+
+        .step-body {
+            flex: 1;
+        }
+
+        .step-body h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .formula-box {
+            background: white;
+            border: 2px dashed #B2BEC3;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #D63031;
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        /* Fraction Styling */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 5px;
+            font-weight: 800;
+        }
+        .frac .num {
+            border-bottom: 2px solid currentColor;
+            padding: 0 5px 2px 5px;
+            line-height: 1.1;
+        }
+        .frac .den {
+            padding: 2px 5px 0 5px;
+            line-height: 1.1;
+        }
+
+        /* Clean Notebook Presentation */
+        .notebook-card {
+            background: #FFFDF7;
+            border: 3px solid #00B894;
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 184, 148, 0.15);
+        }
+
+        .notebook-card h2 {
+            color: #00896F;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            border-bottom: 2px dashed #55EFC4;
+            padding-bottom: 10px;
+        }
+
+        .notebook-lines {
+            font-size: 1.15rem;
+            line-height: 2.1;
+            padding-left: 18px;
+            border-left: 4px solid #FF7675;
+        }
+
+        .notebook-lines p {
+            margin-bottom: 6px;
+        }
+
+        /* Checklist & Homework Reminder */
+        .homework-card {
+            background: linear-gradient(135deg, #FF7675, #FD79A8);
+            color: white;
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 25px rgba(255, 118, 117, 0.3);
+        }
+
+        .homework-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .homework-list {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            padding: 18px 22px;
+            list-style: none;
+        }
+
+        .homework-list li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Motivational Quote Footer */
+        .quote-footer {
+            background: #2D3436;
+            color: white;
+            border-radius: 22px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .quote-text {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #FFEAA7;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .quote-sub {
+            font-size: 1.05rem;
+            color: #DFE6E9;
+        }
+
+        /* Interactive Toggle Button */
+        .btn-fun {
+            background: #6C5CE7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-fun:hover {
+            background: #5849BE;
+            transform: scale(1.05);
+        }
+
+        #secret-tip {
+            display: none;
+            margin-top: 15px;
+            background: #FFEAA7;
+            color: #2D3436;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header-banner">
+        <div class="badge">🚀 BÍ KÍP CHINH PHỤC HÌNH HỌC LỚP 8</div>
+        <h1>GIẢI MÃ BÀI 15 (CÂU c) SIÊU DỄ HIỂU!</h1>
+        <p style="font-size: 1.15rem; opacity: 0.95;">Tài liệu thiết kế độc quyền dành riêng cho học trò <strong>Bảo Bảo</strong> ✨</p>
+    </div>
+
+    <!-- TEACHER'S MESSAGE -->
+    <div class="teacher-note">
+        <div class="teacher-avatar">
+            <!-- Cute Cartoon Owl Teacher SVG -->
+            <svg width="105" height="105" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="55" fill="#FFEAA7"/>
+                <!-- Owl Body -->
+                <ellipse cx="60" cy="72" rx="34" ry="36" fill="#6C5CE7"/>
+                <ellipse cx="60" cy="78" rx="22" ry="25" fill="#A29BFE"/>
+                <!-- Eyes -->
+                <circle cx="46" cy="52" r="14" fill="white" stroke="#2D3436" stroke-width="3"/>
+                <circle cx="74" cy="52" r="14" fill="white" stroke="#2D3436" stroke-width="3"/>
+                <circle cx="48" cy="52" r="6" fill="#2D3436"/>
+                <circle cx="72" cy="52" r="6" fill="#2D3436"/>
+                <circle cx="50" cy="50" r="2" fill="white"/>
+                <circle cx="74" cy="50" r="2" fill="white"/>
+                <!-- Glasses Bridge -->
+                <line x1="60" y1="52" x2="60" y2="52" stroke="#2D3436" stroke-width="4"/>
+                <!-- Beak -->
+                <polygon points="55,60 65,60 60,69" fill="#FDCB6E"/>
+                <!-- Graduation Cap -->
+                <polygon points="60,15 25,30 60,42 95,30" fill="#2D3436"/>
+                <rect x="42" y="32" width="36" height="8" fill="#2D3436"/>
+                <line x1="90" y1="31" x2="95" y2="48" stroke="#FDCB6E" stroke-width="3"/>
+            </svg>
+            <div style="font-weight: 800; font-size: 0.85rem; color: #6C5CE7; margin-top: 4px;">Thầy Cú Thông Thái</div>
+        </div>
+        <div class="teacher-content">
+            <h2>💌 Lời nhắn gửi Bảo Bảo:</h2>
+            <p>
+                Bảo Bảo ơi, thầy thấy con rất cố gắng bám sát bài, nhưng vì <strong>kiến thức cơ bản con chưa thuộc vững</strong> nên khi gặp các câu biến đổi tích đoạn thẳng con hay bị lúng túng đúng không nào? 
+            </p>
+            <p style="margin-top: 8px;">
+                Không sao cả! Thầy đã soạn sẵn lời giải chi tiết từng bước dưới đây như một tấm bản đồ kho báu. Con hãy <strong>đọc kỹ, chép lại và luyện tập theo cho thật quen tay</strong> nhé!
+            </p>
+        </div>
+    </div>
+
+    <!-- PROBLEM STATEMENT -->
+    <div class="problem-card">
+        <h2>📘 Đề Bài 15 (Tóm tắt nhiệm vụ)</h2>
+        <div class="problem-text">
+            Cho <strong>&Delta;ABC</strong>, điểm <strong>M</strong> là trung điểm của <strong>AB</strong>, vẽ <strong>MN // BC</strong> với <strong>N</strong> thuộc cạnh <strong>AC</strong>.<br>
+            • <strong>Câu a:</strong> Chứng minh <strong>N</strong> là trung điểm của <strong>AC</strong>. <em>(Đã xong ở phần trước)</em><br>
+            • <strong>Câu b:</strong> Tia phân giác của góc <strong>A</strong> cắt cạnh <strong>BC</strong> tại điểm <strong>I</strong>. Trên tia <strong>IN</strong> lấy điểm <strong>K</strong> sao cho <strong>KN = NI</strong>. Tứ giác <strong>AICK</strong> là hình gì? Vì sao? <em>(Đã chứng minh được là <strong>Hình bình hành</strong>)</em><br>
+            <span class="highlight-c">🎯 MỤC TIÊU CÂU c: Chứng minh IB &middot; NC = AK &middot; MB</span>
+        </div>
+    </div>
+
+    <!-- VISUAL GEOMETRY DIAGRAM -->
+    <div class="diagram-card">
+        <h3>🎨 Hình Vẽ Trực Quan (Nhìn hình là hiểu ngay!)</h3>
+        <p style="color: var(--text-muted); margin-bottom: 15px;">Chú ý các đoạn thẳng cùng màu hoặc có ký hiệu gạch giống nhau thì <strong>bằng nhau</strong> nhé!</p>
+        
+        <svg width="100%" height="310" viewBox="0 0 520 310" style="max-width: 520px; background: #F8FAFC; border-radius: 15px; border: 2px solid #E2E8F0;">
+            <!-- Parallelogram AICK shaded softly -->
+            <polygon points="170,40 198.7,260 350,260 321.3,40" fill="rgba(85, 239, 196, 0.18)" stroke="none"/>
+
+            <!-- Main Triangle ABC -->
+            <polygon points="170,40 70,260 350,260" fill="none" stroke="#2D3436" stroke-width="3"/>
+
+            <!-- Segment MN (Midsegment) -->
+            <line x1="120" y1="150" x2="260" y2="150" stroke="#0984E3" stroke-width="2.5" stroke-dasharray="6,4"/>
+
+            <!-- Angle Bisector AI -->
+            <line x1="170" y1="40" x2="198.7" y2="260" stroke="#E84393" stroke-width="3"/>
+
+            <!-- Line IK passing through N -->
+            <line x1="198.7" y1="260" x2="321.3" y2="40" stroke="#00B894" stroke-width="2.5" stroke-dasharray="5,5"/>
+
+            <!-- Parallelogram sides AK and CK -->
+            <line x1="170" y1="40" x2="321.3" y2="40" stroke="#FF6B6B" stroke-width="3"/>
+            <line x1="350" y1="260" x2="321.3" y2="40" stroke="#6C5CE7" stroke-width="2.5"/>
+
+            <!-- Equal segment ticks on AB (AM = MB) -->
+            <line x1="140" y1="93" x2="150" y2="98" stroke="#D63031" stroke-width="3"/>
+            <line x1="90" y1="203" x2="100" y2="208" stroke="#D63031" stroke-width="3"/>
+
+            <!-- Equal segment ticks on AC (AN = NC) -->
+            <line x1="210" y1="98" x2="220" y2="92" stroke="#0984E3" stroke-width="3"/>
+            <line x1="213" y1="103" x2="223" y2="97" stroke="#0984E3" stroke-width="3"/>
+            <line x1="300" y1="208" x2="310" y2="202" stroke="#0984E3" stroke-width="3"/>
+            <line x1="303" y1="213" x2="313" y2="207" stroke="#0984E3" stroke-width="3"/>
+
+            <!-- Angle bisector arcs at A -->
+            <path d="M 157,68 A 30,30 0 0,0 174,70" fill="none" stroke="#E84393" stroke-width="2.5"/>
+            <path d="M 174,74 A 34,34 0 0,0 192,65" fill="none" stroke="#E84393" stroke-width="2.5"/>
+
+            <!-- Points -->
+            <circle cx="170" cy="40" r="5" fill="#2D3436"/>
+            <circle cx="70" cy="260" r="5" fill="#2D3436"/>
+            <circle cx="350" cy="260" r="5" fill="#2D3436"/>
+            <circle cx="120" cy="150" r="5" fill="#0984E3"/>
+            <circle cx="260" cy="150" r="5" fill="#0984E3"/>
+            <circle cx="198.7" cy="260" r="5" fill="#E84393"/>
+            <circle cx="321.3" cy="40" r="5" fill="#FF6B6B"/>
+
+            <!-- Labels -->
+            <text x="162" y="28" font-weight="900" font-size="16" fill="#2D3436">A</text>
+            <text x="50" y="272" font-weight="900" font-size="16" fill="#2D3436">B</text>
+            <text x="358" y="272" font-weight="900" font-size="16" fill="#2D3436">C</text>
+            <text x="98" y="152" font-weight="900" font-size="16" fill="#0984E3">M</text>
+            <text x="270" y="155" font-weight="900" font-size="16" fill="#0984E3">N</text>
+            <text x="195" y="282" font-weight="900" font-size="16" fill="#E84393">I</text>
+            <text x="328" y="38" font-weight="900" font-size="16" fill="#FF6B6B">K</text>
+
+            <!-- Legend -->
+            <rect x="385" y="90" width="125" height="115" rx="10" fill="white" stroke="#CBD5E1"/>
+            <text x="395" y="112" font-weight="800" font-size="12" fill="#334155">CHÚ THÍCH MÀU:</text>
+            <line x1="395" y1="130" x2="420" y2="130" stroke="#E84393" stroke-width="3"/>
+            <text x="426" y="134" font-size="11" font-weight="700" fill="#475569">Phân giác AI</text>
+            <line x1="395" y1="155" x2="420" y2="155" stroke="#FF6B6B" stroke-width="3"/>
+            <text x="426" y="159" font-size="11" font-weight="700" fill="#475569">AK = IC</text>
+            <rect x="395" y="172" width="25" height="14" fill="rgba(85, 239, 196, 0.35)"/>
+            <text x="426" y="183" font-size="11" font-weight="700" fill="#475569">HBH AICK</text>
+        </svg>
+    </div>
+
+    <!-- 3 CLUES FROM PREVIOUS PARTS -->
+    <h2 style="text-align: center; color: #2D3436; margin-bottom: 18px; font-size: 1.5rem;">🧰 Túi Đồ Nghề Đã Có Sẵn Từ Giả Thiết & Câu a, b</h2>
+    <div class="clues-grid">
+        <div class="clue-box">
+            <div class="clue-title">🔑 Manh mối 1 (Từ giả thiết)</div>
+            <p><strong>M</strong> là trung điểm của cạnh <strong>AB</strong> nên hai nửa bằng nhau:</p>
+            <div class="math-pill">MB = MA</div>
+        </div>
+        <div class="clue-box clue-2">
+            <div class="clue-title">🔑 Manh mối 2 (Từ câu a)</div>
+            <p><strong>N</strong> là trung điểm của cạnh <strong>AC</strong> nên hai nửa bằng nhau:</p>
+            <div class="math-pill">NC = NA</div>
+        </div>
+        <div class="clue-box clue-3">
+            <div class="clue-title">🔑 Manh mối 3 (Từ câu b)</div>
+            <p><strong>AICK</strong> là hình bình hành nên hai cạnh đối bằng nhau:</p>
+            <div class="math-pill">AK = IC</div>
+        </div>
+    </div>
+
+    <!-- STEP BY STEP EXPLANATION -->
+    <div class="steps-container">
+        <h2>🧭 HƯỚNG DẪN TƯ DUY TỪNG BƯỚC (DỄ NHƯ ĂN KẸO!)</h2>
+
+        <!-- Step 1 -->
+        <div class="step-item step-1">
+            <div class="step-num">1</div>
+            <div class="step-body">
+                <h3>Phân tích điều cần chứng minh bằng cách "Chuyển tích thành tỉ số"</h3>
+                <p>Đề bài yêu cầu chứng minh đẳng thức tích: <strong>IB &middot; NC = AK &middot; MB</strong>.</p>
+                <p>Mẹo của thầy: Muốn chứng minh 2 tích bằng nhau, ta phải đưa nó về <strong>2 phân số (tỉ số) bằng nhau</strong>! Chia hai vế ta được:</p>
+                <div class="formula-box">
+                    <span class="frac"><span class="num">IB</span><span class="den">MB</span></span> = <span class="frac"><span class="num">AK</span><span class="den">NC</span></span>
+                    &nbsp;&nbsp;(hoặc&nbsp;&nbsp;
+                    <span class="frac"><span class="num">IB</span><span class="den">AK</span></span> = <span class="frac"><span class="num">MB</span><span class="den">NC</span></span>)
+                </div>
+                <p>🤔 <em>Ối! Sao đoạn <strong>AK</strong> lại nằm tít phía trên còn <strong>MB</strong> nằm bên trái, chẳng liên quan gì nhau thế này?</em> Bình tĩnh, sang Bước 2 nhé!</p>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-item step-2">
+            <div class="step-num">2</div>
+            <div class="step-body">
+                <h3>Dùng phép "Thay thế người đóng thế" (Lấy từ Túi Đồ Nghề)</h3>
+                <p>Vì các đoạn thẳng đang đứng xa nhau, ta dùng các đoạn bằng nhau ở câu a và câu b để thay thế vào:</p>
+                <ul style="margin-left: 22px; margin-top: 6px;">
+                    <li>Thay <strong>NC</strong> bằng <strong>NA</strong> (vì <strong>N</strong> là trung điểm của <strong>AC</strong>)</li>
+                    <li>Thay <strong>MB</strong> bằng <strong>MA</strong> (vì <strong>M</strong> là trung điểm của <strong>AB</strong>)</li>
+                    <li>Thay <strong>AK</strong> bằng <strong>IC</strong> (vì <strong>AICK</strong> là hình bình hành)</li>
+                </ul>
+                <p style="margin-top: 10px;">Lúc này, đẳng thức cần chứng minh biến hình thành:</p>
+                <div class="formula-box">
+                    IB &middot; NA = IC &middot; MA &nbsp;&nbsp;&Longleftrightarrow;&nbsp;&nbsp; 
+                    <span class="frac"><span class="num">IB</span><span class="den">IC</span></span> = <span class="frac"><span class="num">MA</span><span class="den">NA</span></span>
+                </div>
+                <p>🎉 <strong>TUYỆT VỜI!</strong> Nhìn tỉ số <strong><span class="frac"><span class="num">IB</span><span class="den">IC</span></span> = <span class="frac"><span class="num">MA</span><span class="den">NA</span></span></strong> quen chưa nào? Tất cả đều nằm gọn trong <strong>&Delta;ABC</strong>!</p>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-item step-3">
+            <div class="step-num">3</div>
+            <div class="step-body">
+                <h3>Gọi tên "Vũ khí bí mật": Tính chất đường phân giác!</h3>
+                <p>Trong <strong>&Delta;ABC</strong>, đề bài cho <strong>AI</strong> là tia phân giác của góc <strong>A</strong> (với <strong>I &isin; BC</strong>).</p>
+                <p>Theo đúng định lý đường phân giác của tam giác <em>(cái mà thầy dặn Bảo Bảo phải học thuộc lòng đó!)</em>, ta có ngay:</p>
+                <div class="formula-box">
+                    <span class="frac"><span class="num">IB</span><span class="den">IC</span></span> = <span class="frac"><span class="num">AB</span><span class="den">AC</span></span>
+                </div>
+                <p>Mà <strong>AB</strong> gấp đôi <strong>MA</strong> (<strong>AB = 2MA</strong>) và <strong>AC</strong> gấp đôi <strong>NA</strong> (<strong>AC = 2NA</strong>), nên:</p>
+                <div class="formula-box">
+                    <span class="frac"><span class="num">AB</span><span class="den">AC</span></span> = 
+                    <span class="frac"><span class="num">2MA</span><span class="den">2NA</span></span> = 
+                    <span class="frac"><span class="num">MA</span><span class="den">NA</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-item step-4">
+            <div class="step-num">4</div>
+            <div class="step-body">
+                <h3>Lắp ghép tất cả lại và Chốt hạ!</h3>
+                <p>Từ Bước 3, ta suy ra được: <strong><span class="frac"><span class="num">IB</span><span class="den">IC</span></span> = <span class="frac"><span class="num">MA</span><span class="den">NA</span></span></strong>.</p>
+                <p>Nhân chéo hai phân số bằng nhau: <strong>IB &middot; NA = IC &middot; MA</strong>.</p>
+                <p>Bây giờ trả lại tên thật cho các "người đóng thế": thay <strong>NA = NC</strong>, <strong>IC = AK</strong>, <strong>MA = MB</strong>.</p>
+                <div class="formula-box" style="background: #FFEAA7; border-color: #F39C12;">
+                    &rArr; IB &middot; NC = AK &middot; MB (Điều phải chứng minh) 🏆
+                </div>
+                <button class="btn-fun" onclick="toggleTip()">🎁 Bấm vào đây để nhận "Mẹo nhớ nhanh" của thầy!</button>
+                <div id="secret-tip">
+                    💡 <strong>BÍ QUYẾT GHI NHỚ:</strong> Cứ thấy đề bài cho <em>"Tia phân giác cắt cạnh đối diện"</em> + bắt chứng minh <em>"tích 2 đoạn thẳng bằng nhau"</em> &rarr; 99% là dùng <strong>Tính chất đường phân giác</strong> để lập tỉ số, rồi thay các đoạn bằng nhau vào nhân chéo là ra!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLEAN NOTEBOOK SOLUTION -->
+    <div class="notebook-card">
+        <h2>✍️ BÀI TRÌNH BÀY MẪU VÀO VỞ (Bảo Bảo chép và học thuộc cách trình bày này nhé!)</h2>
+        <div class="notebook-lines">
+            <p><strong>Giải câu c:</strong></p>
+            <p>• Vì <strong>M</strong> là trung điểm của <strong>AB</strong> (giả thiết) nên <strong>AB = 2MA</strong> và <strong>MA = MB</strong>.</p>
+            <p>• Vì <strong>N</strong> là trung điểm của <strong>AC</strong> (chứng minh câu a) nên <strong>AC = 2NA</strong> và <strong>NA = NC</strong>.</p>
+            <p>• Vì tứ giác <strong>AICK</strong> là hình bình hành (chứng minh câu b) nên <strong>IC = AK</strong> (hai cạnh đối bằng nhau).</p>
+            <p>• Xét <strong>&Delta;ABC</strong> có <strong>AI</strong> là tia phân giác của <strong>&#770;BAC</strong> (<strong>I &isin; BC</strong>), theo tính chất đường phân giác của tam giác ta có:</p>
+            <p style="padding-left: 25px; font-weight: 800; color: #0984E3;">
+                <span class="frac"><span class="num">IB</span><span class="den">IC</span></span> = <span class="frac"><span class="num">AB</span><span class="den">AC</span></span>
+            </p>
+            <p>• Mà <span class="frac"><span class="num">AB</span><span class="den">AC</span></span> = <span class="frac"><span class="num">2MA</span><span class="den">2NA</span></span> = <span class="frac"><span class="num">MA</span><span class="den">NA</span></span>, suy ra:</p>
+            <p style="padding-left: 25px; font-weight: 800; color: #0984E3;">
+                <span class="frac"><span class="num">IB</span><span class="den">IC</span></span> = <span class="frac"><span class="num">MA</span><span class="den">NA</span></span> &nbsp;&rArr;&nbsp; IB &middot; NA = IC &middot; MA
+            </p>
+            <p>• Thay <strong>NA = NC</strong>, <strong>IC = AK</strong> và <strong>MA = MB</strong> vào đẳng thức trên, ta được:</p>
+            <p style="padding-left: 25px; font-weight: 900; color: #D63031; font-size: 1.2rem;">
+                IB &middot; NC = AK &middot; MB (đpcm).
+            </p>
+        </div>
+    </div>
+
+    <!-- HOMEWORK REMINDER -->
+    <div class="homework-card">
+        <h2>📌 NHIỆM VỤ QUAN TRỌNG SAU KHI XEM XONG FILE NÀY</h2>
+        <ul class="homework-list">
+            <li>✅ <strong>Bước 1:</strong> Đọc kỹ từng bước ở trên, tự gấp tài liệu lại và viết lại lời giải câu c vào vở nháp ít nhất <strong>2 lần</strong> cho thật nhuần nhuyễn.</li>
+            <li>✅ <strong>Bước 2:</strong> Tiếp tục làm hết các bài còn lại trong <strong>đề cương ôn tập</strong> ở trường.</li>
+            <li>✅ <strong>Bước 3 (Rất quan trọng):</strong> Đánh dấu và <strong>tổng hợp lại danh sách những bài con chưa làm được</strong> (hoặc làm còn lúng túng) gửi trước cho thầy, để buổi học sau thầy trò mình cùng xử lý dứt điểm nhé!</li>
+        </ul>
+    </div>
+
+    <!-- MOTIVATIONAL QUOTE FOOTER -->
+    <div class="quote-footer">
+        <!-- Cute Star SVG -->
+        <svg width="65" height="65" viewBox="0 0 100 100" style="margin-bottom: 10px;">
+            <polygon points="50,5 63,35 95,38 71,59 78,90 50,73 22,90 29,59 5,38 37,35" fill="#FFEAA7" stroke="#FDCB6E" stroke-width="3"/>
+            <circle cx="42" cy="48" r="4" fill="#2D3436"/>
+            <circle cx="58" cy="48" r="4" fill="#2D3436"/>
+            <path d="M 43,58 Q 50,65 57,58" fill="none" stroke="#2D3436" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="quote-text">
+            "Thiên tài chỉ có 1% là cảm hứng, 99% còn lại là mồ hôi và sự kiên trì luyện tập!"
+        </div>
+        <div class="quote-sub">
+            Không có bài toán nào khó, chỉ có bài toán mình chưa làm đủ nhiều lần mà thôi. Cố lên Bảo Bảo, thầy luôn đồng hành cùng con! 💪🔥
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleTip() {
+        var tip = document.getElementById("secret-tip");
+        if (tip.style.display === "none" || tip.style.display === "") {
+            tip.style.display = "block";
+        } else {
+            tip.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
