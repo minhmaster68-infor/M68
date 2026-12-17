@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bí Kíp Chinh Phục Hình Học Lớp 8 - Bài 16, 17, 18</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f4f7ff;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+
+      /* Theme Bài 16: San hô - Vàng hổ phách */
+      --b16-main: #f97316;
+      --b16-dark: #c2410c;
+      --b16-soft: #fff7ed;
+      --b16-border: #fed7aa;
+
+      /* Theme Bài 17: Xanh ngọc - Lục bảo */
+      --b17-main: #0d9488;
+      --b17-dark: #0f766e;
+      --b17-soft: #f0fdfa;
+      --b17-border: #99f6e4;
+
+      /* Theme Bài 18: Tím điện - Hồng cánh sen */
+      --b18-main: #7c3aed;
+      --b18-dark: #5b21b6;
+      --b18-soft: #f5f3ff;
+      --b18-border: #ddd6fe;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-soft: 0 10px 30px -10px rgba(30, 41, 59, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg-page);
+      background-image:
+        radial-gradient(at 10% 10%, rgba(124, 58, 237, 0.08) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(249, 115, 22, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(13, 148, 136, 0.08) 0px, transparent 50%);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    /* Header Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4c1d95 100%);
+      color: #fff;
+      padding: 36px 20px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -24px;
+      left: 0;
+      width: 100%;
+      height: 48px;
+      background: var(--bg-page);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(6px);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+      color: #fde68a;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1rem;
+      color: #e0e7ff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 980px;
+      margin: -20px auto 0;
+      padding: 0 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Thanh điều khiển & Tiến độ */
+    .control-bar {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .progress-wrap {
+      flex: 1 1 260px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316, #0d9488, #7c3aed);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-outline {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #e2e8f0;
+    }
+
+    /* Hộp bí kíp bỏ túi */
+    .toolbox {
+      background: linear-gradient(135deg, #fefce8 0%, #fffbeb 100%);
+      border: 2px dashed #f59e0b;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .toolbox-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #b45309;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .tool-item {
+      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-left: 4px solid #f59e0b;
+      font-size: 0.88rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .tool-item strong {
+      display: block;
+      color: #92400e;
+      margin-bottom: 3px;
+    }
+
+    /* Card từng bài toán */
+    .problem-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 34px;
+      overflow: hidden;
+      border: 2px solid transparent;
+    }
+
+    .problem-card.theme-16 { border-color: var(--b16-border); }
+    .problem-card.theme-17 { border-color: var(--b17-border); }
+    .problem-card.theme-18 { border-color: var(--b18-border); }
+
+    .problem-header {
+      padding: 20px 24px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-16 .problem-header { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+    .theme-17 .problem-header { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+    .theme-18 .problem-header { background: linear-gradient(135deg, #6d28d9, #ec4899); }
+
+    .problem-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag-level {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .problem-body {
+      padding: 24px;
+    }
+
+    /* Đề bài + Hình vẽ */
+    .statement-box {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+    }
+
+    .theme-16 .statement-box { background: var(--b16-soft); border: 1.5px solid var(--b16-border); }
+    .theme-17 .statement-box { background: var(--b17-soft); border: 1.5px solid var(--b17-border); }
+    .theme-18 .statement-box { background: var(--b18-soft); border: 1.5px solid var(--b18-border); }
+
+    @media (max-width: 768px) {
+      .statement-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .statement-text h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      color: #475569;
+    }
+
+    .statement-text p {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .statement-text ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .statement-text li {
+      margin-bottom: 5px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .svg-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* Từng câu giải chi tiết */
+    .part-block {
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .part-block.done {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .part-head {
+      background: #f8fafc;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    .part-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-16 .part-title { color: var(--b16-dark); }
+    .theme-17 .part-title { color: var(--b17-dark); }
+    .theme-18 .part-title { color: var(--b18-dark); }
+
+    .part-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-sol-btn {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+      font-family: inherit;
+    }
+
+    .toggle-sol-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .check-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #15803d;
+      cursor: pointer;
+      background: #dcfce7;
+      padding: 5px 11px;
+      border-radius: 8px;
+      user-select: none;
+    }
+
+    .check-done input {
+      accent-color: #16a34a;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .part-content {
+      padding: 16px 20px;
+      background: #ffffff;
+    }
+
+    .part-content.hidden-sol {
+      display: none;
+    }
+
+    /* Hộp Mẹo tư duy */
+    .mind-tip {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: #1e40af;
+    }
+
+    .mind-tip strong {
+      color: #1d4ed8;
+    }
+
+    /* Các bước trình bày bài làm */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #fafafa;
+      border: 1px solid #f1f5f9;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .theme-16 .step-num { background: var(--b16-main); }
+    .theme-17 .step-num { background: var(--b17-main); }
+    .theme-18 .step-num { background: var(--b18-main); }
+
+    .step-text {
+      font-size: 0.96rem;
+    }
+
+    .math {
+      font-family: 'JetBrains Mono', monospace;
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.91em;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .frac .num {
+      border-bottom: 1.5px solid #0f172a;
+      padding: 0 4px 2px;
+    }
+
+    .frac .den {
+      padding: 2px 4px 0;
+    }
+
+    .result-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-16 .result-banner { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .theme-17 .result-banner { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .theme-18 .result-banner { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+
+    .angle {
+      position: relative;
+      display: inline-block;
+      padding-top: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .control-bar, .toggle-sol-btn, .check-done { display: none !important; }
+      .part-content.hidden-sol { display: block !important; }
+      .problem-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-badge">TOÁN HÌNH LỚP 8 • ÔN TẬP TRỌNG TÂM</div>
+    <h1>Chinh Phục Hình Học Không Khó!</h1>
+    <p>Lời giải siêu chi tiết từng bước, có mẹo tư duy và hình vẽ trực quan dành riêng cho em. Cứ đọc chậm từng dòng, chắc chắn em sẽ làm được!</p>
+  </header>
+
+  <main class="container">
+    <!-- Thanh tiến độ & Chế độ luyện tập -->
+    <div class="control-bar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Tiến độ hoàn thành của em</span>
+          <span id="progress-text">0 / 9 câu (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-toggle-all" onclick="toggleAllSolutions()">
+          🙈 Ẩn tất cả lời giải (Tự luyện)
+        </button>
+        <button class="btn btn-outline" onclick="window.print()">
+          🖨️ In phiếu học tập
+        </button>
+      </div>
+    </div>
+
+    <!-- Hộp bí kíp bỏ túi -->
+    <section class="toolbox">
+      <div class="toolbox-title">🎒 5 "Vũ Khí" Lớp 8 Em Cần Nhớ Trong 3 Bài Này</div>
+      <div class="toolbox-grid">
+        <div class="tool-item">
+          <strong>1. Hình bình hành</strong>
+          Tứ giác có <b>1 cặp cạnh đối vừa song song vừa bằng nhau</b> là hình bình hành. Hai đường chéo cắt nhau tại trung điểm mỗi đường.
+        </div>
+        <div class="tool-item">
+          <strong>2. Hình chữ nhật</strong>
+          Tứ giác có <b>3 góc vuông</b> là hình chữ nhật. Các cạnh đối bằng nhau, hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường.
+        </div>
+        <div class="tool-item">
+          <strong>3. Đường trung bình tam giác</strong>
+          Đoạn nối <b>2 trung điểm</b> của hai cạnh thì <b>song song</b> với cạnh thứ 3 và <b>bằng nửa</b> cạnh thứ 3.
+        </div>
+        <div class="tool-item">
+          <strong>4. Định lí Thalès &amp; Phân giác</strong>
+          Song song ⇒ tỉ lệ đoạn thẳng. Tia phân giác trong tam giác chia cạnh đối thành 2 đoạn tỉ lệ với 2 cạnh kề.
+        </div>
+        <div class="tool-item">
+          <strong>5. Trực tâm tam giác</strong>
+          Giao điểm 2 đường cao là trực tâm ⇒ đường thẳng nối đỉnh thứ 3 với trực tâm chính là <b>đường cao thứ 3</b> (vuông góc cạnh đối).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BÀI 16 ==================== -->
+    <article class="problem-card theme-16">
+      <div class="problem-header">
+        <h2>🔥 Bài 16: Hình bình hành &amp; Tam giác cân</h2>
+        <span class="tag-level">Mức độ: Cơ bản → Khá</span>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Cho tam giác <span class="math">ABC</span> vuông tại <span class="math">A</span> và <span class="math">AB &lt; AC</span>. Gọi <span class="math">D, E, F</span> lần lượt là trung điểm của <span class="math">AB, BC</span> và <span class="math">AC</span>. Gọi <span class="math">K</span> là trung điểm của <span class="math">DE</span>.</p>
+            <ul>
+              <li>a) Tứ giác <span class="math">DBEF</span> là hình gì? Tại sao?</li>
+              <li>b) Chứng minh <span class="math">B, K, F</span> thẳng hàng.</li>
+              <li>c) Chứng minh tam giác <span class="math">KAF</span> cân.</li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Bài 16 -->
+            <svg viewBox="0 0 330 245" width="320">
+              <!-- Tô màu nhẹ hình bình hành DBEF -->
+              <polygon points="60,130 60,50 170,130 170,210" fill="#fff7ed" opacity="0.9"/>
+              <!-- Tam giác KAF nét nhấn -->
+              <polygon points="115,130 60,210 170,210" fill="#fef3c7" opacity="0.65"/>
+
+              <!-- Góc vuông tại A và D, E -->
+              <polyline points="60,196 74,196 74,210" fill="none" stroke="#64748b" stroke-width="1.5"/>
+              <polyline points="60,118 72,118 72,130" fill="none" stroke="#ef4444" stroke-width="1.3"/>
+              <polyline points="158,130 158,142 170,142" fill="none" stroke="#ef4444" stroke-width="1.3"/>
+
+              <!-- Tam giác ABC -->
+              <polygon points="60,210 60,50 280,210" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+
+              <!-- Đường trung bình DE, EF -->
+              <line x1="60" y1="130" x2="170" y2="130" stroke="#f97316" stroke-width="2.2"/>
+              <line x1="170" y1="130" x2="170" y2="210" stroke="#f97316" stroke-width="2.2"/>
+
+              <!-- Đường chéo BF đi qua K -->
+              <line x1="60" y1="50" x2="170" y2="210" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+
+              <!-- Hai cạnh bên tam giác KAF -->
+              <line x1="115" y1="130" x2="60" y2="210" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="115" y1="130" x2="170" y2="210" stroke="#dc2626" stroke-width="2.2"/>
+
+              <!-- Đánh dấu bằng nhau trên AB, AC, DE -->
+              <line x1="55" y1="90" x2="65" y2="90" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="55" y1="170" x2="65" y2="170" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="115" y1="205" x2="115" y2="215" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="225" y1="205" x2="225" y2="215" stroke="#0f172a" stroke-width="1.8"/>
+
+              <!-- Các điểm -->
+              <circle cx="60" cy="210" r="3.5" fill="#1e293b"/>
+              <circle cx="60" cy="50" r="3.5" fill="#1e293b"/>
+              <circle cx="280" cy="210" r="3.5" fill="#1e293b"/>
+              <circle cx="60" cy="130" r="4" fill="#ea580c"/>
+              <circle cx="170" cy="130" r="4" fill="#ea580c"/>
+              <circle cx="170" cy="210" r="4" fill="#ea580c"/>
+              <circle cx="115" cy="130" r="4.5" fill="#2563eb"/>
+
+              <!-- Nhãn chữ -->
+              <text x="42" y="222" font-weight="800" font-size="14" fill="#1e293b">A</text>
+              <text x="54" y="39" font-weight="800" font-size="14" fill="#1e293b">B</text>
+              <text x="286" y="218" font-weight="800" font-size="14" fill="#1e293b">C</text>
+              <text x="40" y="135" font-weight="800" font-size="14" fill="#ea580c">D</text>
+              <text x="178" y="127" font-weight="800" font-size="14" fill="#ea580c">E</text>
+              <text x="166" y="230" font-weight="800" font-size="14" fill="#ea580c">F</text>
+              <text x="111" y="119" font-weight="800" font-size="14" fill="#2563eb">K</text>
+            </svg>
+            <div class="svg-caption">Hình minh họa Bài 16</div>
+          </div>
+        </div>
+
+        <!-- Câu 16a -->
+        <div class="part-block" id="block-16a">
+          <div class="part-head">
+            <div class="part-title">📌 Câu a) Tứ giác DBEF là hình gì? Tại sao?</div>
+            <div class="part-actions">
+              <button class="toggle-sol-btn" onclick="toggleOne('16a', this)">Ẩn lời giải</button>
+              <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'block-16a')"> Đã hiểu</label>
+            </div>
+          </div>
+          <div class="part-content" id="sol-16a">
+            <div class="mind-tip">
+              💡 <strong>Mẹo tư duy:</strong> Đề cho nhiều <b>trung điểm</b> (<span class="math">D, E, F</span>) ⇒ nghĩ ngay tới <b>đường trung bình của tam giác</b> để tìm các cạnh song song và bằng nhau!
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text">Xét <span class="math">△ABC</span>, ta có <span class="math">E</span> là trung điểm của <span class="math">BC</span> và <span class="math">F</span> là trung điểm của <span class="math">AC</span> (giả thiết).</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text">Suy ra <span class="math">EF</span> là <b>đường trung bình</b> của <span class="math">△ABC</span>.<br>
+                  ⇒ <span class="math">EF // AB</span> và <span class="math">EF = <span class="frac"><span class="num">1</span><span class="den">2</span></span>AB</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">Vì <span class="math">D</span> là trung điểm của <span class="math">AB</span> nên <span class="math">BD = <span class="frac"><span class="num">1</span><span class="den">2</span></span>AB</span> và <span class="math">D</span> nằm trên cạnh <span class="math">AB</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-text">Từ (2) và (3) suy ra: <span class="math">EF // BD</span> và <span class="math">EF = BD</span>.<br>
+                  Xét tứ giác <span class="math">DBEF</span> có một cặp cạnh đối vừa song song vừa bằng nhau nên là <b>hình bình hành</b>.</div>
+              </div>
+            </div>
+            <div class="result-banner">✅ Kết luận: Tứ giác DBEF là hình bình hành.</div>
+          </div>
+        </div>
+
+        <!-- Câu 16b -->
+        <div class="part-block" id="block-16b">
+          <div class="part-head">
+            <div class="part-title">📌 Câu b) Chứng minh B, K, F thẳng hàng</div>
+            <div class="part-actions">
+              <button class="toggle-sol-btn" onclick="toggleOne('16b', this)">Ẩn lời giải</button>
+              <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'block-16b')"> Đã hiểu</label>
+            </div>
+          </div>
+          <div class="part-content" id="sol-16b">
+            <div class="mind-tip">
+              💡 <strong>Mẹo tư duy:</strong> Muốn chứng minh 3 điểm thẳng hàng trong hình bình hành, ta nhớ tính chất: <b>Hai đường chéo cắt nhau tại trung điểm của mỗi đường</b>. Nhìn hình thấy <span class="math">DE</span> và <span class="math">BF</span> chính là 2 đường chéo của hình bình hành <span class="math">DBEF</span>!
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text">Theo câu a), tứ giác <span class="math">DBEF</span> là hình bình hành nên hai đường chéo <span class="math">DE</span> và <span class="math">BF</span> cắt nhau tại trung điểm của mỗi đường.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text">Mà <span class="math">K</span> là trung điểm của đường chéo <span class="math">DE</span> (theo đề bài).</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">Do đó <span class="math">K</span> cũng phải là trung điểm của đường chéo <span class="math">BF</span> ⇒ Điểm <span class="math">K</span> nằm trên đoạn thẳng <span class="math">BF</span>.</div>
+              </div>
+            </div>
+            <div class="result-banner">✅ Kết luận: Ba điểm B, K, F thẳng hàng.</div>
+          </div>
+        </div>
+
+        <!-- Câu 16c -->
+        <div class="part-block" id="block-16c">
+          <div class="part-head">
+            <div class="part-title">📌 Câu c) Chứng minh tam giác KAF cân</div>
+            <div class="part-actions">
+              <button class="toggle-sol-btn" onclick="toggleOne('16c', this)">Ẩn lời giải</button>
+              <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'block-16c')"> Đã hiểu</label>
+            </div>
+          </div>
+          <div class="part-content" id="sol-16c">
+            <div class="mind-tip">
+              💡 <strong>Mẹo tư duy:</strong> Nhìn vào <span class="math">△KAF</span>, ta đoán nó cân tại <span class="math">K</span> (tức là <span class="math">KA = KF</span>). Để chứng minh <span class="math">KA = KF</span>, ta ghép vào hai tam giác vuông <span class="math">△KDA</span> và <span class="math">△KEF</span> bằng nhau! Muốn vậy ta cần chỉ ra <span class="math">ADEF</span> là hình chữ nhật trước.
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text">Chứng minh <span class="math">ADEF</span> là hình chữ nhật:<br>
+                  • <span class="math">D, E</span> là trung điểm <span class="math">AB, BC</span> ⇒ <span class="math">DE</span> là đường trung bình của <span class="math">△ABC</span> ⇒ <span class="math">DE // AC</span> hay <span class="math">DE // AF</span>.<br>
+                  • Lại có <span class="math">EF // AB</span> (câu a) hay <span class="math">EF // AD</span>.<br>
+                  ⇒ Tứ giác <span class="math">ADEF</span> là hình bình hành. Lại có <span class="math">∠DAF = 90°</span> nên <span class="math">ADEF</span> là <b>hình chữ nhật</b>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text">Vì <span class="math">ADEF</span> là hình chữ nhật nên:<br>
+                  • <span class="math">AD = EF</span> (hai cạnh đối bằng nhau).<br>
+                  • <span class="math">∠KDA = ∠KEF = 90°</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">Xét <span class="math">△KDA</span> và <span class="math">△KEF</span> có:<br>
+                  • <span class="math">KD = KE</span> (vì <span class="math">K</span> là trung điểm <span class="math">DE</span>)<br>
+                  • <span class="math">∠KDA = ∠KEF = 90°</span><br>
+                  • <span class="math">AD = EF</span> (chứng minh trên)<br>
+                  ⇒ <span class="math">△KDA = △KEF</span> (cạnh - góc - cạnh).</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-text">Suy ra <span class="math">KA = KF</span> (hai cạnh tương ứng).</div>
+              </div>
+            </div>
+            <div class="result-banner">✅ Kết luận: Tam giác KAF cân tại K.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== BÀI 17 ==================== -->
+    <article class="problem-card theme-17">
+      <div class="problem-header">
+        <h2>💎 Bài 17: Hình chữ nhật &amp; Đường phân giác</h2>
+        <span class="tag-level">Mức độ: Cơ bản → Khá</span>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Cho tam giác <span class="math">ABC</span> vuông tại <span class="math">A</span>. Gọi <span class="math">M</span> là trung điểm của cạnh <span class="math">BC</span>. Kẻ <span class="math">MD</span> vuông góc với <span class="math">AB</span> tại <span class="math">D</span> và <span class="math">ME</span> vuông góc với <span class="math">AC</span> tại <span class="math">E</span>.</p>
+            <ul>
+              <li>a) Tứ giác <span class="math">ADME</span> là hình gì? Vì sao?</li>
+              <li>b) Giả sử <span class="math">MD = 9,5 cm</span>. Tính độ dài cạnh <span class="math">AC</span>.</li>
+              <li>c) Vẽ tia phân giác của <span class="math">∠AEB</span> cắt cạnh <span class="math">AB</span> tại <span class="math">H</span>. Vẽ tia phân giác của <span class="math">∠BEC</span> cắt cạnh <span class="math">BC</span> tại <span class="math">K</span>. Chứng minh <span class="math">HK // AC</span>.</li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Bài 17 -->
+            <svg viewBox="0 0 360 250" width="330">
+              <!-- Hình chữ nhật ADME -->
+              <rect x="60" y="130" width="120" height="80" fill="#f0fdfa"/>
+
+              <!-- Các góc vuông -->
+              <polyline points="60,196 74,196 74,210" fill="none" stroke="#64748b" stroke-width="1.5"/>
+              <polyline points="60,142 72,142 72,130" fill="none" stroke="#0d9488" stroke-width="1.5"/>
+              <polyline points="168,210 168,198 180,198" fill="none" stroke="#0d9488" stroke-width="1.5"/>
+
+              <!-- Tam giác ABC -->
+              <polygon points="60,210 60,50 300,210" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+
+              <!-- MD và ME -->
+              <line x1="180" y1="130" x2="60" y2="130" stroke="#0d9488" stroke-width="2.2"/>
+              <line x1="180" y1="130" x2="180" y2="210" stroke="#0d9488" stroke-width="2.2"/>
+
+              <!-- EB (nét phụ cho góc AEB và BEC) -->
+              <line x1="180" y1="210" x2="60" y2="50" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+              <!-- Hai tia phân giác EH và EK -->
+              <line x1="180" y1="210" x2="60" y2="150" stroke="#7c3aed" stroke-width="2"/>
+              <line x1="180" y1="210" x2="210" y2="150" stroke="#7c3aed" stroke-width="2"/>
+
+              <!-- Đoạn HK song song AC -->
+              <line x1="60" y1="150" x2="210" y2="150" stroke="#e11d48" stroke-width="2.5"/>
+
+              <!-- Các điểm -->
+              <circle cx="60" cy="210" r="3.5" fill="#1e293b"/>
+              <circle cx="60" cy="50" r="3.5" fill="#1e293b"/>
+              <circle cx="300" cy="210" r="3.5" fill="#1e293b"/>
+              <circle cx="180" cy="130" r="4" fill="#0d9488"/>
+              <circle cx="60" cy="130" r="4" fill="#0d9488"/>
+              <circle cx="180" cy="210" r="4" fill="#0d9488"/>
+              <circle cx="60" cy="150" r="4.2" fill="#e11d48"/>
+              <circle cx="210" cy="150" r="4.2" fill="#e11d48"/>
+
+              <!-- Nhãn chữ -->
+              <text x="42" y="222" font-weight="800" font-size="14" fill="#1e293b">A</text>
+              <text x="54" y="39" font-weight="800" font-size="14" fill="#1e293b">B</text>
+              <text x="306" y="218" font-weight="800" font-size="14" fill="#1e293b">C</text>
+              <text x="188" y="126" font-weight="800" font-size="14" fill="#0d9488">M</text>
+              <text x="40" y="133" font-weight="800" font-size="14" fill="#0d9488">D</text>
+              <text x="176" y="232" font-weight="800" font-size="14" fill="#0d9488">E</text>
+              <text x="40" y="156" font-weight="800" font-size="14" fill="#e11d48">H</text>
+              <text x="218" y="152" font-weight="800" font-size="14" fill="#e11d48">K</text>
+            </svg>
+            <div class="svg-caption">Hình minh họa Bài 17 (HK // AC)</div>
+          </div>
+        </div>
+
+        <!-- Câu 17a -->
+        <div class="part-block" id="block-17a">
+          <div class="part-head">
+            <div class="part-title">📌 Câu a) Tứ giác ADME là hình gì? Vì sao?</div>
+            <div class="part-actions">
+              <button class="toggle-sol-btn" onclick="toggleOne('17a', this)">Ẩn lời giải</button>
+              <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'block-17a')"> Đã hiểu</label>
+            </div>
+          </div>
+          <div class="part-content" id="sol-17a">
+            <div class="mind-tip">
+              💡 <strong>Mẹo tư duy:</strong> Đề bài cho tới <b>3 chỗ vuông góc</b> (tại <span class="math">A</span>, tại <span class="math">D</span>, tại <span class="math">E</span>). Thấy 3 góc vuông là chốt ngay <b>Hình chữ nhật</b>!
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text"><span class="math">△ABC</span> vuông tại <span class="math">A</span> ⇒ <span class="math">∠DAE = 90°</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text"><span class="math">MD ⊥ AB</span> tại <span class="math">D</span> ⇒ <span class="math">∠ADM = 90°</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text"><span class="math">ME ⊥ AC</span> tại <span class="math">E</span> ⇒ <span class="math">∠AEM = 90°</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-text">Xét tứ giác <span class="math">ADME</span> có ba góc vuông (<span class="math">∠DAE = ∠ADM = ∠AEM = 90°</span>) nên <span class="math">ADME</span> là <b>hình chữ nhật</b>.</div>
+              </div>
+            </div>
+            <div class="result-banner">✅ Kết luận: Tứ giác ADME là hình chữ nhật.</div>
+          </div>
+        </div>
+
+        <!-- Câu 17b -->
+        <div class="part-block" id="block-17b">
+          <div class="part-head">
+            <div class="part-title">📌 Câu b) Giả sử MD = 9,5 cm. Tính độ dài cạnh AC</div>
+            <div class="part-actions">
+              <button class="toggle-sol-btn" onclick="toggleOne('17b', this)">Ẩn lời giải</button>
+              <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'block-17b')"> Đã hiểu</label>
+            </div>
+          </div>
+          <div class="part-content" id="sol-17b">
+            <div class="mind-tip">
+              💡 <strong>Mẹo tư duy:</strong> Từ hình chữ nhật <span class="math">ADME</span> ta biết ngay <span class="math">AE = MD = 9,5 cm</span>. Nếu chứng minh được <span class="math">E</span> là <b>trung điểm</b> của <span class="math">AC</span> thì <span class="math">AC</span> chỉ việc nhân đôi!
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text">Vì <span class="math">ADME</span> là hình chữ nhật (câu a) nên <span class="math">AE = MD = 9,5 cm</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text">Ta có <span class="math">ME ⊥ AC</span> và <span class="math">AB ⊥ AC</span> ⇒ <span class="math">ME // AB</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">Xét <span class="math">△ABC</span> có <span class="math">ME // AB</span>. Áp dụng định lí Thalès:<br>
+                  <span class="math"><span class="frac"><span class="num">CE</span><span class="den">EA</span></span> = <span class="frac"><span class="num">CM</span><span class="den">MB</span></span> = 1</span> (vì <span class="math">M</span> là trung điểm <span class="math">BC</span> nên <span class="math">CM = MB</span>).<br>
+                  ⇒ <span class="math">CE = EA = 9,5 cm</span> (hay <span class="math">E</span> là trung điểm của <span class="math">AC</span>).</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-text">Vậy độ dài cạnh <span class="math">AC = AE + EC = 9,5 + 9,5 = 19 (cm)</span>.</div>
+              </div>
+            </div>
+            <div class="result-banner">✅ Kết luận: AC = 19 cm.</div>
+          </div>
+        </div>
+
+        <!-- Câu 17c -->
+        <div class="part-block" id="block-17c">
+          <div class="part-head">
+            <div class="part-title">📌 Câu c) Chứng minh HK song song với AC</div>
+            <div class="part-actions">
+              <button class="toggle-sol-btn" onclick="toggleOne('17c', this)">Ẩn lời giải</button>
+              <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'block-17c')"> Đã hiểu</label>
+            </div>
+          </div>
+          <div class="part-content" id="sol-17c">
+            <div class="mind-tip">
+              💡 <strong>Mẹo tư duy:</strong> Đề cho <b>2 tia phân giác</b> và bắt chứng minh <b>song song</b> (<span class="math">HK // AC</span>). Công thức vàng: Dùng <b>Tính chất đường phân giác</b> lập 2 tỉ số, nối chúng lại nhờ <span class="math">EA = EC</span> (ở câu b), rồi dùng <b>Định lí Thalès đảo</b>!
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text">Xét <span class="math">△AEB</span> có <span class="math">EH</span> là tia phân giác của <span class="math">∠AEB</span>.<br>
+                  Theo tính chất đường phân giác của tam giác ta có:<br>
+                  <span class="math"><span class="frac"><span class="num">HA</span><span class="den">HB</span></span> = <span class="frac"><span class="num">EA</span><span class="den">EB</span></span></span> &nbsp; (1)</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text">Xét <span class="math">△BEC</span> có <span class="math">EK</span> là tia phân giác của <span class="math">∠BEC</span>.<br>
+                  Theo tính chất đường phân giác của tam giác ta có:<br>
+                  <span class="math"><span class="frac"><span class="num">KC</span><span class="den">KB</span></span> = <span class="frac"><span class="num">EC</span><span class="den">EB</span></span></span> &nbsp; (2)</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">Ở câu b) ta đã chứng minh <span class="math">EA = EC</span>, suy ra hai vế phải của (1) và (2) bằng nhau:<br>
+                  <span class="math"><span class="frac"><span class="num">EA</span><span class="den">EB</span></span> = <span class="frac"><span class="num">EC</span><span class="den">EB</span></span></span> ⇒ <span class="math"><span class="frac"><span class="num">HA</span><span class="den">HB</span></span> = <span class="frac"><span class="num">KC</span><span class="den">KB</span></span></span> (hay <span class="math"><span class="frac"><span class="num">BH</span><span class="den">HA</span></span> = <span class="frac"><span class="num">BK</span><span class="den">KC</span></span></span>).</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-text">Xét <span class="math">△BAC</span> có <span class="math">H ∈ BA, K ∈ BC</span> thỏa mãn <span class="math"><span class="frac"><span class="num">BH</span><span class="den">HA</span></span> = <span class="frac"><span class="num">BK</span><span class="den">KC</span></span></span>.<br>
+                  Theo <b>định lí Thalès đảo</b> suy ra <span class="math">HK // AC</span>.</div>
+              </div>
+            </div>
+            <div class="result-banner">✅ Kết luận: HK // AC (điều phải chứng minh).</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== BÀI 18 ==================== -->
+    <article class="problem-card theme-18">
+      <div class="problem-header">
+        <h2>🚀 Bài 18: Trực tâm &amp; Hệ quả Thalès</h2>
+        <span class="tag-level">Mức độ: Khá → Nâng cao nhẹ</span>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Cho tam giác <span class="math">ABC</span> vuông tại <span class="math">A</span> có đường cao <span class="math">AH</span>. Gọi <span class="math">D, E</span> theo thứ tự là chân đường vuông góc kẻ từ <span class="math">H</span> đến <span class="math">AB, AC</span>. Gọi <span class="math">O</span> là giao điểm của <span class="math">DE</span> và <span class="math">AH</span>; <span class="math">K</span> là trung điểm của <span class="math">HC</span>.</p>
+            <ul>
+              <li>a) Tứ giác <span class="math">ADHE</span> là hình gì? Vì sao?</li>
+              <li>b) Chứng minh <span class="math">OK ⊥ AB</span> và <span class="math">BO ⊥ AK</span>.</li>
+              <li>c) Chứng minh <span class="math"><span class="frac"><span class="num">HE</span><span class="den">AB</span></span> + <span class="frac"><span class="num">DH</span><span class="den">AC</span></span> = 1</span>.</li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Bài 18 -->
+            <svg viewBox="0 0 380 260" width="340">
+              <!-- Hình chữ nhật ADHE -->
+              <polygon points="148,76 78.88,168.16 148,220 217.12,127.84" fill="#f5f3ff"/>
+
+              <!-- Tam giác ABC -->
+              <polygon points="148,76 40,220 340,220" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+
+              <!-- Đường cao AH -->
+              <line x1="148" y1="76" x2="148" y2="220" stroke="#7c3aed" stroke-width="2"/>
+
+              <!-- Hình chữ nhật: HD, HE, DE -->
+              <line x1="148" y1="220" x2="78.88" y2="168.16" stroke="#7c3aed" stroke-width="2"/>
+              <line x1="148" y1="220" x2="217.12" y2="127.84" stroke="#7c3aed" stroke-width="2"/>
+              <line x1="78.88" y1="168.16" x2="217.12" y2="127.84" stroke="#ec4899" stroke-width="2"/>
+
+              <!-- OK và phần kéo dài vuông góc AB -->
+              <line x1="244" y1="220" x2="148" y2="148" stroke="#0d9488" stroke-width="2.3"/>
+              <line x1="148" y1="148" x2="113.44" y2="122.08" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+              <!-- AK và BO (kéo dài vuông góc AK) -->
+              <line x1="148" y1="76" x2="244" y2="220" stroke="#ea580c" stroke-width="2"/>
+              <line x1="40" y1="220" x2="148" y2="148" stroke="#2563eb" stroke-width="2.2"/>
+              <line x1="148" y1="148" x2="181.23" y2="125.85" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+              <!-- Góc vuông tại H -->
+              <polyline points="148,208 160,208 160,220" fill="none" stroke="#64748b" stroke-width="1.3"/>
+              <!-- Góc vuông tại P (OK vuông góc AB) -->
+              <polyline points="121,128 127,120 119,114" fill="none" stroke="#0d9488" stroke-width="1.4"/>
+              <!-- Góc vuông tại Q (BO vuông góc AK) -->
+              <polyline points="172,132 167,123 175,117" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+
+              <!-- Các điểm -->
+              <circle cx="148" cy="76" r="3.5" fill="#1e293b"/>
+              <circle cx="40" cy="220" r="3.5" fill="#1e293b"/>
+              <circle cx="340" cy="220" r="3.5" fill="#1e293b"/>
+              <circle cx="148" cy="220" r="4" fill="#7c3aed"/>
+              <circle cx="78.88" cy="168.16" r="4" fill="#7c3aed"/>
+              <circle cx="217.12" cy="127.84" r="4" fill="#7c3aed"/>
+              <circle cx="148" cy="148" r="4.2" fill="#ec4899"/>
+              <circle cx="244" cy="220" r="4.2" fill="#0d9488"/>
+
+              <!-- Nhãn chữ -->
+              <text x="143" y="65" font-weight="800" font-size="14" fill="#1e293b">A</text>
+              <text x="23" y="226" font-weight="800" font-size="14" fill="#1e293b">B</text>
+              <text x="346" y="226" font-weight="800" font-size="14" fill="#1e293b">C</text>
+              <text x="143" y="240" font-weight="800" font-size="14" fill="#7c3aed">H</text>
+              <text x="61" y="168" font-weight="800" font-size="14" fill="#7c3aed">D</text>
+              <text x="225" y="128" font-weight="800" font-size="14" fill="#7c3aed">E</text>
+              <text x="131" y="156" font-weight="800" font-size="14" fill="#ec4899">O</text>
+              <text x="240" y="240" font-weight="800" font-size="14" fill="#0d9488">K</text>
+            </svg>
+            <div class="svg-caption">Hình minh họa Bài 18 (O là trực tâm △ABK)</div>
+          </div>
+        </div>
+
+        <!-- Câu 18a -->
+        <div class="part-block" id="block-18a">
+          <div class="part-head">
+            <div class="part-title">📌 Câu a) Tứ giác ADHE là hình gì? Vì sao?</div>
+            <div class="part-actions">
+              <button class="toggle-sol-btn" onclick="toggleOne('18a', this)">Ẩn lời giải</button>
+              <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'block-18a')"> Đã hiểu</label>
+            </div>
+          </div>
+          <div class="part-content" id="sol-18a">
+            <div class="mind-tip">
+              💡 <strong>Mẹo tư duy:</strong> Giống hệt Bài 17a! Đếm thấy 3 góc vuông tại <span class="math">A, D, E</span> ⇒ Hình chữ nhật.
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text"><span class="math">△ABC</span> vuông tại <span class="math">A</span> ⇒ <span class="math">∠DAE = 90°</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text"><span class="math">HD ⊥ AB</span> tại <span class="math">D</span> ⇒ <span class="math">∠ADH = 90°</span>; &nbsp; <span class="math">HE ⊥ AC</span> tại <span class="math">E</span> ⇒ <span class="math">∠AEH = 90°</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">Tứ giác <span class="math">ADHE</span> có ba góc vuông (<span class="math">∠DAE = ∠ADH = ∠AEH = 90°</span>) nên là <b>hình chữ nhật</b>.</div>
+              </div>
+            </div>
+            <div class="result-banner">✅ Kết luận: Tứ giác ADHE là hình chữ nhật.</div>
+          </div>
+        </div>
+
+        <!-- Câu 18b -->
+        <div class="part-block" id="block-18b">
+          <div class="part-head">
+            <div class="part-title">📌 Câu b) Chứng minh OK ⊥ AB và BO ⊥ AK</div>
+            <div class="part-actions">
+              <button class="toggle-sol-btn" onclick="toggleOne('18b', this)">Ẩn lời giải</button>
+              <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'block-18b')"> Đã hiểu</label>
+            </div>
+          </div>
+          <div class="part-content" id="sol-18b">
+            <div class="mind-tip">
+              💡 <strong>Mẹo tư duy:</strong>
+              <br>• Ý 1 (<span class="math">OK ⊥ AB</span>): Vì <span class="math">O</span> là trung điểm <span class="math">AH</span>, <span class="math">K</span> là trung điểm <span class="math">HC</span> ⇒ <span class="math">OK</span> là đường trung bình của <span class="math">△AHC</span> ⇒ <span class="math">OK // AC</span>, mà <span class="math">AC ⊥ AB</span> nên <span class="math">OK ⊥ AB</span>.
+              <br>• Ý 2 (<span class="math">BO ⊥ AK</span>): Hãy nhìn vào <span class="math">△ABK</span>! Đã có <span class="math">AH</span> là đường cao (vuông góc <span class="math">BK</span>), <span class="math">KO</span> cũng là đường cao (vuông góc <span class="math">AB</span>), cắt nhau tại <span class="math">O</span> ⇒ <span class="math">O</span> là <b>trực tâm</b>!
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text"><b>Chứng minh OK ⊥ AB:</b><br>
+                  • Vì <span class="math">ADHE</span> là hình chữ nhật nên hai đường chéo <span class="math">AH</span> và <span class="math">DE</span> cắt nhau tại trung điểm <span class="math">O</span> của mỗi đường ⇒ <span class="math">O</span> là trung điểm <span class="math">AH</span>.<br>
+                  • Lại có <span class="math">K</span> là trung điểm của <span class="math">HC</span> (giả thiết).<br>
+                  ⇒ <span class="math">OK</span> là đường trung bình của <span class="math">△AHC</span> ⇒ <span class="math">OK // AC</span>.<br>
+                  • Mà <span class="math">AC ⊥ AB</span> (<span class="math">△ABC</span> vuông tại <span class="math">A</span>) ⇒ <span class="math">OK ⊥ AB</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text"><b>Chứng minh BO ⊥ AK:</b><br>
+                  Xét <span class="math">△ABK</span>, ta có:<br>
+                  • <span class="math">AH ⊥ BC</span> tại <span class="math">H</span> (đường cao) nên <span class="math">AH ⊥ BK</span> ⇒ <span class="math">AH</span> là một đường cao của <span class="math">△ABK</span>.<br>
+                  • <span class="math">KO ⊥ AB</span> (vừa chứng minh ở trên) ⇒ <span class="math">KO</span> là đường cao thứ hai của <span class="math">△ABK</span>.<br>
+                  • Hai đường cao <span class="math">AH</span> và <span class="math">KO</span> cắt nhau tại <span class="math">O</span> ⇒ <span class="math">O</span> là <b>trực tâm</b> của <span class="math">△ABK</span>.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">Vì <span class="math">O</span> là trực tâm của <span class="math">△ABK</span> nên đường thẳng <span class="math">BO</span> là đường cao thứ ba ⇒ <span class="math">BO ⊥ AK</span>.</div>
+              </div>
+            </div>
+            <div class="result-banner">✅ Kết luận: OK ⊥ AB và BO ⊥ AK.</div>
+          </div>
+        </div>
+
+        <!-- Câu 18c -->
+        <div class="part-block" id="block-18c">
+          <div class="part-head">
+            <div class="part-title">📌 Câu c) Chứng minh <span class="math"><span class="frac"><span class="num">HE</span><span class="den">AB</span></span> + <span class="frac"><span class="num">DH</span><span class="den">AC</span></span> = 1</span></div>
+            <div class="part-actions">
+              <button class="toggle-sol-btn" onclick="toggleOne('18c', this)">Ẩn lời giải</button>
+              <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'block-18c')"> Đã hiểu</label>
+            </div>
+          </div>
+          <div class="part-content" id="sol-18c">
+            <div class="mind-tip">
+              💡 <strong>Mẹo tư duy:</strong> Câu này nhìn phân số tưởng khó nhưng cực dễ nếu dùng <b>Hệ quả định lí Thalès</b>! Ta thấy <span class="math">HE // AB</span> và <span class="math">DH // AC</span>, đưa cả hai phân số về cùng mẫu số là cạnh huyền <span class="math">BC</span>!
+            </div>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text">Ta có <span class="math">HE ⊥ AC</span> và <span class="math">AB ⊥ AC</span> ⇒ <span class="math">HE // AB</span>.<br>
+                  Xét <span class="math">△CAB</span> có <span class="math">HE // AB</span> (<span class="math">E ∈ AC, H ∈ BC</span>). Theo hệ quả định lí Thalès:<br>
+                  <span class="math"><span class="frac"><span class="num">HE</span><span class="den">AB</span></span> = <span class="frac"><span class="num">CH</span><span class="den">CB</span></span></span> &nbsp; (1)</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text">Tương tự, ta có <span class="math">DH ⊥ AB</span> và <span class="math">AC ⊥ AB</span> ⇒ <span class="math">DH // AC</span>.<br>
+                  Xét <span class="math">△BAC</span> có <span class="math">DH // AC</span> (<span class="math">D ∈ AB, H ∈ BC</span>). Theo hệ quả định lí Thalès:<br>
+                  <span class="math"><span class="frac"><span class="num">DH</span><span class="den">AC</span></span> = <span class="frac"><span class="num">BH</span><span class="den">BC</span></span></span> &nbsp; (2)</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">Cộng vế theo vế của (1) và (2) ta được:<br>
+                  <span class="math"><span class="frac"><span class="num">HE</span><span class="den">AB</span></span> + <span class="frac"><span class="num">DH</span><span class="den">AC</span></span> = <span class="frac"><span class="num">CH</span><span class="den">BC</span></span> + <span class="frac"><span class="num">BH</span><span class="den">BC</span></span> = <span class="frac"><span class="num">CH + BH</span><span class="den">BC</span></span></span></div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-text">Vì <span class="math">△ABC</span> vuông tại <span class="math">A</span> nên <span class="math">∠B, ∠C</span> nhọn ⇒ điểm <span class="math">H</span> nằm giữa <span class="math">B</span> và <span class="math">C</span> ⇒ <span class="math">CH + BH = BC</span>.<br>
+                  Suy ra: <span class="math"><span class="frac"><span class="num">HE</span><span class="den">AB</span></span> + <span class="frac"><span class="num">DH</span><span class="den">AC</span></span> = <span class="frac"><span class="num">BC</span><span class="den">BC</span></span> = 1</span>.</div>
+              </div>
+            </div>
+            <div class="result-banner">✅ Kết luận: Đã chứng minh xong! Quá gọn gàng phải không nào?</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <p class="footer-note">✨ Mẹo học giỏi Hình học lớp 8: Đọc đến đâu, lấy bút chì tô màu lên hình đến đó! Em làm được hết 3 bài này là nắm chắc 80% kiến thức học kỳ rồi đấy! ✨</p>
+  </main>
+
+  <script>
+    let allHidden = false;
+
+    function toggleOne(id, btn) {
+      const box = document.getElementById('sol-' + id);
+      box.classList.toggle('hidden-sol');
+      btn.textContent = box.classList.contains('hidden-sol') ? 'Xem lời giải' : 'Ẩn lời giải';
+    }
+
+    function toggleAllSolutions() {
+      allHidden = !allHidden;
+      const contents = document.querySelectorAll('.part-content');
+      const btns = document.querySelectorAll('.toggle-sol-btn');
+      const mainBtn = document.getElementById('btn-toggle-all');
+
+      contents.forEach(c => {
+        if (allHidden) c.classList.add('hidden-sol');
+        else c.classList.remove('hidden-sol');
+      });
+
+      btns.forEach(b => {
+        b.textContent = allHidden ? 'Xem lời giải' : 'Ẩn lời giải';
+      });
+
+      mainBtn.innerHTML = allHidden
+        ? '👀 Hiện lại tất cả lời giải'
+        : '🙈 Ẩn tất cả lời giải (Tự luyện)';
+    }
+
+    function updateProgress(checkbox, blockId) {
+      const block = document.getElementById(blockId);
+      if (checkbox.checked) block.classList.add('done');
+      else block.classList.remove('done');
+
+      const allChecks = document.querySelectorAll('.check-done input');
+      const checkedCount = document.querySelectorAll('.check-done input:checked').length;
+      const total = allChecks.length;
+      const percent = Math.round((checkedCount / total) * 100);
+
+      document.getElementById('progress-fill').style.width = percent + '%';
+      document.getElementById('progress-text').textContent = `${checkedCount} / ${total} câu (${percent}%)`;
+    }
+  </script>
+</body>
+</html>
