@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm Nang Chinh Phục Đại Số Lớp 8 - Bài 19 đến 25</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #faf7f0;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --gold: #b45309;
+      --gold-light: #fef3c7;
+      --crimson: #9f1239;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-soft: 0 12px 32px -10px rgba(30, 41, 59, 0.13);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--bg-page);
+      /* Họa tiết chấm lưới nhẹ nhàng */
+      background-image:
+        radial-gradient(rgba(180, 83, 9, 0.08) 1.2px, transparent 1.2px),
+        radial-gradient(at 15% 15%, rgba(245, 158, 11, 0.10) 0px, transparent 45%),
+        radial-gradient(at 85% 25%, rgba(13, 148, 136, 0.09) 0px, transparent 45%),
+        radial-gradient(at 50% 85%, rgba(124, 58, 237, 0.08) 0px, transparent 50%);
+      background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+      color: var(--text-main);
+      line-height: 1.72;
+      padding-bottom: 70px;
+    }
+
+    /* ===== HERO BANNER VỚI HOA VĂN CỔ ĐIỂN ===== */
+    .hero {
+      background: linear-gradient(135deg, #2b1055 0%, #4a154b 45%, #7c2d12 100%);
+      color: #fff;
+      padding: 42px 20px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(253, 230, 138, 0.16);
+      border: 1.5px solid rgba(253, 230, 138, 0.55);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #fde68a;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fffbeb;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #fde68a;
+      max-width: 680px;
+      margin: 0 auto;
+      opacity: 0.94;
+    }
+
+    .hero-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1000px;
+      margin: -22px auto 0;
+      padding: 0 18px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ===== THANH TIẾN ĐỘ & ĐIỀU KHIỂN ===== */
+    .control-bar {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      border: 2px solid #fde68a;
+    }
+
+    .progress-wrap { flex: 1 1 260px; }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #78350f;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 13px;
+      background: #fef3c7;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #fcd34d;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444, #8b5cf6, #10b981);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(180, 83, 9, 0.4); }
+
+    .btn-outline {
+      background: #fffbeb;
+      color: #78350f;
+      border: 1.5px solid #fcd34d;
+    }
+
+    .btn-outline:hover { background: #fef3c7; }
+
+    /* ===== CUỐN THƯ LỜI XƯA RĂN DẠY ===== */
+    .ancient-scroll {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #d97706;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      margin-bottom: 26px;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .scroll-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      opacity: 0.75;
+    }
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    .scroll-header {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .proverb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .proverb-card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border-left: 4px solid #b45309;
+      box-shadow: 0 3px 8px rgba(146, 64, 14, 0.08);
+    }
+
+    .proverb-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: #7c2d12;
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+
+    .proverb-meaning {
+      font-size: 0.88rem;
+      color: #451a03;
+    }
+
+    /* ===== LỚP HỌC NỀN TẢNG CẤP TỐC ===== */
+    .foundation-box {
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .foundation-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1e40af;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .foundation-sub {
+      font-size: 0.94rem;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    .foundation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .f-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-top: 4px solid #3b82f6;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+
+    .f-card.c2 { border-top-color: #10b981; }
+    .f-card.c3 { border-top-color: #f59e0b; }
+    .f-card.c4 { border-top-color: #8b5cf6; }
+
+    .f-card h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .formula-pill {
+      display: block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin: 6px 0;
+    }
+
+    /* ===== CARD TỪNG BÀI TOÁN ===== */
+    .problem-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 34px;
+      overflow: hidden;
+      border: 2px solid #e2e8f0;
+      transition: border-color 0.25s ease;
+    }
+
+    .problem-card.done { border-color: #22c55e; }
+
+    /* Màu sắc độc đáo cho 7 bài */
+    .t-19 .problem-header { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+    .t-20 .problem-header { background: linear-gradient(135deg, #7c3aed, #db2777); }
+    .t-21 .problem-header { background: linear-gradient(135deg, #dc2626, #f97316); }
+    .t-22 .problem-header { background: linear-gradient(135deg, #059669, #14b8a6); }
+    .t-23 .problem-header { background: linear-gradient(135deg, #d97706, #65a30d); }
+    .t-24 .problem-header { background: linear-gradient(135deg, #4f46e5, #9333ea); }
+    .t-25 .problem-header { background: linear-gradient(135deg, #be123c, #e11d48); }
+
+    .problem-header {
+      padding: 18px 24px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .problem-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-sol-btn {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(4px);
+    }
+
+    .toggle-sol-btn:hover { background: rgba(255, 255, 255, 0.34); }
+
+    .check-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #14532d;
+      cursor: pointer;
+      background: #dcfce7;
+      padding: 6px 12px;
+      border-radius: 10px;
+      user-select: none;
+    }
+
+    .check-done input {
+      accent-color: #16a34a;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .problem-body { padding: 22px 24px; }
+
+    /* Đề bài + Hình vẽ */
+    .statement-box {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .statement-box { grid-template-columns: 1fr; }
+    }
+
+    .statement-text h3 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .statement-text p {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .svg-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* Phần lời giải */
+    .sol-wrap.hidden-sol { display: none; }
+
+    .mind-tip {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 12px 15px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+      color: #1e3a8a;
+    }
+
+    .mind-tip strong { color: #1d4ed8; }
+
+    .warn-tip {
+      background: #fef2f2;
+      border-left: 4px solid #ef4444;
+      padding: 11px 15px;
+      border-radius: 0 12px 12px 0;
+      margin: 12px 0;
+      font-size: 0.92rem;
+      color: #991b1b;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fafafa;
+      border: 1px solid #e2e8f0;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #334155;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .t-19 .step-num { background: #2563eb; }
+    .t-20 .step-num { background: #7c3aed; }
+    .t-21 .step-num { background: #dc2626; }
+    .t-22 .step-num { background: #059669; }
+    .t-23 .step-num { background: #d97706; }
+    .t-24 .step-num { background: #4f46e5; }
+    .t-25 .step-num { background: #be123c; }
+
+    .step-text { font-size: 0.96rem; flex: 1; }
+
+    .math {
+      font-family: 'JetBrains Mono', monospace;
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.91em;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .math-block {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin: 7px 0;
+      font-size: 0.92rem;
+      color: #0f172a;
+      font-weight: 700;
+      overflow-x: auto;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .frac .num { border-bottom: 1.5px solid #0f172a; padding: 0 4px 2px; }
+    .frac .den { padding: 2px 4px 0; }
+
+    .result-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Lời nhắn nhủ cổ nhân cuối mỗi bài */
+    .wise-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px dashed #d97706;
+      font-size: 0.88rem;
+      color: #78350f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Khung tổng kết cuối trang */
+    .closing-scroll {
+      background: linear-gradient(135deg, #2b1055, #4a154b);
+      color: #fffbeb;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #f59e0b;
+    }
+
+    .closing-scroll h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+
+    .closing-scroll p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+      color: #fef3c7;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .control-bar, .toggle-sol-btn, .check-done { display: none !important; }
+      .sol-wrap.hidden-sol { display: block !important; }
+      .problem-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER VỚI HỌA TIẾT HOA VĂN ===== -->
+  <header class="hero">
+    <svg class="hero-pattern" width="100%" height="100%">
+      <defs>
+        <pattern id="lotus-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#fde68a" stroke-width="1"/>
+          <circle cx="40" cy="40" r="18" fill="none" stroke="#fde68a" stroke-width="0.8" stroke-dasharray="3,3"/>
+          <path d="M40 10 Q48 25 40 40 Q32 25 40 10 Z" fill="none" stroke="#fde68a" stroke-width="1"/>
+          <path d="M40 70 Q48 55 40 40 Q32 55 40 70 Z" fill="none" stroke="#fde68a" stroke-width="1"/>
+          <path d="M10 40 Q25 48 40 40 Q25 32 10 40 Z" fill="none" stroke="#fde68a" stroke-width="1"/>
+          <path d="M70 40 Q55 48 40 40 Q55 32 70 40 Z" fill="none" stroke="#fde68a" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#lotus-grid)"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-badge">📜 CHỦ ĐỀ 4 • ĐẠI SỐ LỚP 8 (BÀI 19 → BÀI 25)</div>
+      <h1>Luyện Trí Sáng Tâm – Vượt Bão Toán Thực Tế</h1>
+      <p>Người xưa dạy: <i>"Đường xa vạn dặm bắt đầu từ một bước chân"</i>. Đừng sợ chữ "nâng cao", thầy/cô đã chia nhỏ từng bước siêu dễ hiểu kèm hình vẽ để em làm chủ hoàn toàn 7 bài toán này!</p>
+    </div>
+
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 45" width="100%" height="45" preserveAspectRatio="none">
+        <path fill="#faf7f0" d="M0,25 C320,55 480,-5 720,25 C960,55 1120,-5 1440,25 L1440,45 L0,45 Z"></path>
+      </svg>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== THANH TIẾN ĐỘ ===== -->
+    <div class="control-bar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>🔥 Hành trình chinh phục 7 bài toán</span>
+          <span id="progress-text">0 / 7 bài (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-toggle-all" onclick="toggleAllSolutions()">
+          🙈 Ẩn tất cả lời giải (Tự luyện)
+        </button>
+        <button class="btn btn-outline" onclick="window.print()">
+          🖨️ In cẩm nang
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== CUỐN THƯ LỜI XƯA RĂN DẠY ===== -->
+    <section class="ancient-scroll">
+      <!-- Họa tiết 4 góc -->
+      <svg class="scroll-corner corner-tl" viewBox="0 0 40 40">
+        <path d="M2,38 L2,6 Q2,2 6,2 L38,2" fill="none" stroke="#b45309" stroke-width="3"/>
+        <path d="M8,28 L8,10 Q8,8 10,8 L28,8" fill="none" stroke="#d97706" stroke-width="1.5"/>
+        <circle cx="13" cy="13" r="2.5" fill="#b45309"/>
+      </svg>
+      <svg class="scroll-corner corner-tr" viewBox="0 0 40 40">
+        <path d="M2,38 L2,6 Q2,2 6,2 L38,2" fill="none" stroke="#b45309" stroke-width="3"/>
+        <path d="M8,28 L8,10 Q8,8 10,8 L28,8" fill="none" stroke="#d97706" stroke-width="1.5"/>
+        <circle cx="13" cy="13" r="2.5" fill="#b45309"/>
+      </svg>
+      <svg class="scroll-corner corner-bl" viewBox="0 0 40 40">
+        <path d="M2,38 L2,6 Q2,2 6,2 L38,2" fill="none" stroke="#b45309" stroke-width="3"/>
+        <path d="M8,28 L8,10 Q8,8 10,8 L28,8" fill="none" stroke="#d97706" stroke-width="1.5"/>
+        <circle cx="13" cy="13" r="2.5" fill="#b45309"/>
+      </svg>
+      <svg class="scroll-corner corner-br" viewBox="0 0 40 40">
+        <path d="M2,38 L2,6 Q2,2 6,2 L38,2" fill="none" stroke="#b45309" stroke-width="3"/>
+        <path d="M8,28 L8,10 Q8,8 10,8 L28,8" fill="none" stroke="#d97706" stroke-width="1.5"/>
+        <circle cx="13" cy="13" r="2.5" fill="#b45309"/>
+      </svg>
+
+      <div class="scroll-header">🏮 Lời Vàng Ý Ngọc Của Người Xưa Dành Cho Em</div>
+      <div class="proverb-grid">
+        <div class="proverb-card">
+          <div class="proverb-quote">“Ngọc bất trác, bất thành khí;<br>Nhân bất học, bất tri lý.”</div>
+          <div class="proverb-meaning">Ngọc không mài giũa thì chỉ là hòn đá thô; con người không chịu khó rèn luyện thì khó nên tài. Em đang yếu phần nào, hãy kiên trì mài đúng chỗ đó!</div>
+        </div>
+        <div class="proverb-card">
+          <div class="proverb-quote">“Có công mài sắt, có ngày nên kim.”</div>
+          <div class="proverb-meaning">Không có bạn nào sinh ra đã giỏi Toán ngay. Chỉ cần mỗi ngày em hiểu chắc 1–2 bài như thế này, một tháng sau nhìn lại em sẽ ngạc nhiên về chính mình!</div>
+        </div>
+        <div class="proverb-card">
+          <div class="proverb-quote">“Biết thì nói là biết, chưa biết nói chưa biết, ấy mới là người biết.”</div>
+          <div class="proverb-meaning">Lời thầy Khổng Tử dạy: Đừng ngại mình chậm hay sợ sai. Chỗ nào chưa rõ công thức, hãy xem kỹ ô "Nền tảng cấp tốc" ngay bên dưới nhé!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LỚP HỌC NỀN TẢNG CẤP TỐC ===== -->
+    <section class="foundation-box">
+      <div class="foundation-title">🎓 Lớp Học Nền Tảng Cấp Tốc (Đọc Kỹ Trước Khi Giải Bài)</div>
+      <p class="foundation-sub">Cả 7 bài toán từ Bài 19 đến Bài 25 đều chỉ xoay quanh đúng <b>4 công thức nền tảng</b> này. Em nắm được 4 ô này là giải được hết!</p>
+
+      <div class="foundation-grid">
+        <div class="f-card">
+          <h4>1. Ba Hằng Đẳng Thức Vàng</h4>
+          <span class="formula-pill">(A + B)² = A² + 2AB + B²</span>
+          <span class="formula-pill">(A - B)² = A² - 2AB + B²</span>
+          <span class="formula-pill">(A - B)(A + B) = A² - B²</span>
+          <p>Nhớ mẹo: Bình phương một số luôn <b>lớn hơn hoặc bằng 0</b>: <span class="math">A² ≥ 0</span> với mọi <span class="math">A</span>.</p>
+        </div>
+
+        <div class="f-card c2">
+          <h4>2. Mẹo "Chia Đôi" Tạo Hằng Đẳng Thức</h4>
+          <p>Gặp dạng <span class="math">x² - 14x</span> hay <span class="math">x² - 50x</span>, làm sao biết phải cộng số nào để thành bình phương?</p>
+          <span class="formula-pill">Lấy hệ số của x chia 2, rồi bình phương lên!</span>
+          <p>Ví dụ: <span class="math">x² - 14x</span> ⇒ lấy <span class="math">14 : 2 = 7</span> ⇒ cộng thêm <span class="math">7² = 49</span> để được <span class="math">(x - 7)²</span>!</p>
+        </div>
+
+        <div class="f-card c3">
+          <h4>3. Tìm Nhỏ Nhất (GTNN) &amp; Lớn Nhất (GTLN)</h4>
+          <span class="formula-pill">Nếu có dạng: A² + m ≥ m ⇒ Nhỏ nhất là m</span>
+          <span class="formula-pill">Nếu có dạng: -A² + m ≤ m ⇒ Lớn nhất là m</span>
+          <p><b>Cực dễ nhớ:</b> Dấu <b>cộng (+)</b> trước bình phương là tìm <b>Nhỏ nhất</b>. Dấu <b>trừ (-)</b> trước bình phương là tìm <b>Lớn nhất</b>. Đều xảy ra khi <span class="math">A = 0</span>!</p>
+        </div>
+
+        <div class="f-card c4">
+          <h4>4. Tổng Các Bình Phương Bằng 0</h4>
+          <span class="formula-pill">A² + B² + C² = 0 ⇔ A = 0, B = 0, C = 0</span>
+          <p>Vì mỗi bình phương đều <span class="math">≥ 0</span> (không âm), muốn cộng lại bằng <span class="math">0</span> thì không thằng nào được lớn hơn <span class="math">0</span> cả ⇒ tất cả phải bằng <span class="math">0</span>!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BÀI 19 ==================== -->
+    <article class="problem-card t-19" id="card-19">
+      <div class="problem-header">
+        <h2>⚡ Bài 19: Hiệu ứng Domino Hằng Đẳng Thức</h2>
+        <div class="header-actions">
+          <button class="toggle-sol-btn" onclick="toggleOne('19', this)">Ẩn lời giải</button>
+          <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'card-19')"> Đã hiểu</label>
+        </div>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Chứng minh giá trị của biểu thức sau không phụ thuộc vào giá trị của biến:</p>
+            <span class="math-block">P = (x² - 1)(x² + 1)(x⁴ + 1)(x⁸ + 1)(x¹⁶ + 1)(x³² + 1) - x⁶⁴</span>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Minh họa Domino Bài 19 -->
+            <svg viewBox="0 0 340 165" width="320">
+              <rect x="8" y="12" width="115" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="65" y="34" text-anchor="middle" font-weight="800" font-size="13" fill="#1e40af">(x² - 1)(x² + 1)</text>
+              <path d="M126 30 L152 30" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr19)"/>
+              <rect x="156" y="12" width="66" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="189" y="34" text-anchor="middle" font-weight="800" font-size="13" fill="#92400e">x⁴ - 1</text>
+              <text x="275" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Ghép với (x⁴ + 1)</text>
+
+              <rect x="35" y="64" width="115" height="34" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+              <text x="92" y="85" text-anchor="middle" font-weight="800" font-size="13" fill="#0369a1">(x⁴ - 1)(x⁴ + 1)</text>
+              <path d="M154 81 L180 81" stroke="#0284c7" stroke-width="2.2"/>
+              <rect x="184" y="64" width="68" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="218" y="85" text-anchor="middle" font-weight="800" font-size="13" fill="#92400e">x⁸ - 1</text>
+              <text x="296" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">⇒ x¹⁶ - 1 ⇒ ...</text>
+
+              <rect x="52" y="114" width="236" height="38" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="170" y="137" text-anchor="middle" font-weight="800" font-size="13.5" fill="#166534">Cuối cùng: (x⁶⁴ - 1) - x⁶⁴ = -1</text>
+            </svg>
+            <div class="svg-caption">Sơ đồ "cuốn chiếu" từng cặp bằng HĐT số 3</div>
+          </div>
+        </div>
+
+        <div class="sol-wrap" id="sol-19">
+          <div class="mind-tip">
+            💡 <strong>Giải thích đề bài:</strong> "Không phụ thuộc vào giá trị của biến <span class="math">x</span>" nghĩa là sau khi em rút gọn xong, <b>chữ <span class="math">x</span> bị triệt tiêu sạch sẽ</b>, chỉ còn lại một con số bình thường! Ta dùng liên tiếp công thức <span class="math">(A - B)(A + B) = A² - B²</span>.
+          </div>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">Xét cặp đầu tiên: <span class="math">(x² - 1)(x² + 1) = (x²)² - 1² = x⁴ - 1</span>.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">Lấy kết quả ghép tiếp với <span class="math">(x⁴ + 1)</span>:<br>
+                <span class="math">(x⁴ - 1)(x⁴ + 1) = (x⁴)² - 1² = x⁸ - 1</span>.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text">Làm tương tự liên tiếp (gối đầu nhau như quân domino):<br>
+                • <span class="math">(x⁸ - 1)(x⁸ + 1) = x¹⁶ - 1</span><br>
+                • <span class="math">(x¹⁶ - 1)(x¹⁶ + 1) = x³² - 1</span><br>
+                • <span class="math">(x³² - 1)(x³² + 1) = x⁶⁴ - 1</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-text">Thay toàn bộ tích đó vào biểu thức <span class="math">P</span>:<br>
+                <span class="math">P = (x⁶⁴ - 1) - x⁶⁴ = x⁶⁴ - 1 - x⁶⁴ = -1</span>.</div>
+            </div>
+          </div>
+          <div class="result-banner">✅ Kết luận: P = -1 (là hằng số, không còn chữ x) nên giá trị của P không phụ thuộc vào giá trị của biến.</div>
+          <div class="wise-note">📜 <span><b>Lời xưa nhắn nhủ:</b> <i>"Tích tiểu thành đại, việc khó hóa dễ"</i> — Một biểu thức dài dằng dặc nhìn tưởng đáng sợ, nhưng chỉ cần giải quyết gọn từng cặp nhỏ một thì kết quả lại vô cùng đơn giản!</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== BÀI 20 ==================== -->
+    <article class="problem-card t-20" id="card-20">
+      <div class="problem-header">
+        <h2>⚖️ Bài 20: Tổng Ba Bình Phương Bằng 0</h2>
+        <div class="header-actions">
+          <button class="toggle-sol-btn" onclick="toggleOne('20', this)">Ẩn lời giải</button>
+          <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'card-20')"> Đã hiểu</label>
+        </div>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Cho các số <span class="math">x, y</span> thỏa mãn đẳng thức:</p>
+            <span class="math-block">5x² + 5y² + 8xy + 2x - 2y + 2 = 0</span>
+            <p>Tính giá trị của biểu thức:</p>
+            <span class="math-block">M = (x + y)²⁰²¹ + (x + 2)²⁰²² + (y - 1)²⁰²³</span>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Cân thăng bằng Bài 20 -->
+            <svg viewBox="0 0 340 165" width="320">
+              <line x1="30" y1="125" x2="310" y2="125" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+              <polygon points="170,125 154,152 186,152" fill="#7c3aed"/>
+
+              <rect x="26" y="66" width="84" height="52" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+              <text x="68" y="89" text-anchor="middle" font-weight="800" font-size="13" fill="#5b21b6">(2x + 2y)²</text>
+              <text x="68" y="108" text-anchor="middle" font-weight="700" font-size="12" fill="#db2777">≥ 0</text>
+
+              <text x="119" y="96" text-anchor="middle" font-weight="800" font-size="16" fill="#334155">+</text>
+
+              <rect x="128" y="66" width="76" height="52" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+              <text x="166" y="89" text-anchor="middle" font-weight="800" font-size="13" fill="#9d174d">(x + 1)²</text>
+              <text x="166" y="108" text-anchor="middle" font-weight="700" font-size="12" fill="#db2777">≥ 0</text>
+
+              <text x="213" y="96" text-anchor="middle" font-weight="800" font-size="16" fill="#334155">+</text>
+
+              <rect x="222" y="66" width="76" height="52" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text x="260" y="89" text-anchor="middle" font-weight="800" font-size="13" fill="#1e40af">(y - 1)²</text>
+              <text x="260" y="108" text-anchor="middle" font-weight="700" font-size="12" fill="#2563eb">≥ 0</text>
+
+              <rect x="85" y="14" width="170" height="34" rx="17" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="170" y="36" text-anchor="middle" font-weight="800" font-size="13" fill="#166534">Tổng = 0 ⇒ Cả 3 đều = 0!</text>
+            </svg>
+            <div class="svg-caption">Tách thành tổng 3 bình phương để tìm x và y</div>
+          </div>
+        </div>
+
+        <div class="sol-wrap" id="sol-20">
+          <div class="mind-tip">
+            💡 <strong>Mẹo tách số cực dễ cho học sinh yếu:</strong> Nhìn vào <span class="math">+2x</span> và <span class="math">-2y</span>.<br>
+            • Để ghép với <span class="math">+2x</span> thành <span class="math">(x + 1)²</span>, ta cần mượn <span class="math">x²</span> và <span class="math">1</span>.<br>
+            • Để ghép với <span class="math">-2y</span> thành <span class="math">(y - 1)²</span>, ta cần mượn <span class="math">y²</span> và <span class="math">1</span>.<br>
+            • Lấy <span class="math">5x² - x² = 4x²</span>, <span class="math">5y² - y² = 4y²</span>, số <span class="math">2 - 1 - 1 = 0</span>. Phần thừa còn lại là <span class="math">4x² + 8xy + 4y²</span> — vừa khít thành <span class="math">(2x + 2y)²</span>!
+          </div>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">Tách các số hạng ở đẳng thức đề bài như mẹo trên:<br>
+                <span class="math-block">(4x² + 8xy + 4y²) + (x² + 2x + 1) + (y² - 2y + 1) = 0</span>
+                Nhận xét: <span class="math">4x² + 8xy + 4y² = (2x)² + 2·(2x)·(2y) + (2y)² = (2x + 2y)²</span>.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">Viết gọn lại thành tổng 3 bình phương:<br>
+                <span class="math-block">(2x + 2y)² + (x + 1)² + (y - 1)² = 0</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text">Vì bình phương của mọi số đều không âm:<br>
+                <span class="math">(2x + 2y)² ≥ 0</span>; &nbsp; <span class="math">(x + 1)² ≥ 0</span>; &nbsp; <span class="math">(y - 1)² ≥ 0</span> với mọi <span class="math">x, y</span>.<br>
+                Để tổng của chúng bằng <span class="math">0</span> thì cả 3 biểu thức phải đồng thời bằng <span class="math">0</span>:<br>
+                • <span class="math">x + 1 = 0 ⇒ x = -1</span><br>
+                • <span class="math">y - 1 = 0 ⇒ y = 1</span><br>
+                (Kiểm tra lại: <span class="math">2x + 2y = 2(-1) + 2(1) = 0</span>, hoàn toàn đúng!)</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-text">Thay <span class="math">x = -1</span> và <span class="math">y = 1</span> vào biểu thức <span class="math">M</span>:<br>
+                <span class="math-block">M = (-1 + 1)²⁰²¹ + (-1 + 2)²⁰²² + (1 - 1)²⁰²³ = 0²⁰²¹ + 1²⁰²² + 0²⁰²³ = 0 + 1 + 0 = 1</span></div>
+            </div>
+          </div>
+          <div class="result-banner">✅ Kết luận: Giá trị của biểu thức M = 1.</div>
+          <div class="wise-note">📜 <span><b>Lời xưa nhắn nhủ:</b> <i>"Khéo xếp đặt thì muôn việc đều vào khuôn phép"</i> — Con số tưởng chừng lộn xộn (<span class="math">5x², 5y², 8xy</span>) chỉ cần biết tách ghép khéo léo là lập tức ngay hàng thẳng lối!</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== BÀI 21 ==================== -->
+    <article class="problem-card t-21" id="card-21">
+      <div class="problem-header">
+        <h2>🎬 Bài 21: Doanh Thu Rạp Chiếu Phim (Cẩn Thận Bẫy Sức Chứa!)</h2>
+        <div class="header-actions">
+          <button class="toggle-sol-btn" onclick="toggleOne('21', this)">Ẩn lời giải</button>
+          <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'card-21')"> Đã hiểu</label>
+        </div>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Một rạp chiếu phim có sức chứa <b>500 khán giả</b>. Với giá vé hiện tại là <b>80.000 đồng/vé</b>, trung bình mỗi suất chiếu có <b>300 khán giả</b> đến xem. Theo khảo sát thị trường, cứ giảm giá vé đi <b>5.000 đồng</b> thì số khán giả trung bình tăng thêm <b>50 người</b>. Hỏi rạp nên giảm giá vé bao nhiêu nghìn đồng để doanh thu mỗi suất chiếu là lớn nhất?</p>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Đồ thị bẫy sức chứa Bài 21 -->
+            <svg viewBox="0 0 340 185" width="320">
+              <!-- Vùng hợp lệ x <= 20 -->
+              <rect x="45" y="18" width="160" height="132" fill="#dcfce7" opacity="0.55"/>
+              <!-- Vùng vượt sức chứa x > 20 -->
+              <rect x="205" y="18" width="110" height="132" fill="#fee2e2" opacity="0.55"/>
+
+              <!-- Trục tọa độ -->
+              <line x1="45" y1="150" x2="320" y2="150" stroke="#334155" stroke-width="2"/>
+              <line x1="45" y1="150" x2="45" y2="14" stroke="#334155" stroke-width="2"/>
+
+              <!-- Đường parabol doanh thu lý thuyết -->
+              <path d="M45,95 Q185,12 245,32 T305,82" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+              <!-- Đường thực tế khi chạm trần 500 ghế -->
+              <path d="M45,95 Q140,38 205,34" fill="none" stroke="#16a34a" stroke-width="3.2"/>
+              <line x1="205" y1="34" x2="305" y2="92" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+
+              <!-- Đường giới hạn x = 20 -->
+              <line x1="205" y1="18" x2="205" y2="150" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+              <!-- Điểm tối ưu -->
+              <circle cx="205" cy="34" r="5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+              <text x="195" y="25" text-anchor="end" font-weight="800" font-size="11.5" fill="#15803d">Đạt ĐỈNH tại x = 20 (30 triệu)</text>
+              <text x="205" y="168" text-anchor="middle" font-weight="800" font-size="12" fill="#dc2626">x = 20 (500 ghế)</text>
+              <text x="260" y="128" text-anchor="middle" font-weight="700" font-size="10.5" fill="#991b1b">Hết chỗ! Giảm nữa</text>
+              <text x="260" y="140" text-anchor="middle" font-weight="700" font-size="10.5" fill="#991b1b">chỉ bị lỗ thêm</text>
+              <text x="52" y="168" font-weight="700" font-size="11" fill="#334155">0</text>
+            </svg>
+            <div class="svg-caption">Tại x = 20 nghìn đồng, rạp vừa tròn 500 khán giả!</div>
+          </div>
+        </div>
+
+        <div class="sol-wrap" id="sol-21">
+          <div class="mind-tip">
+            💡 <strong>Cách hiểu siêu đơn giản:</strong> Đề bài hỏi giảm bao nhiêu <i>nghìn đồng</i>, ta đổi hết đơn vị tiền sang <b>nghìn đồng</b> cho số nhỏ và gọn: <span class="math">80.000đ = 80</span> nghìn, <span class="math">5.000đ = 5</span> nghìn.<br>
+            Công thức kinh doanh: <span class="math">Doanh thu = (Giá 1 vé) × (Số người xem)</span>.
+          </div>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">Gọi số tiền giảm giá vé là <span class="math">x</span> (nghìn đồng), điều kiện <span class="math">x &gt; 0</span>.<br>
+                Khi đó, giá mỗi vé sau khi giảm là: <span class="math">80 - x</span> (nghìn đồng).</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">Tìm số khán giả sau khi giảm giá:<br>
+                • Cứ giảm <span class="math">5</span> nghìn thì tăng <span class="math">50</span> người ⇒ giảm <span class="math">1</span> nghìn thì tăng <span class="math">50 : 5 = 10</span> người.<br>
+                • Vậy giảm <span class="math">x</span> nghìn sẽ tăng thêm <span class="math">10x</span> người.<br>
+                • Tổng số khán giả muốn mua vé là: <span class="math">300 + 10x</span> (người).</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text"><b>Tìm điều kiện của <span class="math">x</span> (Cực quan trọng!):</b><br>
+                Vì rạp chỉ có sức chứa tối đa <span class="math">500</span> khán giả nên:<br>
+                <span class="math">300 + 10x ≤ 500 ⇒ 10x ≤ 200 ⇒ x ≤ 20</span>.<br>
+                Vậy ta chỉ xét trong khoảng <span class="math">0 ≤ x ≤ 20</span>. <i>(Nếu giảm hơn 20 nghìn đồng, rạp cũng không nhét thêm được ai ngoài 500 người, mà giá vé lại rẻ đi nên doanh thu chắc chắn bị giảm!).</i></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-text">Biểu thức doanh thu <span class="math">D</span> (nghìn đồng) với <span class="math">0 ≤ x ≤ 20</span> là:<br>
+                <span class="math-block">D = (80 - x)(300 + 10x) = 10(80 - x)(30 + x) = 10(-x² + 50x + 2400)</span>
+                Tách hằng đẳng thức (lấy <span class="math">50 : 2 = 25</span>, bình phương là <span class="math">25² = 625</span>):<br>
+                <span class="math-block">D = -10(x² - 50x + 625 - 625 - 2400) = -10(x - 25)² + 30250</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">5</div>
+              <div class="step-text"><b>Đánh giá giá trị lớn nhất khi <span class="math">0 ≤ x ≤ 20</span>:</b><br>
+                • Vì <span class="math">x ≤ 20</span> nên <span class="math">x - 25 ≤ 20 - 25 = -5</span>.<br>
+                • Khi bình phương số âm nhỏ hơn hoặc bằng <span class="math">-5</span>, ta được <span class="math">(x - 25)² ≥ (-5)² = 25</span>.<br>
+                • Nhân với <span class="math">-10</span> (đổi chiều bất đẳng thức): <span class="math">-10(x - 25)² ≤ -250</span>.<br>
+                • Suy ra: <span class="math">D = -10(x - 25)² + 30250 ≤ -250 + 30250 = 30000</span> (nghìn đồng).<br>
+                Dấu "=" xảy ra khi <span class="math">x = 20</span>.</div>
+            </div>
+          </div>
+
+          <div class="warn-tip">
+            ⚠️ <b>Bẫy hay gặp:</b> Nếu quên kiểm tra sức chứa <span class="math">500</span> người, nhiều bạn giải ra <span class="math">x = 25</span> nghìn đồng. Nhưng lúc đó có <span class="math">550</span> người đến, rạp chỉ chứa được <span class="math">500</span> người nên thu được có <span class="math">500 × 55 = 27.500</span> nghìn, thua xa mức <span class="math">30.000</span> nghìn khi <span class="math">x = 20</span>!
+          </div>
+
+          <div class="result-banner">✅ Kết luận: Rạp nên giảm giá vé 20 nghìn đồng (giá vé còn 60.000 đồng) để đạt doanh thu lớn nhất là 30.000.000 đồng.</div>
+          <div class="wise-note">📜 <span><b>Lời xưa nhắn nhủ:</b> <i>"Cẩn tắc vô áy náy"</i> — Đọc đề phải đọc kỹ từng con số từ đầu tới cuối, đừng bỏ sót điều kiện thực tế kẻo mất điểm oan nhé em!</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== BÀI 22 ==================== -->
+    <article class="problem-card t-22" id="card-22">
+      <div class="problem-header">
+        <h2>📖 Bài 22: Trang Sách Chừa Lề &amp; Phần In Nội Dung</h2>
+        <div class="header-actions">
+          <button class="toggle-sol-btn" onclick="toggleOne('22', this)">Ẩn lời giải</button>
+          <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'card-22')"> Đã hiểu</label>
+        </div>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Một trang sách hình chữ nhật có tổng chiều dài và chiều rộng là <b>50 cm</b>. Khi in nội dung, người ta phải chừa lề trên và lề dưới mỗi bên <b>3 cm</b>, lề trái và lề phải mỗi bên <b>2 cm</b>. Gọi chiều rộng của trang sách là <span class="math">x</span> (cm). Tìm <span class="math">x</span> để phần diện tích chứa chữ (phần in nội dung) nhiều nhất.</p>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Trang sách Bài 22 -->
+            <svg viewBox="0 0 320 205" width="300">
+              <!-- Cả trang sách -->
+              <rect x="65" y="15" width="160" height="175" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <!-- Phần chữ ở giữa -->
+              <rect x="93" y="47" width="104" height="111" fill="#ffffff" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,3"/>
+
+              <!-- Các dòng chữ minh họa -->
+              <line x1="105" y1="68" x2="185" y2="68" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="105" y1="84" x2="185" y2="84" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="105" y1="100" x2="170" y2="100" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="145" y="128" text-anchor="middle" font-weight="800" font-size="11.5" fill="#0f766e">Phần chứa chữ</text>
+              <text x="145" y="143" text-anchor="middle" font-weight="700" font-size="11" fill="#059669">(x - 4) × (44 - x)</text>
+
+              <!-- Ghi chú lề -->
+              <text x="145" y="34" text-anchor="middle" font-weight="800" font-size="11" fill="#dc2626">Lề trên: 3 cm</text>
+              <text x="145" y="177" text-anchor="middle" font-weight="800" font-size="11" fill="#dc2626">Lề dưới: 3 cm</text>
+              <text x="79" y="106" text-anchor="middle" font-weight="800" font-size="10.5" fill="#2563eb" transform="rotate(-90 79,106)">Lề trái 2cm</text>
+              <text x="211" y="106" text-anchor="middle" font-weight="800" font-size="10.5" fill="#2563eb" transform="rotate(90 211,106)">Lề phải 2cm</text>
+
+              <!-- Kích thước ngoài -->
+              <text x="145" y="10" text-anchor="middle" font-weight="800" font-size="12" fill="#065f46">Chiều rộng trang: x (cm)</text>
+              <text x="265" y="105" text-anchor="middle" font-weight="800" font-size="12" fill="#065f46">Chiều dài:</text>
+              <text x="265" y="122" text-anchor="middle" font-weight="800" font-size="12" fill="#065f46">50 - x (cm)</text>
+            </svg>
+            <div class="svg-caption">Hình mô phỏng trang sách và các phần lề bị trừ</div>
+          </div>
+        </div>
+
+        <div class="sol-wrap" id="sol-22">
+          <div class="mind-tip">
+            💡 <strong>Mẹo hình dung:</strong> Em hãy nhìn vào hình vẽ trang sách:<br>
+            • Tổng dài + rộng = <span class="math">50</span>, biết rộng là <span class="math">x</span> thì dài là <span class="math">50 - x</span>.<br>
+            • Chiều rộng phần chữ bị cắt mất lề trái (<span class="math">2 cm</span>) và lề phải (<span class="math">2 cm</span>) ⇒ bị trừ tổng cộng <span class="math">2 + 2 = 4 cm</span>.<br>
+            • Chiều dài phần chữ bị cắt mất lề trên (<span class="math">3 cm</span>) và lề dưới (<span class="math">3 cm</span>) ⇒ bị trừ tổng cộng <span class="math">3 + 3 = 6 cm</span>.
+          </div>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">Chiều rộng của trang sách là <span class="math">x</span> (cm) ⇒ Chiều dài của trang sách là <span class="math">50 - x</span> (cm).<br>
+                (Điều kiện: chiều rộng lớn hơn tổng 2 lề ngang và nhỏ hơn hoặc bằng chiều dài nên <span class="math">4 &lt; x ≤ 25</span>).</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">Kích thước phần giấy chứa chữ (hình chữ nhật bên trong) là:<br>
+                • Chiều rộng phần chứa chữ: <span class="math">x - 2 - 2 = x - 4</span> (cm).<br>
+                • Chiều dài phần chứa chữ: <span class="math">(50 - x) - 3 - 3 = 44 - x</span> (cm).</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text">Diện tích phần chứa chữ là:<br>
+                <span class="math-block">S = (x - 4)(44 - x) = 44x - x² - 176 + 4x = -x² + 48x - 176</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-text">Đưa về hằng đẳng thức (lấy <span class="math">48 : 2 = 24</span>, bình phương là <span class="math">24² = 576</span>):<br>
+                <span class="math-block">S = -(x² - 48x + 176) = -(x² - 48x + 576 - 576 + 176) = -[(x - 24)² - 400] = -(x - 24)² + 400</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">5</div>
+              <div class="step-text">Vì <span class="math">(x - 24)² ≥ 0</span> với mọi <span class="math">x</span> ⇒ <span class="math">-(x - 24)² ≤ 0</span> ⇒ <span class="math">S = -(x - 24)² + 400 ≤ 400</span>.<br>
+                Dấu "=" xảy ra khi <span class="math">x - 24 = 0 ⇔ x = 24</span> (thỏa mãn điều kiện <span class="math">4 &lt; x ≤ 25</span>).</div>
+            </div>
+          </div>
+          <div class="result-banner">✅ Kết luận: Chiều rộng trang sách x = 24 cm (khi đó chiều dài là 26 cm, diện tích chứa chữ lớn nhất là 400 cm²).</div>
+          <div class="wise-note">📜 <span><b>Lời xưa nhắn nhủ:</b> <i>"Trăm hay không bằng mắt thấy"</i> — Gặp bài toán hình chữ nhật có viền hay lề, cứ phác nhanh một cái hình nhỏ ra nháp là lập tức nhìn ra số cần trừ!</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== BÀI 23 ==================== -->
+    <article class="problem-card t-23" id="card-23">
+      <div class="problem-header">
+        <h2>🍊 Bài 23: Thu Hoạch Vườn Cam</h2>
+        <div class="header-actions">
+          <button class="toggle-sol-btn" onclick="toggleOne('23', this)">Ẩn lời giải</button>
+          <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'card-23')"> Đã hiểu</label>
+        </div>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Một vườn cam có <b>50 cây</b>, mỗi cây cho thu hoạch trung bình <b>120 quả/vụ</b>. Người ta nhận thấy nếu trồng thêm mỗi cây trên mảnh vườn đó thì năng suất trung bình của mỗi cây lại giảm đi <b>2 quả</b> do thiếu dinh dưỡng. Hỏi cần trồng thêm bao nhiêu cây cam để tổng số quả thu hoạch được trên cả vườn là lớn nhất?</p>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Vườn cam Bài 23 -->
+            <svg viewBox="0 0 330 155" width="310">
+              <rect x="14" y="16" width="130" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="79" y="40" text-anchor="middle" font-weight="800" font-size="13" fill="#92400e">Số cây mới:</text>
+              <text x="79" y="60" text-anchor="middle" font-weight="800" font-size="14" fill="#d97706">50 + x (cây)</text>
+
+              <text x="165" y="52" text-anchor="middle" font-weight="800" font-size="20" fill="#65a30d">×</text>
+
+              <rect x="186" y="16" width="130" height="60" rx="12" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
+              <text x="251" y="40" text-anchor="middle" font-weight="800" font-size="13" fill="#365314">Quả mỗi cây:</text>
+              <text x="251" y="60" text-anchor="middle" font-weight="800" font-size="14" fill="#4d7c0f">120 - 2x (quả)</text>
+
+              <path d="M165 78 L165 98" stroke="#65a30d" stroke-width="2.5"/>
+              <rect x="35" y="102" width="260" height="40" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="165" y="127" text-anchor="middle" font-weight="800" font-size="13.5" fill="#166534">Tổng số quả Q = (50 + x)(120 - 2x)</text>
+            </svg>
+            <div class="svg-caption">Trồng thêm x cây ⇒ Tổng cây tăng x, mỗi cây giảm 2x quả</div>
+          </div>
+        </div>
+
+        <div class="sol-wrap" id="sol-23">
+          <div class="mind-tip">
+            💡 <strong>Mẹo tư duy:</strong> Bài này giống hệt bài rạp chiếu phim (nhưng dễ hơn vì không bị giới hạn sức chứa)!<br>
+            Công thức: <span class="math">Tổng số quả = (Tổng số cây) × (Số quả của 1 cây)</span>.
+          </div>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">Gọi số cây cam cần trồng thêm là <span class="math">x</span> (cây), điều kiện <span class="math">x ∈ ℕ*</span> (hoặc <span class="math">x ∈ ℕ</span>).<br>
+                Khi đó, tổng số cây cam trong vườn là: <span class="math">50 + x</span> (cây).</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">Trồng thêm <span class="math">1</span> cây giảm <span class="math">2</span> quả ⇒ Trồng thêm <span class="math">x</span> cây thì mỗi cây giảm <span class="math">2x</span> quả.<br>
+                Năng suất trung bình của mỗi cây lúc này là: <span class="math">120 - 2x</span> (quả), điều kiện <span class="math">120 - 2x &gt; 0 ⇒ x &lt; 60</span>.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text">Tổng số quả thu hoạch được trên cả vườn là:<br>
+                <span class="math-block">Q = (50 + x)(120 - 2x) = 2(50 + x)(60 - x) = 2(-x² + 10x + 3000)</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-text">Đưa về hằng đẳng thức (lấy <span class="math">10 : 2 = 5</span>, bình phương là <span class="math">5² = 25</span>):<br>
+                <span class="math-block">Q = -2(x² - 10x - 3000) = -2(x² - 10x + 25 - 25 - 3000) = -2[(x - 5)² - 3025] = -2(x - 5)² + 6050</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">5</div>
+              <div class="step-text">Vì <span class="math">(x - 5)² ≥ 0</span> với mọi <span class="math">x</span> ⇒ <span class="math">-2(x - 5)² ≤ 0</span> ⇒ <span class="math">Q = -2(x - 5)² + 6050 ≤ 6050</span>.<br>
+                Dấu "=" xảy ra khi <span class="math">x - 5 = 0 ⇔ x = 5</span> (thỏa mãn điều kiện <span class="math">x ∈ ℕ*, x &lt; 60</span>).</div>
+            </div>
+          </div>
+          <div class="result-banner">✅ Kết luận: Cần trồng thêm 5 cây cam để tổng thu hoạch lớn nhất (đạt 6050 quả).</div>
+          <div class="wise-note">📜 <span><b>Lời xưa nhắn nhủ:</b> <i>"Tham thì thâm, vừa đủ mới là khéo"</i> — Trồng quá nhiều cây khiến đất bạc màu, sản lượng lại tụt xuống. Biết dừng đúng điểm cân bằng (5 cây) chính là trí tuệ của người làm toán!</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== BÀI 24 ==================== -->
+    <article class="problem-card t-24" id="card-24">
+      <div class="problem-header">
+        <h2>✂️ Bài 24: Cắt Dây Thép Uốn Hai Hình Vuông</h2>
+        <div class="header-actions">
+          <button class="toggle-sol-btn" onclick="toggleOne('24', this)">Ẩn lời giải</button>
+          <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'card-24')"> Đã hiểu</label>
+        </div>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Một đoạn dây thép dài <b>40 cm</b> được cắt thành hai đoạn. Đoạn thứ nhất có độ dài <span class="math">x</span> (cm) được uốn thành một hình vuông, đoạn còn lại uốn thành một hình vuông thứ hai. Tìm <span class="math">x</span> để tổng diện tích của hai hình vuông tạo thành là nhỏ nhất.</p>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Cắt dây thép Bài 24 -->
+            <svg viewBox="0 0 340 175" width="320">
+              <!-- Đoạn dây 40cm -->
+              <line x1="25" y1="26" x2="155" y2="26" stroke="#4f46e5" stroke-width="5" stroke-linecap="round"/>
+              <line x1="163" y1="26" x2="315" y2="26" stroke="#9333ea" stroke-width="5" stroke-linecap="round"/>
+              <line x1="159" y1="14" x2="159" y2="38" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,2"/>
+              <text x="90" y="16" text-anchor="middle" font-weight="800" font-size="12" fill="#4f46e5">Đoạn 1: x (cm)</text>
+              <text x="240" y="16" text-anchor="middle" font-weight="800" font-size="12" fill="#9333ea">Đoạn 2: 40 - x (cm)</text>
+
+              <!-- Mũi tên uốn -->
+              <path d="M90 36 L90 58" stroke="#4f46e5" stroke-width="2"/>
+              <path d="M240 36 L240 58" stroke="#9333ea" stroke-width="2"/>
+
+              <!-- Hình vuông 1 -->
+              <rect x="52" y="64" width="76" height="76" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/>
+              <text x="90" y="98" text-anchor="middle" font-weight="800" font-size="12.5" fill="#3730a3">Cạnh: x/4</text>
+              <text x="90" y="118" text-anchor="middle" font-weight="700" font-size="11.5" fill="#4f46e5">S₁ = (x/4)²</text>
+
+              <text x="165" y="108" text-anchor="middle" font-weight="800" font-size="20" fill="#334155">+</text>
+
+              <!-- Hình vuông 2 -->
+              <rect x="197" y="60" width="86" height="86" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+              <text x="240" y="98" text-anchor="middle" font-weight="800" font-size="12" fill="#6b21a8">Cạnh: (40-x)/4</text>
+              <text x="240" y="118" text-anchor="middle" font-weight="700" font-size="11.5" fill="#9333ea">S₂ = ((40-x)/4)²</text>
+
+              <text x="170" y="166" text-anchor="middle" font-weight="700" font-size="11.5" fill="#475569">Chu vi hình vuông = 4 × Cạnh ⇒ Cạnh = Chu vi : 4</text>
+            </svg>
+            <div class="svg-caption">Độ dài mỗi đoạn dây chính là chu vi của hình vuông</div>
+          </div>
+        </div>
+
+        <div class="sol-wrap" id="sol-24">
+          <div class="mind-tip">
+            💡 <strong>Mẹo hình dung:</strong> Khi lấy một sợi dây dài <span class="math">x</span> uốn thành hình vuông có 4 cạnh bằng nhau, thì độ dài sợi dây chính là <b>chu vi</b> hình vuông!<br>
+            Do đó: <span class="math">Cạnh = Chu vi : 4</span>, và <span class="math">Diện tích = Cạnh × Cạnh = (Cạnh)²</span>.
+          </div>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">Đoạn dây thứ nhất dài <span class="math">x</span> (cm) (điều kiện <span class="math">0 &lt; x &lt; 40</span>).<br>
+                ⇒ Đoạn dây thứ hai dài <span class="math">40 - x</span> (cm).</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">Hình vuông thứ nhất có chu vi là <span class="math">x</span> cm ⇒ độ dài cạnh là <span class="math"><span class="frac"><span class="num">x</span><span class="den">4</span></span></span> (cm).<br>
+                Diện tích hình vuông thứ nhất là: <span class="math">(<span class="frac"><span class="num">x</span><span class="den">4</span></span>)² = <span class="frac"><span class="num">x²</span><span class="den">16</span></span></span> (cm²).</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text">Hình vuông thứ hai có chu vi là <span class="math">40 - x</span> cm ⇒ độ dài cạnh là <span class="math"><span class="frac"><span class="num">40 - x</span><span class="den">4</span></span></span> (cm).<br>
+                Diện tích hình vuông thứ hai là: <span class="math">(<span class="frac"><span class="num">40 - x</span><span class="den">4</span></span>)² = <span class="frac"><span class="num">(40 - x)²</span><span class="den">16</span></span></span> (cm²).</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-text">Tổng diện tích hai hình vuông là:<br>
+                <span class="math-block">S = <span class="frac"><span class="num">x²</span><span class="den">16</span></span> + <span class="frac"><span class="num">(40 - x)²</span><span class="den">16</span></span> = <span class="frac"><span class="num">x² + (1600 - 80x + x²)</span><span class="den">16</span></span> = <span class="frac"><span class="num">2x² - 80x + 1600</span><span class="den">16</span></span></span>
+                Chia cả tử và mẫu cho <span class="math">2</span> để rút gọn:<br>
+                <span class="math-block">S = <span class="frac"><span class="num">x² - 40x + 800</span><span class="den">8</span></span> = <span class="frac"><span class="num">(x² - 40x + 400) + 400</span><span class="den">8</span></span> = <span class="frac"><span class="num">(x - 20)² + 400</span><span class="den">8</span></span> = <span class="frac"><span class="num">(x - 20)²</span><span class="den">8</span></span> + 50</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">5</div>
+              <div class="step-text">Vì <span class="math">(x - 20)² ≥ 0</span> với mọi <span class="math">x</span> ⇒ <span class="math"><span class="frac"><span class="num">(x - 20)²</span><span class="den">8</span></span> ≥ 0</span> ⇒ <span class="math">S ≥ 50</span>.<br>
+                Dấu "=" xảy ra khi <span class="math">x - 20 = 0 ⇔ x = 20</span> (thỏa mãn <span class="math">0 &lt; x &lt; 40</span>).</div>
+            </div>
+          </div>
+          <div class="result-banner">✅ Kết luận: x = 20 cm (tức là cắt sợi dây làm hai đoạn bằng nhau, mỗi đoạn 20 cm) thì tổng diện tích nhỏ nhất là 50 cm².</div>
+          <div class="wise-note">📜 <span><b>Lời xưa nhắn nhủ:</b> <i>"Chia đều thì lòng an, cân bằng thì bền vững"</i> — Ngay cả trong tự nhiên và hình học, sự đối xứng và cân bằng (<span class="math">20 cm = 20 cm</span>) thường mang lại trạng thái tiết kiệm nhất!</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== BÀI 25 ==================== -->
+    <article class="problem-card t-25" id="card-25">
+      <div class="problem-header">
+        <h2>🏭 Bài 25: Tối Ưu Chi Phí Sản Xuất Thủ Công</h2>
+        <div class="header-actions">
+          <button class="toggle-sol-btn" onclick="toggleOne('25', this)">Ẩn lời giải</button>
+          <label class="check-done"><input type="checkbox" onchange="updateProgress(this, 'card-25')"> Đã hiểu</label>
+        </div>
+      </div>
+      <div class="problem-body">
+        <div class="statement-box">
+          <div class="statement-text">
+            <h3>Đề bài</h3>
+            <p>Một xưởng thủ công mỹ nghệ tính toán rằng nếu mỗi ngày sản xuất <span class="math">x</span> sản phẩm (<span class="math">x ∈ ℕ*</span>) thì chi phí sản xuất trung bình cho mỗi sản phẩm (tính bằng <i>nghìn đồng</i>) được biểu diễn bởi công thức:</p>
+            <span class="math-block">C = x² - 14x + 65</span>
+            <p>Hỏi mỗi ngày xưởng nên sản xuất bao nhiêu sản phẩm để chi phí trung bình trên mỗi sản phẩm là thấp nhất?</p>
+          </div>
+          <div class="svg-box">
+            <!-- SVG Đồ thị đáy chữ U Bài 25 -->
+            <svg viewBox="0 0 320 165" width="300">
+              <line x1="40" y1="135" x2="295" y2="135" stroke="#334155" stroke-width="2"/>
+              <line x1="40" y1="135" x2="40" y2="15" stroke="#334155" stroke-width="2"/>
+
+              <!-- Parabol ngửa -->
+              <path d="M75,26 Q160,185 245,26" fill="none" stroke="#be123c" stroke-width="3"/>
+
+              <!-- Đường gióng tại đáy x=7, C=16 -->
+              <line x1="160" y1="105" x2="160" y2="135" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <line x1="40" y1="105" x2="160" y2="105" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+              <circle cx="160" cy="105" r="5.5" fill="#0d9488" stroke="#fff" stroke-width="1.8"/>
+
+              <text x="160" y="92" text-anchor="middle" font-weight="800" font-size="11.5" fill="#0f766e">Đáy chi phí thấp nhất!</text>
+              <text x="160" y="152" text-anchor="middle" font-weight="800" font-size="12" fill="#be123c">x = 7 (sp)</text>
+              <text x="24" y="109" text-anchor="middle" font-weight="800" font-size="12" fill="#be123c">16</text>
+              <text x="275" y="152" font-size="11" font-weight="700" fill="#475569">Số SP</text>
+              <text x="68" y="22" font-size="11" font-weight="700" fill="#475569">Chi phí C</text>
+            </svg>
+            <div class="svg-caption">Đồ thị hình chữ U chạm đáy thấp nhất tại x = 7</div>
+          </div>
+        </div>
+
+        <div class="sol-wrap" id="sol-25">
+          <div class="mind-tip">
+            💡 <strong>Bài "tặng điểm" dễ nhất trong 7 bài:</strong> Đề đã cho sẵn công thức <span class="math">C = x² - 14x + 65</span>, em chỉ việc áp dụng đúng <b>Mẹo Chia Đôi</b>:<br>
+            Hệ số của <span class="math">x</span> là <span class="math">14</span> ⇒ lấy <span class="math">14 : 2 = 7</span> ⇒ cần số <span class="math">7² = 49</span>. Tách <span class="math">65 = 49 + 16</span> là xong ngay!
+          </div>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">Ta biến đổi biểu thức <span class="math">C</span> bằng cách tách số <span class="math">65 = 49 + 16</span>:<br>
+                <span class="math-block">C = x² - 14x + 65 = (x² - 2·x·7 + 7²) + 16 = (x - 7)² + 16</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">Vì <span class="math">(x - 7)² ≥ 0</span> với mọi <span class="math">x</span> nên:<br>
+                <span class="math">C = (x - 7)² + 16 ≥ 0 + 16 = 16</span>.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text">Chi phí trung bình <span class="math">C</span> đạt giá trị nhỏ nhất bằng <span class="math">16</span> (nghìn đồng) khi dấu "=" xảy ra:<br>
+                <span class="math">x - 7 = 0 ⇔ x = 7</span> (thỏa mãn điều kiện <span class="math">x ∈ ℕ*</span>).</div>
+            </div>
+          </div>
+          <div class="result-banner">✅ Kết luận: Mỗi ngày xưởng nên sản xuất 7 sản phẩm để chi phí trung bình là thấp nhất (16 nghìn đồng/sản phẩm).</div>
+          <div class="wise-note">📜 <span><b>Lời xưa nhắn nhủ:</b> <i>"Văn ôn võ luyện"</i> — Khi đã quen mẹo tách hằng đẳng thức, một bài toán thực tế dài 5 dòng em chỉ mất đúng 3 dòng để giải quyết gọn gàng!</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== KHUNG TỔNG KẾT CUỐI TRANG ===== -->
+    <footer class="closing-scroll">
+      <h3>🏆 Chúc Mừng Em Đã Đọc Hết Cẩm Nang!</h3>
+      <p>Người xưa có câu: <i>“Học mà không nghĩ thì mờ mịt, nghĩ mà không học thì chênh vênh”</i>. Bây giờ em hãy bấm nút <b>"🙈 Ẩn tất cả lời giải"</b> ở phía trên, lấy một tờ giấy trắng và tự giải lại ít nhất Bài 19, 24, 25 nhé. Thầy/cô tin em làm được!</p>
+    </footer>
+  </main>
+
+  <script>
+    let allHidden = false;
+
+    function toggleOne(id, btn) {
+      const box = document.getElementById('sol-' + id);
+      box.classList.toggle('hidden-sol');
+      btn.textContent = box.classList.contains('hidden-sol') ? 'Xem lời giải' : 'Ẩn lời giải';
+    }
+
+    function toggleAllSolutions() {
+      allHidden = !allHidden;
+      const contents = document.querySelectorAll('.sol-wrap');
+      const btns = document.querySelectorAll('.toggle-sol-btn');
+      const mainBtn = document.getElementById('btn-toggle-all');
+
+      contents.forEach(c => {
+        if (allHidden) c.classList.add('hidden-sol');
+        else c.classList.remove('hidden-sol');
+      });
+
+      btns.forEach(b => {
+        b.textContent = allHidden ? 'Xem lời giải' : 'Ẩn lời giải';
+      });
+
+      mainBtn.innerHTML = allHidden
+        ? '👀 Hiện lại tất cả lời giải'
+        : '🙈 Ẩn tất cả lời giải (Tự luyện)';
+    }
+
+    function updateProgress(checkbox, cardId) {
+      const card = document.getElementById(cardId);
+      if (checkbox.checked) card.classList.add('done');
+      else card.classList.remove('done');
+
+      const allChecks = document.querySelectorAll('.check-done input');
+      const checkedCount = document.querySelectorAll('.check-done input:checked').length;
+      const total = allChecks.length;
+      const percent = Math.round((checkedCount / total) * 100);
+
+      document.getElementById('progress-fill').style.width = percent + '%';
+      document.getElementById('progress-text').textContent = `${checkedCount} / ${total} bài (${percent}%)`;
+    }
+  </script>
+</body>
+</html>
