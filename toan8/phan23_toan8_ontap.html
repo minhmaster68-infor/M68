@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 8 - Ôn Tập Long Phụng cùng Lê Bảo Bảo</title>
+  <script>
+    window.mathJaxReady = false;
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      startup: {
+        typeset: false,
+        ready: () => {
+          MathJax.startup.defaultReady();
+          window.mathJaxReady = true;
+          upgradeAllMathWithMathJax();
+        }
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    :root {
+      --bg-main: #070b19;
+      --bg-card: #101833;
+      --bg-soft: #172247;
+      --cyan: #00f5d4;
+      --gold: #ffd166;
+      --pink: #ff4d8d;
+      --green: #22c55e;
+      --red: #f87171;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(0, 245, 212, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #161b40 0%, var(--bg-main) 60%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 16px 60px;
+    }
+    /* Header Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.12), rgba(255, 77, 141, 0.12));
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 320px;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 1.38rem;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+    .sound-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+    .sound-btn:hover { background: rgba(0, 245, 212, 0.15); }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      color: var(--muted);
+      padding: 12px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+      text-align: center;
+    }
+    .tab-btn:hover { border-color: var(--cyan); color: var(--text); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.18), rgba(255, 209, 102, 0.14));
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.2);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(0, 245, 212, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+    }
+    .badge.pink {
+      background: rgba(255, 77, 141, 0.15);
+      color: var(--pink);
+      border-color: rgba(255, 77, 141, 0.35);
+    }
+    .badge.gold {
+      background: rgba(255, 209, 102, 0.15);
+      color: var(--gold);
+      border-color: rgba(255, 209, 102, 0.35);
+    }
+
+    /* Knowledge Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .rule-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--cyan);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .rule-box.warn { border-left-color: var(--pink); }
+    .rule-box.gold { border-left-color: var(--gold); }
+    .rule-box h4 { margin: 0 0 6px; color: var(--cyan); font-size: 0.98rem; }
+    .rule-box.warn h4 { color: var(--pink); }
+    .rule-box.gold h4 { color: var(--gold); }
+    .rule-box ul { margin: 4px 0 0 18px; padding: 0; }
+    .rule-box li { margin-bottom: 4px; }
+
+    /* Memorize Flashcards */
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .flash-card {
+      background: #0d142b;
+      border: 1px dashed rgba(255, 209, 102, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .flash-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .flash-front { font-weight: 700; color: var(--gold); font-size: 0.95rem; }
+    .flash-back {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      color: var(--cyan);
+      font-weight: 600;
+      display: none;
+    }
+    .flash-card.revealed .flash-back { display: block; }
+
+    /* Filter buttons */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      background: var(--bg-soft);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .filter-btn.active {
+      background: var(--cyan);
+      color: #07101e;
+      border-color: var(--cyan);
+    }
+
+    /* Step-by-step boxes */
+    .step-list {
+      background: #0c1329;
+      border-radius: 12px;
+      padding: 12px 15px;
+      border: 1px solid rgba(0, 245, 212, 0.22);
+      margin-top: 10px;
+    }
+    .step-item {
+      margin-bottom: 8px;
+      padding-left: 8px;
+      border-left: 2px solid rgba(255, 209, 102, 0.5);
+    }
+    .step-item:last-child { margin-bottom: 0; }
+    .tip-note {
+      margin-top: 10px;
+      background: rgba(255, 77, 141, 0.1);
+      border: 1px solid rgba(255, 77, 141, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      color: #ffd6e5;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+      background: #0c1329;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 7px 8px;
+      text-align: center;
+    }
+    table.data-table th {
+      background: rgba(0, 245, 212, 0.12);
+      color: var(--cyan);
+    }
+
+    /* Arena / Quiz */
+    .progress-wrap {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .progress-bar-bg {
+      height: 12px;
+      background: #0b1024;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+      transition: width 0.35s ease;
+    }
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .q-dot.current { border: 2px solid var(--gold); color: var(--gold); }
+    .q-dot.done-ok { background: rgba(34, 197, 94, 0.25); border-color: var(--green); color: #86efac; }
+    .q-dot.done-err { background: rgba(248, 113, 113, 0.25); border-color: var(--red); color: #fecaca; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .opt-btn {
+      background: var(--bg-soft);
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.08);
+    }
+    .opt-btn.correct {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.2);
+      color: #dcfce7;
+    }
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: rgba(248, 113, 113, 0.2);
+      color: #fee2e2;
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .action-btn {
+      background: linear-gradient(135deg, #0ea5e9, #00f5d4);
+      color: #051121;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .action-btn.secondary {
+      background: var(--bg-soft);
+      color: var(--gold);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+    }
+    .hint-box {
+      background: rgba(255, 209, 102, 0.09);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: none;
+    }
+    .hint-box.show { display: block; }
+    .explain-box {
+      margin-top: 14px;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #0b142c;
+      border: 1.5px solid var(--cyan);
+      display: none;
+    }
+    .explain-box.show { display: block; }
+    .proverb {
+      margin-top: 10px;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.9rem;
+      border-top: 1px dashed rgba(255, 209, 102, 0.3);
+      padding-top: 8px;
+    }
+    .svg-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    /* Offline Fallback Math Styling */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.88em;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; }
+    .frac .den { padding: 1px 4px 0; }
+
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.16rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- HEADER -->
+  <div class="hero">
+    <div class="hero-left">
+      <!-- Dragon & Phoenix Emblem SVG -->
+      <svg width="68" height="68" viewBox="0 0 80 80" aria-label="Long Phụng Hộ Thần">
+        <defs>
+          <linearGradient id="gDragon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00f5d4"/>
+            <stop offset="100%" stop-color="#ffd166"/>
+          </linearGradient>
+          <linearGradient id="gPhoenix" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ff4d8d"/>
+            <stop offset="100%" stop-color="#ffd166"/>
+          </linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="37" fill="#0d1530" stroke="url(#gDragon)" stroke-width="2.5"/>
+        <!-- Dragon arc -->
+        <path d="M16 48 C14 28, 32 14, 48 18 C36 22, 32 34, 40 40 C28 40, 24 50, 16 48 Z" fill="url(#gDragon)" opacity="0.92"/>
+        <!-- Phoenix wing -->
+        <path d="M64 32 C66 52, 48 66, 32 62 C44 58, 48 46, 40 40 C52 40, 56 30, 64 32 Z" fill="url(#gPhoenix)" opacity="0.92"/>
+        <!-- Pearl of Knowledge -->
+        <circle cx="40" cy="40" r="6" fill="#ffd166"/>
+        <circle cx="40" cy="40" r="10" fill="none" stroke="#ffd166" stroke-width="1" stroke-dasharray="3 2"/>
+      </svg>
+      <div>
+        <h1>ĐẠI ĐIỆN LONG PHỤNG – ÔN TẬP TOÁN 8 (KÌ I)</h1>
+        <p>Học viên: <strong style="color: var(--cyan);">Lê Bảo Bảo</strong> • Thắp sáng 22 Long Châu Tri Thức cùng Rồng Trí Tuệ & Phượng Hoàng Lửa</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="pill" id="pearlCounter">Long Châu: 0 / 22</div>
+      <button class="sound-btn" id="soundToggle" onclick="toggleSound()">Âm thanh: BẬT</button>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-theory', this)">1. Bí Kíp Cần Thuộc (Lý Thuyết)</button>
+    <button class="tab-btn" onclick="switchTab('tab-solutions', this)">2. Giải Chi Tiết 22 Câu Đề Cương</button>
+    <button class="tab-btn" onclick="switchTab('tab-arena', this)">3. Đấu Trường Long Phụng (22 Câu BTVN)</button>
+  </div>
+
+  <!-- TAB 1: TỔNG HỢP KIẾN THỨC CƠ BẢN -->
+  <div id="tab-theory" class="tab-panel active">
+    <div class="card">
+      <h2 class="card-title">LỜI NHẮN CỦA HỘ THẦN RỒNG & PHƯỢNG HOÀNG</h2>
+      <p style="margin:0;">
+        Bảo Bảo đã làm rất tốt <strong>19/21 câu</strong> trong tờ đề cương! Để điểm Cuối Kỳ I bứt phá thật cao và không bị mất điểm oan ở 2 bẫy nhỏ, con hãy đọc kỹ <strong>Bí Kíp Long Phụng</strong> dưới đây trước khi bước vào Đấu Trường nhé.
+        Nhớ khẩu quyết: <strong style="color: var(--gold);">"Dừng 3 giây soi dấu — Đọc kỹ từng chữ khóa!"</strong>
+      </p>
+    </div>
+
+    <!-- Flashcard Hằng Đẳng Thức -->
+    <div class="card">
+      <h2 class="card-title">BẢNG LẬT THẺ: THUỘC LÒNG 7 HẰNG ĐẲNG THỨC ĐÁNG NHỚ <span class="badge gold">Bấm vào thẻ để tự kiểm tra</span></h2>
+      <div class="flash-grid" id="hdtFlashcards"></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Đại số -->
+      <div class="card">
+        <h2 class="card-title">PHẦN I: BÍ KÍP ĐẠI SỐ 8 <span class="badge">Chương 1 & 2</span></h2>
+
+        <div class="rule-box warn">
+          <h4>1. Chiêu Thức "Dừng 3 Giây Soi Dấu" & "Cổng Hải Quan Dấu Bằng"</h4>
+          <ul>
+            <li><strong>Phá ngoặc có dấu trừ $(-)$ đứng trước:</strong> Phải đổi dấu <strong>TẤT CẢ</strong> các hạng tử bên trong ngoặc! Ví dụ: $-(x^2 - 2xy - 1) = -x^2 + 2xy + 1$.</li>
+            <li><strong>Chuyển vế qua dấu $=$:</strong> Đi qua "Cổng hải quan dấu bằng" bắt buộc phải <strong>đổi dấu</strong> ($+$ thành $-$, $-$ thành $+$).</li>
+          </ul>
+        </div>
+
+        <div class="rule-box">
+          <h4>2. Đơn Thức & Đa Thức</h4>
+          <ul>
+            <li><strong>Đơn thức:</strong> Chỉ có phép NHÂN giữa số và lũy thừa của biến (ví dụ: $-2xy$, $5x^2y$). Nếu có phép $+$ hoặc $-$ ngoài lũy thừa thì là <strong>Đa thức</strong> (ví dụ: $-2 + xy$).</li>
+            <li><strong>Bậc của đa thức:</strong> Phải <strong>THU GỌN</strong> đa thức trước, rồi mới tìm bậc cao nhất của các hạng tử còn lại! (Coi chừng các hạng tử bậc cao triệt tiêu nhau).</li>
+            <li><strong>Chia đơn thức:</strong> Lấy hệ số chia hệ số, cùng biến thì <strong>trừ số mũ</strong> ($x^m : x^n = x^{m-n}$).</li>
+          </ul>
+        </div>
+
+        <div class="rule-box gold">
+          <h4>3. 4 Bước Vàng Phân Tích Đa Thức Thành Nhân Tử</h4>
+          <ul>
+            <li><strong>Bước 1:</strong> Đặt nhân tử chung (nếu tất cả hạng tử đều có chung số hoặc chữ).</li>
+            <li><strong>Bước 2:</strong> Dùng 7 Hằng đẳng thức (hay gặp nhất: $A^2 - B^2$).</li>
+            <li><strong>Bước 3:</strong> Nhóm hạng tử: Nhóm <strong>2-2</strong> hoặc nhóm <strong>3-1</strong> (3 số tạo HĐT bình phương, 1 số là $-y^2$ để ghép tiếp $A^2 - B^2$).</li>
+            <li><strong>Bước 4:</strong> Tách hạng tử (dành cho câu nâng cao).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Hình học & Thống kê -->
+      <div class="card">
+        <h2 class="card-title">PHẦN II: BÍ KÍP HÌNH HỌC & THỐNG KÊ <span class="badge pink">Chương 3, 4 & 5</span></h2>
+
+        <div class="rule-box">
+          <h4>1. Tứ Giác Đặc Biệt (Phân biệt thật kỹ!)</h4>
+          <ul>
+            <li><strong>Tổng 4 góc tứ giác:</strong> $\widehat{A} + \widehat{B} + \widehat{C} + \widehat{D} = 360^\circ$.</li>
+            <li><strong>Hình chữ nhật:</strong> Hình bình hành có 1 góc vuông, HOẶC có <strong>2 đường chéo bằng nhau</strong>.</li>
+            <li><strong>Hình thoi:</strong> Hình bình hành có 2 cạnh kề bằng nhau, HOẶC <strong>2 đường chéo vuông góc</strong>.</li>
+            <li><strong>Hình vuông:</strong> Vừa là Hình chữ nhật vừa là Hình thoi.
+              <br><em>Coi chừng bẫy:</em> Hình chữ nhật vốn đã có 2 đường chéo bằng nhau rồi nên nói "HCN có 2 đường chéo bằng nhau là hình vuông" là <strong>SAI</strong>! Phải là 2 đường chéo <strong>vuông góc</strong> mới thành hình vuông.</li>
+          </ul>
+        </div>
+
+        <div class="rule-box gold">
+          <h4>2. Thalès – Đường Trung Bình – Phân Giác</h4>
+          <ul>
+            <li><strong>Định lí Thalès:</strong> Nếu $MN // BC$ ($M \in AB, N \in AC$) thì $\frac{AM}{MB} = \frac{AN}{NC}$ hoặc $\frac{AM}{AB} = \frac{AN}{AC}$.</li>
+            <li><strong>Đường trung bình tam giác:</strong> Là đoạn nối trung điểm <strong>HAI cạnh</strong> của tam giác (không phải ba cạnh!). Tính chất: song song cạnh thứ ba và <strong>bằng nửa cạnh thứ ba</strong> ($MN = \frac{1}{2}BC$).</li>
+            <li><strong>Đường phân giác ($AD$ của $\triangle ABC$):</strong> $\frac{DB}{DC} = \frac{AB}{AC}$ (Cạnh kề bên nào đi với đoạn đáy bên đó!).</li>
+          </ul>
+        </div>
+
+        <div class="rule-box warn">
+          <h4>3. Bẫy Thống Kê "Tỉ Lệ Gộp" & "Từ ... Trở Lên"</h4>
+          <ul>
+            <li>Khi đề hỏi: <strong>"từ Khá trở lên"</strong> nghĩa là phải gộp <strong>Khá + Tốt</strong> (không được tính mình Khá!).</li>
+            <li>Công thức tính phần trăm: $\frac{\text{Số phần gộp}}{\text{Tổng tất cả}} \times 100\%$.</li>
+            <li>Khi đếm số tháng có nhiệt độ <strong>"từ $20^\circ\text{C}$ trở lên"</strong> phải đếm cả các tháng bằng đúng $20^\circ\text{C}$.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: LỜI GIẢI CHI TIẾT 22 CÂU ĐỀ CƯƠNG -->
+  <div id="tab-solutions" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">HƯỚNG DẪN GIẢI CHI TIẾT TỪNG BƯỚC 22 CÂU TRONG ĐỀ CƯƠNG</h2>
+      <p style="margin:0 0 10px; color: var(--muted);">
+        Con xem lại cách làm từng dòng của cả 22 câu trên tờ đề cương để hiểu bản chất, đặc biệt chú ý khung màu hồng ở <strong>Câu 18</strong> và <strong>Câu 21</strong> nhé!
+      </p>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterSolutions('all', this)">Tất cả (22 câu)</button>
+        <button class="filter-btn" onclick="filterSolutions('daiso', this)">Đại số (Câu 1 – 12)</button>
+        <button class="filter-btn" onclick="filterSolutions('hinh', this)">Hình học (Câu 13 – 19)</button>
+        <button class="filter-btn" onclick="filterSolutions('thongke', this)">Thống kê (Câu 20 – 22)</button>
+      </div>
+    </div>
+    <div id="solutionsContainer"></div>
+  </div>
+
+  <!-- TAB 3: ĐẤU TRƯỜNG LONG PHỤNG (22 CÂU BTVN) -->
+  <div id="tab-arena" class="tab-panel">
+    <div class="progress-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <strong style="color: var(--cyan);">Tiến trình thu thập Long Châu Tri Thức:</strong>
+          <span id="arenaStatusText" style="color: var(--gold); font-weight:700;">0/22 câu hoàn thành</span>
+        </div>
+        <button class="action-btn secondary" onclick="resetArena()" style="padding:6px 12px; font-size:0.84rem;">Làm lại từ đầu</button>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="arenaProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="q-nav" id="qNav"></div>
+    <div id="arenaCard" class="card"></div>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// 1. ÂM THANH WEB AUDIO API (KHÔNG DÙNG FILE NGOÀI)
+// =========================================================
+let soundEnabled = true;
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) audioCtx = new AudioContext();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.14) {
+  if (!soundEnabled) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+  gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+  gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime + delay);
+  osc.stop(ctx.currentTime + delay + duration + 0.02);
+}
+
+function playCorrectSound() {
+  playTone(523.25, 0.12, 'triangle', 0);
+  playTone(659.25, 0.12, 'triangle', 0.1);
+  playTone(783.99, 0.22, 'triangle', 0.2);
+}
+
+function playWrongSound() {
+  playTone(260, 0.15, 'sawtooth', 0, 0.08);
+  playTone(210, 0.22, 'sawtooth', 0.14, 0.08);
+}
+
+function playVictorySound() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+    playTone(f, 0.24, 'triangle', idx * 0.11, 0.16);
+  });
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundToggle').textContent = soundEnabled ? 'Âm thanh: BẬT' : 'Âm thanh: TẮT';
+  if (soundEnabled) playTone(660, 0.1, 'sine');
+}
+
+// =========================================================
+// 2. BỘ XỬ LÝ TOÁN CHỐNG LỖI $...$ (MATHJAX 3 + OFFLINE FALLBACK)
+// =========================================================
+function parseMath(str) {
+  if (!str) return '';
+  return str.replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, (_, dMath, iMath) => {
+    let tex = (dMath || iMath || '').trim();
+    tex = tex.replace(/\\text\{([^}]*)\}/g, '$1');
+    tex = tex.replace(/\\left\(/g, '(').replace(/\\right\)/g, ')');
+    tex = tex.replace(/\\widehat\{([^}]+)\}/g, '∠$1');
+    tex = tex.replace(/\\triangle\s*/g, '△');
+    tex = tex.replace(/\\cdot/g, '·').replace(/\\times/g, '×');
+    tex = tex.replace(/\\in/g, '∈').replace(/\\Rightarrow/g, '⇒').replace(/\\Leftrightarrow/g, '⇔');
+    tex = tex.replace(/\\ge/g, '≥').replace(/\\le/g, '≤').replace(/\\neq/g, '≠');
+    tex = tex.replace(/\\,/g, ' ');
+    tex = tex.replace(/\^\\circ/g, '°');
+    // Convert fractions (supports simple nested braces one level)
+    for (let i = 0; i < 3; i++) {
+      tex = tex.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    }
+    tex = tex.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>');
+    tex = tex.replace(/\^([0-9a-zA-Z])/g, '<sup>$1</sup>');
+    tex = tex.replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>');
+    return dMath ? `<div style="text-align:center;margin:6px 0;font-weight:600;">${tex}</div>` : `<span style="font-weight:600;">${tex}</span>`;
+  });
+}
+
+function setMathHTML(el, rawHtml) {
+  el.setAttribute('data-raw-math', rawHtml);
+  if (window.mathJaxReady && window.MathJax && window.MathJax.typesetPromise) {
+    el.innerHTML = rawHtml;
+    MathJax.typesetPromise([el]).catch(() => {
+      el.innerHTML = parseMath(rawHtml);
+    });
+  } else {
+    el.innerHTML = parseMath(rawHtml);
+  }
+}
+
+function upgradeAllMathWithMathJax() {
+  const nodes = document.querySelectorAll('[data-raw-math]');
+  nodes.forEach(n => {
+    n.innerHTML = n.getAttribute('data-raw-math');
+  });
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    MathJax.typesetPromise(Array.from(nodes)).catch(() => {
+      nodes.forEach(n => { n.innerHTML = parseMath(n.getAttribute('data-raw-math')); });
+    });
+  }
+}
+
+// =========================================================
+// 3. HÌNH VẼ SVG TRỰC QUAN
+// =========================================================
+function svgQuadABCD() {
+  return `<div class="svg-wrap"><svg width="230" height="145" viewBox="0 0 230 145">
+    <polygon points="40,30 165,22 200,115 28,110" fill="rgba(0,245,212,0.08)" stroke="#00f5d4" stroke-width="2.2"/>
+    <text x="26" y="26" fill="#ffd166" font-weight="bold" font-size="14">A</text>
+    <text x="170" y="24" fill="#ffd166" font-weight="bold" font-size="14">B</text>
+    <text x="205" y="122" fill="#ffd166" font-weight="bold" font-size="14">C</text>
+    <text x="14" y="122" fill="#ffd166" font-weight="bold" font-size="14">D</text>
+    <text x="68" y="80" fill="#94a3b8" font-size="12">Tổng 4 góc = 360°</text>
+  </svg></div>`;
+}
+
+function svgThales(top='A', left='B', right='C', m='M', n='N', labels='') {
+  return `<div class="svg-wrap"><svg width="250" height="165" viewBox="0 0 250 165">
+    <polygon points="125,18 30,140 220,140" fill="rgba(0,245,212,0.07)" stroke="#00f5d4" stroke-width="2.2"/>
+    <line x1="77" y1="79" x2="173" y2="79" stroke="#ffd166" stroke-width="2.4"/>
+    <circle cx="125" cy="18" r="3" fill="#ffd166"/>
+    <circle cx="77" cy="79" r="3" fill="#ff4d8d"/>
+    <circle cx="173" cy="79" r="3" fill="#ff4d8d"/>
+    <text x="121" y="13" fill="#ffd166" font-weight="bold" font-size="14">${top}</text>
+    <text x="14" y="146" fill="#ffd166" font-weight="bold" font-size="14">${left}</text>
+    <text x="225" y="146" fill="#ffd166" font-weight="bold" font-size="14">${right}</text>
+    <text x="58" y="81" fill="#ff4d8d" font-weight="bold" font-size="14">${m}</text>
+    <text x="180" y="81" fill="#ff4d8d" font-weight="bold" font-size="14">${n}</text>
+    <text x="125" y="158" text-anchor="middle" fill="#94a3b8" font-size="12">${labels || (m+n+' // '+left+right)}</text>
+  </svg></div>`;
+}
+
+function svgMidsegment(bcText='14cm') {
+  return `<div class="svg-wrap"><svg width="250" height="165" viewBox="0 0 250 165">
+    <polygon points="125,18 30,140 220,140" fill="rgba(255,209,102,0.07)" stroke="#00f5d4" stroke-width="2.2"/>
+    <line x1="77.5" y1="79" x2="172.5" y2="79" stroke="#ff4d8d" stroke-width="2.5"/>
+    <!-- tick marks -->
+    <line x1="97" y1="45" x2="105" y2="51" stroke="#ffd166" stroke-width="2"/>
+    <line x1="50" y1="106" x2="58" y2="112" stroke="#ffd166" stroke-width="2"/>
+    <line x1="145" y1="51" x2="153" y2="45" stroke="#ffd166" stroke-width="2"/>
+    <line x1="192" y1="112" x2="200" y2="106" stroke="#ffd166" stroke-width="2"/>
+    <text x="121" y="13" fill="#ffd166" font-weight="bold" font-size="14">A</text>
+    <text x="15" y="145" fill="#ffd166" font-weight="bold" font-size="14">B</text>
+    <text x="225" y="145" fill="#ffd166" font-weight="bold" font-size="14">C</text>
+    <text x="58" y="81" fill="#ff4d8d" font-weight="bold" font-size="14">M</text>
+    <text x="180" y="81" fill="#ff4d8d" font-weight="bold" font-size="14">N</text>
+    <text x="125" y="73" text-anchor="middle" fill="#ff4d8d" font-size="12" font-weight="bold">MN = ½ BC</text>
+    <text x="125" y="158" text-anchor="middle" fill="#00f5d4" font-size="12">BC = ${bcText}</text>
+  </svg></div>`;
+}
+
+function svgBisector(ab='10', ac='19', bd='5', cd='?') {
+  return `<div class="svg-wrap"><svg width="260" height="168" viewBox="0 0 260 168">
+    <polygon points="105,20 35,140 225,140" fill="rgba(0,245,212,0.07)" stroke="#00f5d4" stroke-width="2.2"/>
+    <line x1="105" y1="20" x2="108" y2="140" stroke="#ff4d8d" stroke-width="2.3" stroke-dasharray="5 3"/>
+    <path d="M94,40 A22,22 0 0,0 105,43" fill="none" stroke="#ffd166" stroke-width="1.8"/>
+    <path d="M106,43 A22,22 0 0,0 119,38" fill="none" stroke="#ffd166" stroke-width="1.8"/>
+    <text x="101" y="14" fill="#ffd166" font-weight="bold" font-size="14">A</text>
+    <text x="18" y="145" fill="#ffd166" font-weight="bold" font-size="14">B</text>
+    <text x="230" y="145" fill="#ffd166" font-weight="bold" font-size="14">C</text>
+    <text x="104" y="156" fill="#ff4d8d" font-weight="bold" font-size="14">D</text>
+    <text x="53" y="75" fill="#00f5d4" font-size="12">${ab}</text>
+    <text x="174" y="75" fill="#00f5d4" font-size="12">${ac}</text>
+    <text x="64" y="133" fill="#ffd166" font-size="12">${bd}</text>
+    <text x="158" y="133" fill="#ff4d8d" font-size="12">${cd}</text>
+  </svg></div>`;
+}
+
+function svgTempChart() {
+  const temps = [2, 3, 5, 15, 20, 30, 29, 27, 20, 15, 12, 7];
+  const w = 440, h = 165, padL = 34, padB = 26, padT = 18;
+  const stepX = (w - padL - 16) / 11;
+  const scaleY = (val) => (h - padB) - (val / 32) * (h - padB - padT);
+  let pts = temps.map((t, i) => `${(padL + i * stepX).toFixed(1)},${scaleY(t).toFixed(1)}`).join(' ');
+  let dots = temps.map((t, i) => {
+    const x = (padL + i * stepX).toFixed(1);
+    const y = scaleY(t).toFixed(1);
+    const col = t >= 20 ? '#ff4d8d' : '#00f5d4';
+    return `<circle cx="${x}" cy="${y}" r="4" fill="${col}"/>
+            <text x="${x}" y="${Number(y)-7}" text-anchor="middle" fill="${col}" font-size="10" font-weight="bold">${t}</text>
+            <text x="${x}" y="${h-8}" text-anchor="middle" fill="#94a3b8" font-size="10">T${i+1}</text>`;
+  }).join('');
+  const y20 = scaleY(20).toFixed(1);
+  return `<div class="svg-wrap"><svg width="100%" style="max-width:460px" viewBox="0 0 ${w} ${h}">
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h-padB}" stroke="#475569" stroke-width="1.5"/>
+    <line x1="${padL}" y1="${h-padB}" x2="${w-10}" y2="${h-padB}" stroke="#475569" stroke-width="1.5"/>
+    <line x1="${padL}" y1="${y20}" x2="${w-10}" y2="${y20}" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="4" y="${Number(y20)+4}" fill="#ffd166" font-size="10">20°C</text>
+    <polyline points="${pts}" fill="none" stroke="#00f5d4" stroke-width="2.2"/>
+    ${dots}
+  </svg></div>`;
+}
+
+// =========================================================
+// 4. DỮ LIỆU TAB 1: FLASHCARD 7 HẰNG ĐẲNG THỨC
+// =========================================================
+const HdtCards = [
+  { name: "1. Bình phương của một tổng", formula: "$(A + B)^2 = A^2 + 2AB + B^2$" },
+  { name: "2. Bình phương của một hiệu", formula: "$(A - B)^2 = A^2 - 2AB + B^2$" },
+  { name: "3. Hiệu hai bình phương", formula: "$A^2 - B^2 = (A - B)(A + B)$" },
+  { name: "4. Lập phương của một tổng", formula: "$(A + B)^3 = A^3 + 3A^2B + 3AB^2 + B^3$" },
+  { name: "5. Lập phương của một hiệu", formula: "$(A - B)^3 = A^3 - 3A^2B + 3AB^2 - B^3$" },
+  { name: "6. Tổng hai lập phương", formula: "$A^3 + B^3 = (A + B)(A^2 - AB + B^2)$" },
+  { name: "7. Hiệu hai lập phương", formula: "$A^3 - B^3 = (A - B)(A^2 + AB + B^2)$" }
+];
+
+function renderFlashcards() {
+  const box = document.getElementById('hdtFlashcards');
+  box.innerHTML = '';
+  HdtCards.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'flash-card';
+    div.onclick = () => {
+      div.classList.toggle('revealed');
+      playTone(div.classList.contains('revealed') ? 587 : 440, 0.08, 'sine');
+    };
+    const front = document.createElement('div');
+    front.className = 'flash-front';
+    front.textContent = item.name + ' (Bấm để xem)';
+    const back = document.createElement('div');
+    back.className = 'flash-back';
+    setMathHTML(back, item.formula);
+    div.appendChild(front);
+    div.appendChild(back);
+    box.appendChild(div);
+  });
+}
+
+// =========================================================
+// 5. DỮ LIỆU TAB 2: LỜI GIẢI CHI TIẾT 22 CÂU ĐỀ CƯƠNG
+// =========================================================
+const SolutionsData = [
+  {
+    num: 1, cat: 'daiso',
+    q: 'Biểu thức nào dưới đây là đơn thức? <br> A. $-2 + xy$ &nbsp;&nbsp; B. $-2x + y$ &nbsp;&nbsp; C. $-2 - xy$ &nbsp;&nbsp; D. $-2xy$',
+    ans: 'D. $-2xy$',
+    steps: [
+      '<strong>Bước 1 (Nhớ khái niệm):</strong> Đơn thức là biểu thức đại số chỉ gồm một số, hoặc một biến, hoặc một tích giữa các số và các biến (KHÔNG chứa phép cộng, trừ ở ngoài lũy thừa).',
+      '<strong>Bước 2 (Soi từng đáp án):</strong> Các đáp án A ($-2 + xy$), B ($-2x + y$), C ($-2 - xy$) đều có phép cộng hoặc trừ nên chúng là <em>đa thức</em>.',
+      '<strong>Bước 3 (Kết luận):</strong> Chỉ có $-2xy$ là phép nhân giữa số $-2$ và hai biến $x, y$ nên là đơn thức.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng D!'
+  },
+  {
+    num: 2, cat: 'daiso',
+    q: 'Giá trị của đa thức $Q = x^2 + xy + y^2$ tại $x = 2;\\, y = 1$ bằng: <br> A. $12$ &nbsp;&nbsp; B. $5$ &nbsp;&nbsp; C. $7$ &nbsp;&nbsp; D. $8$',
+    ans: 'C. $7$',
+    steps: [
+      '<strong>Bước 1 (Thay số cẩn thận):</strong> Thay $x = 2$ và $y = 1$ vào đa thức $Q$, ta được: $Q = 2^2 + 2 \\cdot 1 + 1^2$.',
+      '<strong>Bước 2 (Tính lũy thừa trước, nhân rồi mới cộng):</strong> $Q = 4 + 2 + 1 = 7$.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng C!'
+  },
+  {
+    num: 3, cat: 'daiso',
+    q: 'Đa thức $C = 4x^2y^3 - xy^2 + 3 - 4x^2y^3 + xy^2 - 3x$ có bậc là: <br> A. $0$ &nbsp;&nbsp; B. $1$ &nbsp;&nbsp; C. $3$ &nbsp;&nbsp; D. $5$',
+    ans: 'B. $1$',
+    steps: [
+      '<strong>Bước 1 (Thu gọn đa thức trước — Đừng vội kết luận bậc 5!):</strong> Nhóm các hạng tử đồng dạng:<br>$C = (4x^2y^3 - 4x^2y^3) + (-xy^2 + xy^2) - 3x + 3$.',
+      '<strong>Bước 2:</strong> Hai nhóm đầu triệt tiêu bằng $0$, nên ta còn: $C = -3x + 3$.',
+      '<strong>Bước 3 (Tìm bậc):</strong> Hạng tử $-3x$ có bậc là $1$, hạng tử $3$ có bậc là $0$. Vậy bậc của đa thức $C$ là $1$.'
+    ],
+    note: 'Tuyệt vời! Bảo Bảo không bị sập bẫy bậc 5 mà đã thu gọn để chọn đúng B!'
+  },
+  {
+    num: 4, cat: 'daiso',
+    q: 'Cho hai đa thức $M = x^2 + 2xy + y^2 + 1$ và $N = x^2 - 2xy + y^2 - 1$. Khi đó $M - N$ bằng: <br> A. $4xy$ &nbsp;&nbsp; B. $4xy - 2$ &nbsp;&nbsp; C. $2$ &nbsp;&nbsp; D. $4xy + 2$',
+    ans: 'D. $4xy + 2$',
+    steps: [
+      '<strong>Bước 1 (Đặt phép trừ trong ngoặc):</strong> $M - N = (x^2 + 2xy + y^2 + 1) - (x^2 - 2xy + y^2 - 1)$.',
+      '<strong>Bước 2 (Dừng 3 giây soi dấu khi phá ngoặc trừ):</strong> Đổi dấu toàn bộ bên trong ngoặc thứ hai:<br>$M - N = x^2 + 2xy + y^2 + 1 - x^2 + 2xy - y^2 + 1$.',
+      '<strong>Bước 3 (Nhóm và rút gọn):</strong> $(x^2 - x^2) + (2xy + 2xy) + (y^2 - y^2) + (1 + 1) = 4xy + 2$.'
+    ],
+    note: 'Bảo Bảo đã đổi dấu $-1$ thành $+1$ rất chuẩn để chọn đúng D!'
+  },
+  {
+    num: 5, cat: 'daiso',
+    q: 'Cho đa thức $M$ thỏa mãn: $M - (5xy + 3y^2) = x^2 - 3y^2 - 5xy$. Đa thức $M$ bằng: <br> A. $x^2 - 6y^2 - 10xy$ &nbsp;&nbsp; B. $x^2$ &nbsp;&nbsp; C. $x^2 - y^2 - xy$ &nbsp;&nbsp; D. $-10xy + 6y^2 - x^2$',
+    ans: 'B. $x^2$',
+    steps: [
+      '<strong>Bước 1 (Cổng hải quan dấu bằng):</strong> Coi cả cụm $(5xy + 3y^2)$ là số trừ. Chuyển vế từ trái sang phải thì dấu $-$ đổi thành $+$:<br>$M = (x^2 - 3y^2 - 5xy) + (5xy + 3y^2)$.',
+      '<strong>Bước 2 (Phá ngoặc cộng và thu gọn):</strong> $M = x^2 + (-3y^2 + 3y^2) + (-5xy + 5xy) = x^2$.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng B!'
+  },
+  {
+    num: 6, cat: 'daiso',
+    q: 'Kết quả của phép tính $(6x^3y^2) : (-9x^2y)$ bằng: <br> A. $\\frac{-2}{3}xy$ &nbsp;&nbsp; B. $-3xy$ &nbsp;&nbsp; C. $\\frac{-1}{3}x^5y^3$ &nbsp;&nbsp; D. $\\frac{-3}{2}xy$',
+    ans: 'A. $\\frac{-2}{3}xy$',
+    steps: [
+      '<strong>Bước 1 (Chia hệ số cho hệ số):</strong> $6 : (-9) = \\frac{6}{-9} = \\frac{-2}{3}$.',
+      '<strong>Bước 2 (Chia từng biến — lấy số mũ trừ nhau):</strong> $x^3 : x^2 = x^{3-2} = x$; &nbsp; $y^2 : y^1 = y^{2-1} = y$.',
+      '<strong>Bước 3 (Ghép lại):</strong> Kết quả là $\\frac{-2}{3}xy$.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng A!'
+  },
+  {
+    num: 7, cat: 'daiso',
+    q: 'Biểu thức $(x - 3)^2$ bằng biểu thức nào sau đây? <br> A. $x^2 - 6x + 9$ &nbsp;&nbsp; B. $x^2 - 9$ &nbsp;&nbsp; C. $x^2 + 9$ &nbsp;&nbsp; D. $x^2 - 6x + 6$',
+    ans: 'A. $x^2 - 6x + 9$',
+    steps: [
+      '<strong>Bước 1 (Áp dụng HĐT số 2):</strong> $(A - B)^2 = A^2 - 2AB + B^2$ với $A = x, B = 3$.',
+      '<strong>Bước 2 (Triển khai từng phần):</strong> $(x - 3)^2 = x^2 - 2 \\cdot x \\cdot 3 + 3^2 = x^2 - 6x + 9$.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng A!'
+  },
+  {
+    num: 8, cat: 'daiso',
+    q: 'Kết quả của phép nhân $(x + 3)(x - 3)$ bằng: <br> A. $x^2 - 3x$ &nbsp;&nbsp; B. $x^2 - 3$ &nbsp;&nbsp; C. $x^2 - 9$ &nbsp;&nbsp; D. $x^2 - 6$',
+    ans: 'C. $x^2 - 9$',
+    steps: [
+      '<strong>Bước 1 (Nhận dạng HĐT số 3):</strong> $(A + B)(A - B) = A^2 - B^2$ với $A = x, B = 3$.',
+      '<strong>Bước 2:</strong> $(x + 3)(x - 3) = x^2 - 3^2 = x^2 - 9$.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng C!'
+  },
+  {
+    num: 9, cat: 'daiso',
+    q: 'Giá trị của biểu thức $A = x^3 + 3x^2 + 3x + 1$ với $x = 99$ bằng: <br> A. $1\\,000\\,000$ &nbsp;&nbsp; B. $100\\,000$ &nbsp;&nbsp; C. $10\\,000$ &nbsp;&nbsp; D. $1\\,000$',
+    ans: 'A. $1\\,000\\,000$',
+    steps: [
+      '<strong>Bước 1 (Thu gọn về HĐT số 4):</strong> Nhận thấy $x^3 + 3x^2\\cdot 1 + 3x\\cdot 1^2 + 1^3 = (x + 1)^3$.',
+      '<strong>Bước 2 (Thay số đẹp):</strong> Với $x = 99 \\Rightarrow A = (99 + 1)^3 = 100^3 = 100 \\cdot 100 \\cdot 100 = 1\\,000\\,000$ (6 chữ số 0).'
+    ],
+    note: 'Bảo Bảo đã chọn đúng A!'
+  },
+  {
+    num: 10, cat: 'daiso',
+    q: 'Kết quả khai triển biểu thức $\\left(x - \\frac{3}{2}\\right)^2$ bằng: <br> A. $x^2 - 3x + \\frac{9}{4}$ &nbsp;&nbsp; B. $x^2 + x + \\frac{9}{4}$ &nbsp;&nbsp; C. $x^2 - 2x + \\frac{9}{4}$ &nbsp;&nbsp; D. $x^2 + x + \\frac{9}{2}$',
+    ans: 'A. $x^2 - 3x + \\frac{9}{4}$',
+    steps: [
+      '<strong>Bước 1 (Áp dụng HĐT số 2):</strong> Với $A = x$ và $B = \\frac{3}{2}$.',
+      '<strong>Bước 2 (Tính từng hạng tử):</strong> $A^2 = x^2$; &nbsp; $2AB = 2 \\cdot x \\cdot \\frac{3}{2} = 3x$ (rút gọn $2$ với $2$); &nbsp; $B^2 = \\left(\\frac{3}{2}\\right)^2 = \\frac{3^2}{2^2} = \\frac{9}{4}$.',
+      '<strong>Bước 3:</strong> Ghép lại ta được $x^2 - 3x + \\frac{9}{4}$.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng A!'
+  },
+  {
+    num: 11, cat: 'daiso',
+    q: 'Thu gọn biểu thức $(x + 1)(x^2 - x + 1)$ ta được: <br> A. $(x - 1)^3$ &nbsp;&nbsp; B. $x^3 - 1$ &nbsp;&nbsp; C. $x^3 + 1$ &nbsp;&nbsp; D. $(x + 1)^3$',
+    ans: 'C. $x^3 + 1$',
+    steps: [
+      '<strong>Bước 1 (Nhận dạng HĐT số 6 — Tổng hai lập phương):</strong> $(A + B)(A^2 - AB + B^2) = A^3 + B^3$.',
+      '<strong>Bước 2:</strong> Với $A = x, B = 1$, ta có $(x + 1)(x^2 - x\\cdot 1 + 1^2) = x^3 + 1^3 = x^3 + 1$.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng C!'
+  },
+  {
+    num: 12, cat: 'daiso',
+    q: 'Biểu thức $x^2 + 4x - y^2 + 4$ được viết dưới dạng tích là: <br> A. $(x - y + 2)(x - y - 2)$ &nbsp;&nbsp; B. $(x - y - 2)(x + y - 2)$ &nbsp;&nbsp; C. $(x - y + 4)(x + y + 4)$ &nbsp;&nbsp; D. $(x - y + 2)(x + y + 2)$',
+    ans: 'D. $(x - y + 2)(x + y + 2)$',
+    steps: [
+      '<strong>Bước 1 (Chiêu nhóm 3-1):</strong> Thấy $x^2$, $4x$ và $+4$ có thể ghép thành bình phương, đẩy $-y^2$ ra riêng:<br>$x^2 + 4x - y^2 + 4 = (x^2 + 4x + 4) - y^2$.',
+      '<strong>Bước 2 (Đưa nhóm 3 về HĐT số 1):</strong> $(x + 2)^2 - y^2$.',
+      '<strong>Bước 3 (Dùng HĐT số 3: $A^2 - B^2$):</strong> Với $A = x + 2$, $B = y$:<br>$(x + 2 - y)(x + 2 + y) = (x - y + 2)(x + y + 2)$.'
+    ],
+    note: 'Rất xuất sắc! Bảo Bảo đã nắm được chiêu nhóm 3-1 để chọn đúng D!'
+  },
+  {
+    num: 13, cat: 'hinh',
+    q: 'Tứ giác $ABCD$ có $\\widehat{A} + \\widehat{B} = 140^\\circ$. Tổng số đo $\\widehat{C} + \\widehat{D}$ là: <br> A. $280^\\circ$ &nbsp;&nbsp; B. $220^\\circ$ &nbsp;&nbsp; C. $40^\\circ$ &nbsp;&nbsp; D. $140^\\circ$',
+    svg: svgQuadABCD(),
+    ans: 'B. $220^\\circ$',
+    steps: [
+      '<strong>Bước 1 (Định lí tổng 4 góc tứ giác):</strong> $\\widehat{A} + \\widehat{B} + \\widehat{C} + \\widehat{D} = 360^\\circ$.',
+      '<strong>Bước 2:</strong> Thay $\\widehat{A} + \\widehat{B} = 140^\\circ$, ta có: $140^\\circ + \\widehat{C} + \\widehat{D} = 360^\\circ$.',
+      '<strong>Bước 3 (Chuyển vế):</strong> $\\widehat{C} + \\widehat{D} = 360^\\circ - 140^\\circ = 220^\\circ$.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng B!'
+  },
+  {
+    num: 14, cat: 'hinh',
+    q: 'Tứ giác nào sau đây vừa là hình chữ nhật, vừa là hình thoi? <br> A. Hình thoi &nbsp;&nbsp; B. Hình thang &nbsp;&nbsp; C. Hình chữ nhật &nbsp;&nbsp; D. Hình vuông',
+    ans: 'D. Hình vuông',
+    steps: [
+      '<strong>Bước 1 (Nhớ tính chất):</strong> Hình vuông có cả 4 góc vuông (tính chất Hình chữ nhật) và 4 cạnh bằng nhau (tính chất Hình thoi).',
+      '<strong>Bước 2:</strong> Vì vậy Hình vuông vừa là hình chữ nhật, vừa là hình thoi.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng D!'
+  },
+  {
+    num: 15, cat: 'hinh',
+    q: 'Hình bình hành có hai đường chéo bằng nhau là: <br> A. Hình thoi &nbsp;&nbsp; B. Hình vuông &nbsp;&nbsp; C. Hình chữ nhật &nbsp;&nbsp; D. Hình thang cân',
+    ans: 'C. Hình chữ nhật',
+    steps: [
+      '<strong>Bước 1 (Dấu hiệu nhận biết Hình chữ nhật):</strong> Hình bình hành có một góc vuông HOẶC có hai đường chéo bằng nhau là Hình chữ nhật.',
+      '<strong>Lưu ý:</strong> Chưa đủ dữ kiện góc vuông hay 4 cạnh bằng nhau nên chưa thể kết luận là Hình vuông.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng C!'
+  },
+  {
+    num: 16, cat: 'hinh',
+    q: 'Khẳng định nào sau đây là <em>sai</em>? <br> A. Hình bình hành có một góc vuông là hình chữ nhật. <br> B. Hình bình hành có hai đường chéo vuông góc với nhau là hình thoi. <br> C. Hình chữ nhật có hai đường chéo vuông góc với nhau là hình vuông. <br> D. Hình chữ nhật có hai đường chéo bằng nhau là hình vuông.',
+    ans: 'D. Hình chữ nhật có hai đường chéo bằng nhau là hình vuông.',
+    steps: [
+      '<strong>Bước 1:</strong> Xét câu A, B, C đều là các dấu hiệu nhận biết ĐÚNG chuẩn sách giáo khoa.',
+      '<strong>Bước 2:</strong> Xét câu D: Mọi hình chữ nhật ĐÃ CÓ sẵn hai đường chéo bằng nhau rồi, nên điều kiện này không thể biến hình chữ nhật thành hình vuông được! Vậy D là khẳng định SAI.'
+    ],
+    note: 'Bảo Bảo đã phát hiện chính xác câu sai D!'
+  },
+  {
+    num: 17, cat: 'hinh',
+    q: 'Cho tam giác $ABC$ có $MN // BC$ ($M \\in AB; N \\in AC$). Theo định lí Thales ta có: <br> A. $\\frac{AM}{MB} = \\frac{AN}{NC}$ &nbsp;&nbsp; B. $\\frac{AC}{AN} = \\frac{AM}{AB}$ &nbsp;&nbsp; C. $\\frac{AM}{AN} = \\frac{AC}{AB}$ &nbsp;&nbsp; D. $\\frac{AM}{MB} = \\frac{NC}{AC}$',
+    svg: svgThales('A', 'B', 'C', 'M', 'N', 'MN // BC'),
+    ans: 'A. $\\frac{AM}{MB} = \\frac{AN}{NC}$',
+    steps: [
+      '<strong>Bước 1 (Định lí Thalès):</strong> Một đường thẳng song song với một cạnh của tam giác ($MN // BC$) sẽ định ra trên hai cạnh kia những đoạn thẳng tương ứng tỉ lệ.',
+      '<strong>Bước 2 (Soi đúng cặp tương ứng):</strong> Trên $AB$ lấy $\\frac{\\text{phần trên}}{\\text{phần dưới}} = \\frac{AM}{MB}$, thì bên $AC$ cũng phải lấy đúng thứ tự $\\frac{\\text{phần trên}}{\\text{phần dưới}} = \\frac{AN}{NC}$.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng A!'
+  },
+  {
+    num: 18, cat: 'hinh',
+    q: 'Khẳng định nào sau đây là <em>đúng</em>? <br> A. Đường trung bình của tam giác là đường nối trung điểm <strong>ba</strong> cạnh của hình tam giác. <br> B. Đường trung bình của tam giác là đoạn nối trung điểm <strong>hai</strong> cạnh của tam giác. <br> C. Trong một tam giác chỉ có duy nhất một đường trung bình. <br> D. Đường trung bình của tam giác là đường nối từ một đỉnh đến trung điểm cạnh đối diện.',
+    svg: svgMidsegment('2 · MN'),
+    ans: 'B. Đường trung bình của tam giác là đoạn nối trung điểm hai cạnh của tam giác.',
+    steps: [
+      '<strong>Bước 1 (Nhớ định nghĩa chuẩn):</strong> Một đoạn thẳng chỉ nối được 2 điểm đầu mút, nên đường trung bình của tam giác là đoạn thẳng nối trung điểm <strong>HAI cạnh</strong> của tam giác (Đáp án B).',
+      '<strong>Bước 2 (Vì sao A, C, D sai?):</strong> Câu A viết nhầm thành "<em>ba</em> cạnh" (1 đoạn thẳng không thể nối 3 cạnh cùng lúc!); Câu C sai vì tam giác có 3 đường trung bình; Câu D mô tả <em>đường trung tuyến</em>.'
+    ],
+    note: 'Điểm cần lưu ý cho Bảo Bảo: Con đã hiểu bản chất đường trung bình, chỉ do đọc lướt chữ "ba cạnh" ở câu A thôi. Lần sau gặp câu lý thuyết, con nhớ gạch chân từ khóa số lượng ("hai cạnh" hay "ba cạnh") nhé!',
+    isWarn: true
+  },
+  {
+    num: 19, cat: 'hinh',
+    q: 'Cho $\\triangle ABC$, phân giác $AD$ ($D \\in BC$), biết: $AB = 10\\text{cm},\\, AC = 19\\text{cm},\\, BD = 5\\text{cm}$. Độ dài đoạn thẳng $CD$ bằng: <br> A. $20\\text{cm}$ &nbsp;&nbsp; B. $38\\text{cm}$ &nbsp;&nbsp; C. $9{,}5\\text{cm}$ &nbsp;&nbsp; D. $\\frac{50}{19}\\text{cm}$',
+    svg: svgBisector('10cm', '19cm', '5cm', 'CD = ?'),
+    ans: 'C. $9{,}5\\text{cm}$',
+    steps: [
+      '<strong>Bước 1 (Áp dụng tính chất đường phân giác $AD$):</strong> $\\frac{DB}{DC} = \\frac{AB}{AC}$ (bên trái ứng với bên trái, bên phải ứng với bên phải).',
+      '<strong>Bước 2 (Thay số):</strong> $\\frac{5}{CD} = \\frac{10}{19}$.',
+      '<strong>Bước 3 (Nhân chéo chia ngang):</strong> $CD = \\frac{5 \\cdot 19}{10} = \\frac{95}{10} = 9{,}5\\text{cm}$.'
+    ],
+    note: 'Bảo Bảo tính nhân chéo rất chính xác để chọn đúng C!'
+  },
+  {
+    num: 20, cat: 'thongke',
+    q: 'Bảng thống kê số học sinh đăng ký CLB thể thao: Bóng đá ($60$), Cầu lông ($40$), Bóng chuyền ($25$), Bóng bàn ($12$). Câu lạc bộ nào có nhiều học sinh đăng ký nhất? <br> A. Bóng bàn &nbsp;&nbsp; B. Bóng chuyền &nbsp;&nbsp; C. Cầu lông &nbsp;&nbsp; D. Bóng đá',
+    ans: 'D. Bóng đá',
+    steps: [
+      '<strong>Bước 1 (So sánh các số liệu trong bảng):</strong> $60 > 40 > 25 > 12$.',
+      '<strong>Bước 2:</strong> Số lớn nhất là $60$, ứng với câu lạc bộ <strong>Bóng đá</strong>.'
+    ],
+    note: 'Bảo Bảo đã chọn đúng D!'
+  },
+  {
+    num: 21, cat: 'thongke',
+    q: 'Thống kê xếp loại học tập lớp 8B: Tốt ($10$), Khá ($15$), Đạt ($13$), Chưa đạt ($2$). Số học sinh xếp loại học tập <strong>từ khá trở lên</strong> chiếm bao nhiêu phần trăm? <br> A. $62{,}5\\%$ &nbsp;&nbsp; B. $37{,}5\\%$ &nbsp;&nbsp; C. $25\\%$ &nbsp;&nbsp; D. $50\\%$',
+    ans: 'A. $62{,}5\\%$',
+    steps: [
+      '<strong>Bước 1 (Tính TỔNG số học sinh cả lớp 8B):</strong> $10 + 15 + 13 + 2 = 40$ (học sinh).',
+      '<strong>Bước 2 (Gộp nhóm "từ khá trở lên"):</strong> "Từ khá trở lên" gồm cả hai mức là <strong>Tốt + Khá</strong>:<br>Số học sinh = $10 + 15 = 25$ (học sinh).',
+      '<strong>Bước 3 (Tính tỉ lệ phần trăm):</strong> $\\frac{25}{40} \\times 100\\% = 0{,}625 \\times 100\\% = 62{,}5\\%$.'
+    ],
+    note: 'Chiêu soi bẫy dành cho Bảo Bảo: Ở câu này con lấy $15 : 40 = 37{,}5\\%$ là mới tính mình loại Khá, bị thiếu mất $10$ bạn loại Tốt đó! Thấy chữ "từ ... trở lên" là phải CỘNG GỘP các mức cao hơn vào nha!',
+    isWarn: true
+  },
+  {
+    num: 22, cat: 'thongke',
+    q: 'Bảng nhiệt độ trung bình các tháng trong năm của một quốc gia (từ tháng 1 đến tháng 12): $2, 3, 5, 15, 20, 30, 29, 27, 20, 15, 12, 7$ ($^\\circ\\text{C}$). <em>(Phần câu hỏi bị khuất trang sau — Hướng dẫn 3 dạng câu hỏi hay ra nhất từ bảng này!)</em>',
+    svg: svgTempChart(),
+    ans: 'Cách đọc bảng số liệu & biểu đồ nhiệt độ',
+    steps: [
+      '<strong>Dạng 1 (Tìm cao nhất / thấp nhất):</strong> Nhìn bảng thấy nhiệt độ cao nhất là $30^\\circ\\text{C}$ (Tháng 6), thấp nhất là $2^\\circ\\text{C}$ (Tháng 1). Độ chênh lệch (biên độ nhiệt) $= 30 - 2 = 28^\\circ\\text{C}$.',
+      '<strong>Dạng 2 (Đếm số tháng thỏa mãn điều kiện):</strong> Ví dụ hỏi "Có bao nhiêu tháng nhiệt độ <em>từ $20^\\circ\\text{C}$ trở lên</em>?" → Đếm các tháng $\\ge 20$: Tháng 5 ($20$), Tháng 6 ($30$), Tháng 7 ($29$), Tháng 8 ($27$), Tháng 9 ($20$) → Có <strong>5 tháng</strong>.',
+      '<strong>Dạng 3 (Tính nhiệt độ trung bình cả năm):</strong> Cộng cả 12 tháng lại ($2+3+5+15+20+30+29+27+20+15+12+7 = 185$), rồi chia cho $12$ được $\\approx 15{,}4^\\circ\\text{C}$.'
+    ],
+    note: 'Con hãy xem kỹ biểu đồ đường gấp khúc bên trên để hình dung sự tăng giảm nhiệt độ từ Tháng 1 đến Tháng 12 nhé!'
+  }
+];
+
+function renderSolutions(filter = 'all') {
+  const container = document.getElementById('solutionsContainer');
+  container.innerHTML = '';
+  SolutionsData.filter(item => filter === 'all' || item.cat === filter).forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    if (item.isWarn) card.style.borderColor = 'rgba(255, 77, 141, 0.6)';
+
+    const title = document.createElement('h3');
+    title.className = 'card-title';
+    title.innerHTML = `Câu ${item.num} <span class="badge ${item.isWarn ? 'pink' : ''}">${item.cat === 'daiso' ? 'Đại số' : item.cat === 'hinh' ? 'Hình học' : 'Thống kê'}</span>`;
+    card.appendChild(title);
+
+    const qDiv = document.createElement('div');
+    setMathHTML(qDiv, item.q);
+    card.appendChild(qDiv);
+
+    if (item.svg) {
+      const svgDiv = document.createElement('div');
+      svgDiv.innerHTML = item.svg;
+      card.appendChild(svgDiv);
+    }
+
+    const ansDiv = document.createElement('div');
+    ansDiv.style.marginTop = '10px';
+    ansDiv.style.color = '#86efac';
+    ansDiv.style.fontWeight = '700';
+    setMathHTML(ansDiv, 'Đáp án đúng: ' + item.ans);
+    card.appendChild(ansDiv);
+
+    const stepList = document.createElement('div');
+    stepList.className = 'step-list';
+    item.steps.forEach(st => {
+      const sDiv = document.createElement('div');
+      sDiv.className = 'step-item';
+      setMathHTML(sDiv, st);
+      stepList.appendChild(sDiv);
+    });
+    card.appendChild(stepList);
+
+    const noteDiv = document.createElement('div');
+    noteDiv.className = 'tip-note';
+    if (!item.isWarn) {
+      noteDiv.style.background = 'rgba(0, 245, 212, 0.08)';
+      noteDiv.style.borderColor = 'rgba(0, 245, 212, 0.3)';
+      noteDiv.style.color = '#cffafe';
+    }
+    setMathHTML(noteDiv, item.note);
+    card.appendChild(noteDiv);
+
+    container.appendChild(card);
+  });
+}
+
+function filterSolutions(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSolutions(cat);
+}
+
+// =========================================================
+// 6. DỮ LIỆU TAB 3: ĐẤU TRƯỜNG LONG PHỤNG (22 CÂU BTVN TƯƠNG TỰ)
+// =========================================================
+const Proverbs = [
+  "\"Dục tốc tắc bất đạt\" – Làm chậm mà chắc từng dấu, điểm cao tự khắc tới.",
+  "\"Ngọc bất trác bất thành khí\" – Luyện tập mỗi ngày giúp trí tuệ sáng như ngọc.",
+  "\"Ôn cố tri tân\" – Xem lại điều đã học để mở khóa những bài toán mới.",
+  "\"Cẩn tắc vô ưu\" – Dừng 3 giây soi dấu sẽ tránh được mọi cái bẫy nhỏ.",
+  "\"Có công mài sắt, có ngày nên kim\" – Sự kiên trì của Bảo Bảo chính là sức mạnh lớn nhất!"
+];
+
+const ArenaQuestions = [
+  {
+    num: 1, tag: 'Đơn thức',
+    q: 'Biểu thức nào dưới đây là <strong>đơn thức</strong>?',
+    opts: ['$3x - y^2$', '$-5x^2y$', '$4 + xy$', '$-2x + 3y$'],
+    ans: 1,
+    hint: 'Nhớ Bí Kíp: Đơn thức CHỈ có phép nhân giữa số và các lũy thừa của biến, KHÔNG có dấu cộng ($+$) hay trừ ($-$) nối giữa các hạng tử.',
+    explain: [
+      'Các biểu thức $3x - y^2$, $4 + xy$, $-2x + 3y$ đều có phép cộng hoặc phép trừ nên là đa thức (không phải đơn thức).',
+      'Chỉ có $-5x^2y$ là tích của số $-5$ với $x^2$ và $y$ nên là <strong>đơn thức</strong>.'
+    ]
+  },
+  {
+    num: 2, tag: 'Giá trị đa thức',
+    q: 'Giá trị của đa thức $P = x^2 - 2xy + y^2$ tại $x = 3;\\, y = 1$ bằng:',
+    opts: ['$16$', '$10$', '$4$', '$2$'],
+    ans: 2,
+    hint: 'Thay $x = 3$ và $y = 1$ vào đa thức $P$. Tính lũy thừa và phép nhân trước, rồi mới cộng trừ từ trái sang phải.',
+    explain: [
+      'Thay $x = 3, y = 1$ vào $P$: $P = 3^2 - 2 \\cdot 3 \\cdot 1 + 1^2$.',
+      'Tính từng phần: $P = 9 - 6 + 1 = 4$. (Mẹo nhanh: $P = (x - y)^2 = (3 - 1)^2 = 2^2 = 4$).'
+    ]
+  },
+  {
+    num: 3, tag: 'Bậc đa thức',
+    q: 'Đa thức $D = 3x^2y^2 - 5x^2 + 2xy - 3x^2y^2 + 1$ có bậc là:',
+    opts: ['$4$', '$2$', '$1$', '$0$'],
+    ans: 1,
+    hint: 'Coi chừng bẫy! Phải THU GỌN đa thức $D$ trước (xem $3x^2y^2$ và $-3x^2y^2$ có triệt tiêu nhau không) rồi mới tìm bậc cao nhất.',
+    explain: [
+      '<strong>Bước 1 (Thu gọn):</strong> $D = (3x^2y^2 - 3x^2y^2) - 5x^2 + 2xy + 1 = -5x^2 + 2xy + 1$.',
+      '<strong>Bước 2 (Tìm bậc):</strong> Hạng tử $-5x^2$ có bậc $2$; hạng tử $2xy$ có bậc $1 + 1 = 2$; số $1$ có bậc $0$. Vậy bậc của $D$ là <strong>$2$</strong>.'
+    ]
+  },
+  {
+    num: 4, tag: 'Trừ đa thức (Soi dấu)',
+    q: 'Cho hai đa thức $P = x^2 + 3xy + y^2 - 2$ và $Q = x^2 - 3xy + y^2 + 1$. Khi đó $P - Q$ bằng:',
+    opts: ['$6xy - 1$', '$6xy - 3$', '$-3$', '$6xy + 3$'],
+    ans: 1,
+    hint: 'Chiêu "Dừng 3 giây soi dấu": Đặt $Q$ trong ngoặc $-(x^2 - 3xy + y^2 + 1)$, khi bỏ ngoặc nhớ ĐỔI DẤU cả 4 hạng tử bên trong!',
+    explain: [
+      '<strong>Bước 1:</strong> $P - Q = (x^2 + 3xy + y^2 - 2) - (x^2 - 3xy + y^2 + 1)$.',
+      '<strong>Bước 2 (Phá ngoặc trừ):</strong> $= x^2 + 3xy + y^2 - 2 - x^2 + 3xy - y^2 - 1$.',
+      '<strong>Bước 3 (Rút gọn):</strong> $(x^2 - x^2) + (3xy + 3xy) + (y^2 - y^2) + (-2 - 1) = 6xy - 3$.'
+    ]
+  },
+  {
+    num: 5, tag: 'Tìm đa thức (Chuyển vế)',
+    q: 'Cho đa thức $M$ thỏa mãn: $M - (3xy + 5y^2) = 2x^2 - 5y^2 - 3xy$. Đa thức $M$ bằng:',
+    opts: ['$2x^2 - 10y^2 - 6xy$', '$2x^2 + 10y^2$', '$2x^2$', '$-2x^2$'],
+    ans: 2,
+    hint: 'Đi qua "Cổng hải quan dấu bằng": Chuyển cả cụm $-(3xy + 5y^2)$ từ vế trái sang vế phải thì đổi thành $+(3xy + 5y^2)$.',
+    explain: [
+      '<strong>Bước 1 (Chuyển vế đổi dấu):</strong> $M = (2x^2 - 5y^2 - 3xy) + (3xy + 5y^2)$.',
+      '<strong>Bước 2 (Thu gọn):</strong> $M = 2x^2 + (-5y^2 + 5y^2) + (-3xy + 3xy) = 2x^2$.'
+    ]
+  },
+  {
+    num: 6, tag: 'Chia đơn thức',
+    q: 'Kết quả của phép tính $(-8x^4y^3) : (12x^2y)$ bằng:',
+    opts: ['$\\frac{-2}{3}x^2y^2$', '$-4x^2y^2$', '$\\frac{2}{3}x^2y^2$', '$\\frac{-3}{2}x^2y$'],
+    ans: 0,
+    hint: 'Chia hệ số cho hệ số: $(-8) : 12 = \\frac{-8}{12}$ rồi rút gọn phân số cho $4$. Biến thì lấy số mũ trừ nhau.',
+    explain: [
+      '<strong>Bước 1 (Chia hệ số):</strong> $(-8) : 12 = \\frac{-8}{12} = \\frac{-2}{3}$.',
+      '<strong>Bước 2 (Chia biến):</strong> $x^4 : x^2 = x^{4-2} = x^2$; &nbsp; $y^3 : y^1 = y^{3-1} = y^2$.',
+      '<strong>Bước 3:</strong> Ghép lại được $\\frac{-2}{3}x^2y^2$.'
+    ]
+  },
+  {
+    num: 7, tag: 'HĐT Bình phương một hiệu',
+    q: 'Biểu thức $(x - 4)^2$ bằng biểu thức nào sau đây?',
+    opts: ['$x^2 - 16$', '$x^2 - 8x + 16$', '$x^2 + 8x + 16$', '$x^2 - 4x + 16$'],
+    ans: 1,
+    hint: 'Dùng HĐT số 2: $(A - B)^2 = A^2 - 2AB + B^2$ với $A = x$ và $B = 4$. Đừng quên số $2$ trong $2AB$ nhé!',
+    explain: [
+      'Áp dụng $(A - B)^2 = A^2 - 2AB + B^2$:',
+      '$(x - 4)^2 = x^2 - 2 \\cdot x \\cdot 4 + 4^2 = x^2 - 8x + 16$.'
+    ]
+  },
+  {
+    num: 8, tag: 'HĐT Hiệu hai bình phương',
+    q: 'Kết quả của phép nhân $(x + 5)(x - 5)$ bằng:',
+    opts: ['$x^2 - 5$', '$x^2 - 10$', '$x^2 - 25$', '$x^2 - 5x$'],
+    ans: 2,
+    hint: 'Dùng HĐT số 3: $(A + B)(A - B) = A^2 - B^2$ với $A = x, B = 5$.',
+    explain: [
+      'Ta có $(x + 5)(x - 5) = x^2 - 5^2 = x^2 - 25$.'
+    ]
+  },
+  {
+    num: 9, tag: 'Tính nhanh Lập phương',
+    q: 'Giá trị của biểu thức $B = x^3 - 3x^2 + 3x - 1$ tại $x = 101$ bằng:',
+    opts: ['$1\\,000\\,000$', '$100\\,000$', '$10\\,000$', '$1\\,000$'],
+    ans: 0,
+    hint: 'Nhớ HĐT số 5: $x^3 - 3x^2 + 3x - 1 = (x - 1)^3$. Thay $x = 101$ vào $(x - 1)^3$ sẽ ra số cực tròn!',
+    explain: [
+      '<strong>Bước 1:</strong> Thu gọn $B = x^3 - 3x^2\\cdot 1 + 3x\\cdot 1^2 - 1^3 = (x - 1)^3$.',
+      '<strong>Bước 2:</strong> Tại $x = 101 \\Rightarrow B = (101 - 1)^3 = 100^3 = 1\\,000\\,000$.'
+    ]
+  },
+  {
+    num: 10, tag: 'Khai triển phân số',
+    q: 'Kết quả khai triển biểu thức $\\left(x - \\frac{5}{2}\\right)^2$ bằng:',
+    opts: ['$x^2 - 5x + \\frac{25}{2}$', '$x^2 - 5x + \\frac{25}{4}$', '$x^2 + 5x + \\frac{25}{4}$', '$x^2 - \\frac{5}{2}x + \\frac{25}{4}$'],
+    ans: 1,
+    hint: 'Với $A = x, B = \\frac{5}{2}$: tính $2AB = 2 \\cdot x \\cdot \\frac{5}{2}$ và $B^2 = \\left(\\frac{5}{2}\\right)^2 = \\frac{5^2}{2^2}$.',
+    explain: [
+      '<strong>Bước 1:</strong> $A^2 = x^2$.',
+      '<strong>Bước 2:</strong> $2AB = 2 \\cdot x \\cdot \\frac{5}{2} = 5x$ (triệt tiêu $2$).',
+      '<strong>Bước 3:</strong> $B^2 = \\left(\\frac{5}{2}\\right)^2 = \\frac{25}{4}$. Vậy kết quả là $x^2 - 5x + \\frac{25}{4}$.'
+    ]
+  },
+  {
+    num: 11, tag: 'Hiệu hai lập phương',
+    q: 'Thu gọn biểu thức $(x - 2)(x^2 + 2x + 4)$ ta được:',
+    opts: ['$(x - 2)^3$', '$x^3 + 8$', '$x^3 - 8$', '$x^3 - 4$'],
+    ans: 2,
+    hint: 'Soi HĐT số 7: $(A - B)(A^2 + AB + B^2) = A^3 - B^3$ với $A = x$ và $B = 2$ (vì $2^2 = 4$).',
+    explain: [
+      'Ta thấy $(x - 2)(x^2 + x \\cdot 2 + 2^2)$ đúng dạng HĐT số 7.',
+      'Vậy thu gọn được $x^3 - 2^3 = x^3 - 8$.'
+    ]
+  },
+  {
+    num: 12, tag: 'Nhân tử nhóm 3-1',
+    q: 'Biểu thức $x^2 + 6x - y^2 + 9$ được viết dưới dạng tích là:',
+    opts: ['$(x - y + 3)(x - y - 3)$', '$(x - y - 3)(x + y - 3)$', '$(x - y + 3)(x + y + 3)$', '$(x - y + 9)(x + y + 9)$'],
+    ans: 2,
+    hint: 'Dùng chiêu nhóm 3-1: Gom $(x^2 + 6x + 9)$ lại thành $(x + 3)^2$, rồi ghép với $-y^2$ để dùng HĐT $A^2 - B^2$.',
+    explain: [
+      '<strong>Bước 1 (Nhóm 3-1):</strong> $x^2 + 6x - y^2 + 9 = (x^2 + 6x + 9) - y^2$.',
+      '<strong>Bước 2 (HĐT số 1):</strong> $= (x + 3)^2 - y^2$.',
+      '<strong>Bước 3 (HĐT số 3):</strong> $= (x + 3 - y)(x + 3 + y) = (x - y + 3)(x + y + 3)$.'
+    ]
+  },
+  {
+    num: 13, tag: 'Tổng góc tứ giác',
+    q: 'Tứ giác $ABCD$ có $\\widehat{A} + \\widehat{C} = 155^\\circ$. Tổng số đo $\\widehat{B} + \\widehat{D}$ là:',
+    svg: svgQuadABCD(),
+    opts: ['$205^\\circ$', '$215^\\circ$', '$195^\\circ$', '$155^\\circ$'],
+    ans: 0,
+    hint: 'Tổng 4 góc trong tứ giác $ABCD$ luôn bằng $360^\\circ$. Lấy $360^\\circ$ trừ đi $155^\\circ$ nhé!',
+    explain: [
+      'Trong tứ giác $ABCD$: $\\widehat{A} + \\widehat{B} + \\widehat{C} + \\widehat{D} = 360^\\circ$.',
+      'Suy ra $\\widehat{B} + \\widehat{D} = 360^\\circ - (\\widehat{A} + \\widehat{C}) = 360^\\circ - 155^\\circ = 205^\\circ$.'
+    ]
+  },
+  {
+    num: 14, tag: 'Nhận biết Hình vuông',
+    q: 'Hình thoi có điều kiện nào dưới đây sẽ trở thành <strong>hình vuông</strong>?',
+    opts: ['Có hai đường chéo vuông góc', 'Có bốn cạnh bằng nhau', 'Có một góc vuông', 'Có hai cạnh đối song song'],
+    ans: 2,
+    hint: 'Hình thoi ĐÃ CÓ sẵn 4 cạnh bằng nhau và 2 đường chéo vuông góc rồi. Muốn thành hình vuông, nó cần thêm tính chất góc của Hình chữ nhật!',
+    explain: [
+      'Hình thoi vốn đã có 4 cạnh bằng nhau, 2 đường chéo vuông góc và các cạnh đối song song.',
+      'Để thành <strong>hình vuông</strong>, hình thoi cần thêm <strong>một góc vuông</strong> (hoặc hai đường chéo bằng nhau).'
+    ]
+  },
+  {
+    num: 15, tag: 'Nhận biết Hình thoi',
+    q: 'Hình bình hành có hai cạnh kề bằng nhau là:',
+    opts: ['Hình chữ nhật', 'Hình thang cân', 'Hình thoi', 'Hình vuông'],
+    ans: 2,
+    hint: 'Dấu hiệu nhận biết Hình thoi: Hình bình hành có hai cạnh kề bằng nhau (hoặc hai đường chéo vuông góc).',
+    explain: [
+      'Theo dấu hiệu nhận biết trong sách KNTT: Hình bình hành có hai cạnh kề bằng nhau là <strong>Hình thoi</strong>.'
+    ]
+  },
+  {
+    num: 16, tag: 'Soi câu SAI Tứ giác',
+    q: 'Khẳng định nào sau đây là <strong>SAI</strong>?',
+    opts: [
+      'Tứ giác có ba góc vuông là hình chữ nhật.',
+      'Hình thoi có hai đường chéo bằng nhau là hình vuông.',
+      'Hình thoi có hai đường chéo vuông góc với nhau là hình vuông.',
+      'Hình thang cân có một góc vuông là hình chữ nhật.'
+    ],
+    ans: 2,
+    hint: 'Tìm tính chất MẶC ĐỊNH đã có sẵn của hình đó (nếu nó đã có sẵn thì không đủ làm nó biến thành hình vuông!).',
+    explain: [
+      'Các câu A, B, D đều đúng.',
+      'Câu C <strong>SAI</strong> vì mọi hình thoi ĐÃ CÓ sẵn hai đường chéo vuông góc rồi, nên không thể suy ra nó là hình vuông được!'
+    ]
+  },
+  {
+    num: 17, tag: 'Định lí Thalès',
+    q: 'Cho $\\triangle ABC$ có $DE // BC$ ($D \\in AB;\\, E \\in AC$). Biết $AD = 4\\text{cm},\\, DB = 6\\text{cm},\\, AE = 6\\text{cm}$. Độ dài đoạn thẳng $EC$ bằng:',
+    svg: svgThales('A', 'B', 'C', 'D', 'E', 'AD=4, DB=6, AE=6, EC=?'),
+    opts: ['$4\\text{cm}$', '$8\\text{cm}$', '$9\\text{cm}$', '$10\\text{cm}$'],
+    ans: 2,
+    hint: 'Áp dụng định lí Thalès: $\\frac{AD}{DB} = \\frac{AE}{EC}$. Thay số rồi nhân chéo chia ngang nhé!',
+    explain: [
+      '<strong>Bước 1:</strong> Vì $DE // BC$, theo định lí Thalès ta có: $\\frac{AD}{DB} = \\frac{AE}{EC}$.',
+      '<strong>Bước 2 (Thay số):</strong> $\\frac{4}{6} = \\frac{6}{EC}$.',
+      '<strong>Bước 3 (Nhân chéo):</strong> $EC = \\frac{6 \\cdot 6}{4} = \\frac{36}{4} = 9\\text{cm}$.'
+    ]
+  },
+  {
+    num: 18, tag: 'Đường trung bình (Sửa bẫy!)',
+    q: 'Cho $\\triangle ABC$. Gọi $M, N$ lần lượt là trung điểm của $AB$ và $AC$. Chọn phát biểu <strong>ĐÚNG</strong> nếu biết $BC = 14\\text{cm}$:',
+    svg: svgMidsegment('14cm'),
+    opts: [
+      'Đoạn $MN$ nối trung điểm ba cạnh của tam giác và $MN = 7\\text{cm}$.',
+      '$MN$ là đường trung bình của $\\triangle ABC$ (nối trung điểm hai cạnh) và $MN = 7\\text{cm}$.',
+      '$MN$ là đường trung bình của $\\triangle ABC$ và $MN = 28\\text{cm}$.',
+      '$MN$ là đường trung tuyến của $\\triangle ABC$ và $MN = 7\\text{cm}$.'
+    ],
+    ans: 1,
+    hint: 'Nhắc lại bài học từ Câu 18 đề cương: Đường trung bình nối trung điểm HAI cạnh (không phải ba cạnh!), và có độ dài bằng NỬA cạnh thứ ba.',
+    explain: [
+      '<strong>Bước 1:</strong> $M, N$ là trung điểm của HAI cạnh $AB, AC$ nên $MN$ là đường trung bình của $\\triangle ABC$. (Loại A vì ghi "ba cạnh", loại D vì ghi "đường trung tuyến").',
+      '<strong>Bước 2:</strong> Theo tính chất đường trung bình: $MN = \\frac{1}{2}BC = \\frac{1}{2} \\cdot 14 = 7\\text{cm}$. Vậy đáp án <strong>B</strong> đúng hoàn toàn!'
+    ]
+  },
+  {
+    num: 19, tag: 'Đường phân giác',
+    q: 'Cho $\\triangle ABC$, phân giác $AD$ ($D \\in BC$), biết $AB = 8\\text{cm},\\, AC = 12\\text{cm},\\, BD = 4\\text{cm}$. Độ dài đoạn thẳng $CD$ bằng:',
+    svg: svgBisector('8cm', '12cm', '4cm', 'CD = ?'),
+    opts: ['$6\\text{cm}$', '$10\\text{cm}$', '$24\\text{cm}$', '$\\frac{8}{3}\\text{cm}$'],
+    ans: 0,
+    hint: 'Áp dụng tính chất đường phân giác: $\\frac{BD}{CD} = \\frac{AB}{AC}$. Thay số và nhân chéo tìm $CD$.',
+    explain: [
+      '<strong>Bước 1:</strong> Vì $AD$ là phân giác của $\\triangle ABC$ nên $\\frac{BD}{CD} = \\frac{AB}{AC}$.',
+      '<strong>Bước 2 (Thay số):</strong> $\\frac{4}{CD} = \\frac{8}{12}$.',
+      '<strong>Bước 3 (Tính $CD$):</strong> $CD = \\frac{4 \\cdot 12}{8} = \\frac{48}{8} = 6\\text{cm}$.'
+    ]
+  },
+  {
+    num: 20, tag: 'Đọc bảng thống kê',
+    q: 'Bảng thống kê số học sinh đăng ký CLB Âm nhạc: Guitar ($35$), Piano ($50$), Thanh nhạc ($45$), Nhảy hiện đại ($20$). Câu lạc bộ nào có số học sinh đăng ký <strong>ÍT NHẤT</strong>?',
+    opts: ['Guitar', 'Piano', 'Thanh nhạc', 'Nhảy hiện đại'],
+    ans: 3,
+    hint: 'Đọc thật kỹ chữ in đậm ở câu hỏi: đề hỏi <strong>ÍT NHẤT</strong> (số nhỏ nhất), chứ không phải nhiều nhất!',
+    explain: [
+      'So sánh các số liệu: $20 < 35 < 45 < 50$.',
+      'Số nhỏ nhất là $20$, ứng với câu lạc bộ <strong>Nhảy hiện đại</strong>.'
+    ]
+  },
+  {
+    num: 21, tag: 'Bẫy Tỉ lệ gộp (Sửa bẫy!)',
+    q: 'Thống kê xếp loại học tập lớp 8A:<br><table class="data-table"><tr><th>Xếp loại</th><th>Tốt</th><th>Khá</th><th>Đạt</th><th>Chưa đạt</th></tr><tr><th>Số học sinh</th><td>12</td><td>18</td><td>8</td><td>2</td></tr></table>Số học sinh xếp loại <strong>từ khá trở lên</strong> chiếm bao nhiêu phần trăm?',
+    opts: ['$45\\%$', '$30\\%$', '$75\\%$', '$50\\%$'],
+    ans: 2,
+    hint: 'Bẫy Câu 21 đề cương! "Từ khá trở lên" = <strong>Tốt + Khá</strong>. Đừng quên cộng $12$ bạn Tốt vào cùng $18$ bạn Khá, rồi chia cho tổng cả lớp ($40$)!',
+    explain: [
+      '<strong>Bước 1 (Tổng cả lớp):</strong> $12 + 18 + 8 + 2 = 40$ (học sinh).',
+      '<strong>Bước 2 (Gộp "từ khá trở lên"):</strong> Gồm Tốt + Khá $= 12 + 18 = 30$ (học sinh).',
+      '<strong>Bước 3 (Tính %):</strong> $\\frac{30}{40} \\times 100\\% = 0{,}75 \\times 100\\% = 75\\%$. (Nếu ra $45\\%$ là bị quên cộng $12$ bạn Tốt đó nha!).'
+    ]
+  },
+  {
+    num: 22, tag: 'Đọc bảng nhiệt độ',
+    q: 'Quan sát biểu đồ/bảng nhiệt độ trung bình 12 tháng trong năm (giống Câu 22 đề cương). Hỏi có bao nhiêu tháng có nhiệt độ trung bình <strong>từ $20^\\circ\\text{C}$ trở lên</strong>?',
+    svg: svgTempChart(),
+    opts: ['$3$ tháng', '$4$ tháng', '$5$ tháng', '$6$ tháng'],
+    ans: 2,
+    hint: 'Nhìn đường nét đứt màu vàng $20^\\circ\\text{C}$ trên biểu đồ: đếm tất cả các điểm chấm hồng nằm TRÊN hoặc ĐÚNG NGAY đường $20^\\circ\\text{C}$ ($\ge 20$).',
+    explain: [
+      'Các tháng có nhiệt độ từ $20^\\circ\\text{C}$ trở lên gồm:',
+      'Tháng 5 ($20^\\circ\\text{C}$), Tháng 6 ($30^\\circ\\text{C}$), Tháng 7 ($29^\\circ\\text{C}$), Tháng 8 ($27^\\circ\\text{C}$), Tháng 9 ($20^\\circ\\text{C}$).',
+      'Tổng cộng có <strong>$5$ tháng</strong> (chú ý tính cả Tháng 5 và Tháng 9 bằng đúng $20^\\circ\\text{C}$).'
+    ]
+  }
+];
+
+let currentIdx = 0;
+let userAnswers = Array(ArenaQuestions.length).fill(null); // { chosen, correct }
+
+function updateProgressUI() {
+  const doneCount = userAnswers.filter(a => a !== null).length;
+  const correctCount = userAnswers.filter(a => a && a.correct).length;
+  document.getElementById('pearlCounter').textContent = `Long Châu: ${correctCount} / ${ArenaQuestions.length}`;
+  document.getElementById('arenaStatusText').textContent = `${doneCount}/${ArenaQuestions.length} câu đã làm (${correctCount} Long Châu)`;
+  document.getElementById('arenaProgressFill').style.width = `${(doneCount / ArenaQuestions.length) * 100}%`;
+}
+
+function renderQNav() {
+  const nav = document.getElementById('qNav');
+  nav.innerHTML = '';
+  ArenaQuestions.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-dot';
+    if (idx === currentIdx) btn.classList.add('current');
+    if (userAnswers[idx]) {
+      btn.classList.add(userAnswers[idx].correct ? 'done-ok' : 'done-err');
+    }
+    btn.textContent = q.num;
+    btn.onclick = () => {
+      currentIdx = idx;
+      renderArenaQuestion();
+    };
+    nav.appendChild(btn);
+  });
+}
+
+function renderArenaQuestion() {
+  renderQNav();
+  updateProgressUI();
+
+  const q = ArenaQuestions[currentIdx];
+  const state = userAnswers[currentIdx];
+  const card = document.getElementById('arenaCard');
+  card.innerHTML = '';
+
+  const header = document.createElement('div');
+  header.className = 'card-title';
+  header.innerHTML = `Thử thách ${q.num} / ${ArenaQuestions.length} <span class="badge">${q.tag}</span>`;
+  card.appendChild(header);
+
+  const qText = document.createElement('div');
+  qText.style.fontSize = '1.04rem';
+  setMathHTML(qText, q.q);
+  card.appendChild(qText);
+
+  if (q.svg) {
+    const svgBox = document.createElement('div');
+    svgBox.innerHTML = q.svg;
+    card.appendChild(svgBox);
+  }
+
+  // Hint button + Hint box
+  const hintToggleBtn = document.createElement('button');
+  hintToggleBtn.className = 'action-btn secondary';
+  hintToggleBtn.style.marginTop = '10px';
+  hintToggleBtn.textContent = 'Mở Gợi Ý & Lý Thuyết Cần Nhớ';
+  const hintBox = document.createElement('div');
+  hintBox.className = 'hint-box';
+  setMathHTML(hintBox, '<strong>Gợi ý Hộ Thần:</strong> ' + q.hint);
+  hintToggleBtn.onclick = () => {
+    hintBox.classList.toggle('show');
+    playTone(520, 0.08, 'sine');
+  };
+  card.appendChild(hintToggleBtn);
+  card.appendChild(hintBox);
+
+  // Options
+  const optGrid = document.createElement('div');
+  optGrid.className = 'options-grid';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (state) {
+      btn.disabled = true;
+      if (idx === q.ans) btn.classList.add('correct');
+      else if (idx === state.chosen && !state.correct) btn.classList.add('wrong');
+    }
+    const letSpan = document.createElement('span');
+    letSpan.className = 'opt-letter';
+    letSpan.textContent = letters[idx];
+    const txtSpan = document.createElement('span');
+    setMathHTML(txtSpan, opt);
+    btn.appendChild(letSpan);
+    btn.appendChild(txtSpan);
+    btn.onclick = () => selectOption(idx);
+    optGrid.appendChild(btn);
+  });
+  card.appendChild(optGrid);
+
+  // Explain Box
+  const explainBox = document.createElement('div');
+  explainBox.className = 'explain-box' + (state ? ' show' : '');
+  if (state) {
+    const resHead = document.createElement('div');
+    resHead.style.fontWeight = '800';
+    resHead.style.marginBottom = '8px';
+    resHead.style.color = state.correct ? '#86efac' : '#fca5a5';
+    resHead.textContent = state.correct
+      ? 'CHÍNH XÁC! Bảo Bảo đã thu thập thêm 1 Long Châu Tri Thức!'
+      : `CHƯA CHÍNH XÁC RỒI! Đáp án đúng là ${letters[q.ans]}. Con xem từng bước bên dưới nhé:`;
+    explainBox.appendChild(resHead);
+
+    const stepWrap = document.createElement('div');
+    stepWrap.className = 'step-list';
+    q.explain.forEach(line => {
+      const s = document.createElement('div');
+      s.className = 'step-item';
+      setMathHTML(s, line);
+      stepWrap.appendChild(s);
+    });
+    explainBox.appendChild(stepWrap);
+
+    const prov = document.createElement('div');
+    prov.className = 'proverb';
+    prov.textContent = Proverbs[currentIdx % Proverbs.length];
+    explainBox.appendChild(prov);
+  }
+  card.appendChild(explainBox);
+
+  // Bottom navigation
+  const navRow = document.createElement('div');
+  navRow.className = 'btn-row';
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'action-btn secondary';
+  prevBtn.textContent = '← Câu trước';
+  prevBtn.disabled = currentIdx === 0;
+  prevBtn.onclick = () => { currentIdx--; renderArenaQuestion(); };
+
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'action-btn';
+  nextBtn.textContent = currentIdx < ArenaQuestions.length - 1 ? 'Câu tiếp theo →' : 'Tổng kết Long Phụng ★';
+  nextBtn.onclick = () => {
+    if (currentIdx < ArenaQuestions.length - 1) {
+      currentIdx++;
+      renderArenaQuestion();
+    } else {
+      showSummaryModal();
+    }
+  };
+
+  navRow.appendChild(prevBtn);
+  navRow.appendChild(nextBtn);
+  card.appendChild(navRow);
+}
+
+function selectOption(chosenIdx) {
+  if (userAnswers[currentIdx] !== null) return;
+  const q = ArenaQuestions[currentIdx];
+  const isCorrect = chosenIdx === q.ans;
+  userAnswers[currentIdx] = { chosen: chosenIdx, correct: isCorrect };
+  if (isCorrect) playCorrectSound();
+  else playWrongSound();
+  renderArenaQuestion();
+  const doneCount = userAnswers.filter(a => a !== null).length;
+  if (doneCount === ArenaQuestions.length) {
+    setTimeout(playVictorySound, 350);
+  }
+}
+
+function showSummaryModal() {
+  const correctCount = userAnswers.filter(a => a && a.correct).length;
+  const doneCount = userAnswers.filter(a => a !== null).length;
+  const card = document.getElementById('arenaCard');
+  playVictorySound();
+  card.innerHTML = `
+    <div style="text-align:center; padding: 14px 8px;">
+      <h2 style="color: var(--gold); margin-top:0;">BẢNG VÀNG ĐẠI ĐIỆN LONG PHỤNG</h2>
+      <p style="font-size:1.1rem;">Bảo Bảo đã hoàn thành <strong>${doneCount}/22</strong> thử thách và thắp sáng <strong style="color:var(--cyan); font-size:1.3rem;">${correctCount} / 22</strong> Long Châu Tri Thức!</p>
+      <p style="color: var(--muted); max-width: 600px; margin: 10px auto;">
+        ${correctCount >= 19
+          ? 'Rồng Trí Tuệ và Phượng Hoàng Lửa chúc mừng Bảo Bảo! Con đã làm chủ phần lớn kiến thức đề cương rồi!'
+          : 'Con rất kiên trì! Hãy bấm vào những câu chấm màu đỏ ở thanh số phía trên để đọc lại hướng dẫn từng bước và ôn lại Bí Kíp Lý Thuyết nhé!'}
+      </p>
+      <p class="proverb" style="border:none;">"Học nhi thời tập chi, bất diệc duyệt hồ" – Học rồi thường xuyên ôn luyện, chẳng phải rất vui sao!</p>
+      <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="action-btn" onclick="currentIdx=0; renderArenaQuestion();">Xem lại các câu</button>
+        <button class="action-btn secondary" onclick="resetArena()">Thử thách lại từ đầu</button>
+      </div>
+    </div>
+  `;
+}
+
+function resetArena() {
+  userAnswers = Array(ArenaQuestions.length).fill(null);
+  currentIdx = 0;
+  renderArenaQuestion();
+}
+
+// =========================================================
+// 7. CHUYỂN TAB & KHỞI CHẠY
+// =========================================================
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  playTone(600, 0.07, 'sine');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Chuyển toán trong Tab 1 (tĩnh) qua setMathHTML để không bao giờ lộ $
+  document.querySelectorAll('#tab-theory .rule-box').forEach(box => {
+    setMathHTML(box, box.innerHTML);
+  });
+  renderFlashcards();
+  renderSolutions('all');
+  renderArenaQuestion();
+});
+</script>
+</body>
+</html>
