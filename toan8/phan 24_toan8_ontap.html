@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Đại Điện Vĩnh Cửu - Tổng Ôn Thi Cuối HK1 Toán 8 (Lê Bảo Bảo)</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+  startup: {
+    typeset: false,
+    pageReady: () => {
+      return MathJax.startup.defaultPageReady().then(() => {
+        window.mjReady = true;
+        refreshAllMath();
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="window.mjFailed=true"></script>
+<style>
+  :root {
+    --bg: #070b19;
+    --panel: #10172d;
+    --panel-2: #16203d;
+    --cyan: #22d3ee;
+    --gold: #fbbf24;
+    --pink: #f43f5e;
+    --green: #34d399;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: rgba(34, 211, 238, 0.25);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at top, #131f42 0%, var(--bg) 65%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 16px; }
+  .header-card {
+    background: linear-gradient(135deg, rgba(16,23,45,0.96), rgba(25,18,45,0.96));
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: 0 0 28px rgba(251, 191, 36, 0.16);
+    margin-bottom: 16px;
+  }
+  .guardians {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-block { text-align: center; flex: 1; min-width: 240px; }
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+  }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+  .motto {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(251, 191, 36, 0.1);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #fde68a;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-handbook {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #111827;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+  }
+  .btn-sound {
+    background: var(--panel-2);
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+  }
+  .btn-next {
+    background: linear-gradient(135deg, var(--cyan), #0284c7);
+    color: #06121f;
+  }
+  .btn-hint {
+    background: rgba(251, 191, 36, 0.14);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  .orb-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 7px;
+    margin-bottom: 16px;
+    background: var(--panel);
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  @media (max-width: 640px) { .orb-grid { grid-template-columns: repeat(5, 1fr); } }
+  .orb {
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background: #1e293b;
+    color: var(--muted);
+    border: 1px solid rgba(148,163,184,0.2);
+    transition: all 0.2s;
+  }
+  .orb.active { border-color: var(--cyan); color: #fff; box-shadow: 0 0 10px rgba(34,211,238,0.5); background: #0e7490; }
+  .orb.correct { background: rgba(16, 185, 129, 0.25); border-color: var(--green); color: var(--green); }
+  .orb.wrong { background: rgba(244, 63, 94, 0.22); border-color: var(--pink); color: #fda4af; }
+
+  .handbook-panel {
+    display: none;
+    background: var(--panel);
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .handbook-panel.open { display: block; }
+  .handbook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .hb-card {
+    background: var(--panel-2);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+  .hb-card h3 { margin: 0 0 6px; color: var(--gold); font-size: 1rem; }
+  .hb-card ul { margin: 0; padding-left: 18px; }
+  .hb-card li { margin-bottom: 4px; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: rgba(34,211,238,0.14);
+    color: var(--cyan);
+    border: 1px solid rgba(34,211,238,0.35);
+  }
+  .badge.twist {
+    background: rgba(244,63,94,0.15);
+    color: #fda4af;
+    border-color: rgba(244,63,94,0.4);
+  }
+  .q-text { font-size: 1.12rem; font-weight: 600; margin-bottom: 14px; color: #f8fafc; }
+  .svg-box {
+    display: flex;
+    justify-content: center;
+    margin: 12px 0 16px;
+    background: #0b1224;
+    border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1.5px solid rgba(148,163,184,0.25);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.16s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--cyan); background: #1c2a4d; }
+  .opt-btn.selected-correct { border-color: var(--green); background: rgba(16,185,129,0.2); color: #ecfdf5; }
+  .opt-btn.selected-wrong { border-color: var(--pink); background: rgba(244,63,94,0.2); color: #fff1f2; }
+  .opt-letter {
+    min-width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; color: var(--gold);
+  }
+  .box-hint, .box-explain {
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-top: 12px;
+    font-size: 0.96rem;
+  }
+  .box-hint {
+    background: rgba(251, 191, 36, 0.09);
+    border: 1px dashed var(--gold);
+    color: #fef3c7;
+    display: none;
+  }
+  .box-hint.show { display: block; }
+  .box-explain {
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid var(--cyan);
+    display: none;
+  }
+  .box-explain.show { display: block; }
+  .explain-status { font-weight: 800; font-size: 1.02rem; margin-bottom: 6px; }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .summary-screen {
+    display: none;
+    text-align: center;
+    padding: 24px 16px;
+  }
+  .summary-screen.show { display: block; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.88em; margin: 0 2px; }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px; line-height: 1.1; }
+  .frac .den { padding: 0 3px; line-height: 1.1; }
+  .stop-sign {
+    display: inline-block;
+    background: rgba(244,63,94,0.18);
+    color: #fda4af;
+    border: 1px solid var(--pink);
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- HEADER LONG PHỤNG -->
+  <div class="header-card">
+    <div class="guardians">
+      <!-- Hộ Thần Rồng Trí Tuệ SVG -->
+      <svg width="68" height="68" viewBox="0 0 80 80" aria-label="Rồng Trí Tuệ">
+        <defs>
+          <linearGradient id="dragonGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#22d3ee"/>
+            <stop offset="100%" stop-color="#fbbf24"/>
+          </linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="36" fill="#0b1730" stroke="#22d3ee" stroke-width="2"/>
+        <path d="M22 52 C18 36, 30 20, 48 22 C58 23, 62 32, 54 38 C46 42, 34 38, 36 48 C38 56, 52 58, 60 50" fill="none" stroke="url(#dragonGrad)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="49" cy="27" r="2.5" fill="#fbbf24"/>
+        <path d="M46 18 L52 12 M53 20 L60 16" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="30" cy="56" r="4" fill="#22d3ee"/>
+      </svg>
+
+      <div class="title-block">
+        <h1>ĐẠI ĐIỆN VĨNH CỬU: TỔNG ÔN THI HK1 TOÁN 8</h1>
+        <div class="subtitle">Chiến binh: <strong>Lê Bảo Bảo</strong> • Đề cương THCS Giáp Bát • Nhiệm vụ: Thu thập 20 Long Châu Tri Thức</div>
+      </div>
+
+      <!-- Phượng Hoàng Lửa Tối Thượng SVG -->
+      <svg width="68" height="68" viewBox="0 0 80 80" aria-label="Phượng Hoàng Lửa">
+        <defs>
+          <linearGradient id="phoenixGrad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f43f5e"/>
+            <stop offset="100%" stop-color="#fbbf24"/>
+          </linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="36" fill="#220d21" stroke="#f43f5e" stroke-width="2"/>
+        <path d="M18 52 Q28 24 46 26 Q58 28 62 18 Q56 38 44 42 Q54 48 60 60 Q42 52 30 58 Z" fill="url(#phoenixGrad)" opacity="0.92"/>
+        <circle cx="47" cy="28" r="2.2" fill="#fff"/>
+        <path d="M26 26 L18 18 M32 22 L28 13" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="motto">
+      📜 <strong>Lời dặn trước giờ G:</strong> <em>"Ngọc bất trác bất thành khí – Dục tốc tắc bất đạt"</em>. Bảo Bảo hãy mở <strong>Cẩm Nang Học Thuộc</strong> để đọc kỹ công thức, luôn <strong>Dừng 3 giây soi dấu âm</strong> trước khi chọn đáp án nhé!
+    </div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="stats-bar">
+      <div class="pill">🔮 Long Châu: <span id="scoreVal" style="color:var(--gold)">0</span> / 20</div>
+      <div class="pill">🔥 Chuỗi đúng: <span id="streakVal" style="color:var(--cyan)">0</span></div>
+      <div class="pill">📍 Câu hiện tại: <span id="curIdxVal">1</span> / 20</div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-handbook" onclick="toggleHandbook()">📖 Cẩm Nang Học Thuộc (Mở/Đóng)</button>
+      <button class="btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 Âm thanh: BẬT</button>
+    </div>
+  </div>
+
+  <!-- CẨM NANG HỌC THUỘC -->
+  <div class="handbook-panel" id="handbookPanel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 style="margin:0; color:var(--gold); font-size:1.15rem;">📘 CẨM NANG SINH TỒN – HỌC THUỘC LÒNG TRƯỚC KHI THI</h2>
+      <button class="btn btn-hint" onclick="toggleHandbook()">Thu gọn</button>
+    </div>
+    <div class="handbook-grid">
+      <div class="hb-card">
+        <h3>1. Bí kíp Đại số 8 &amp; 7 HĐT</h3>
+        <ul>
+          <li><strong>Phá ngoặc có dấu "−":</strong> Đổi dấu TẤT CẢ hạng tử bên trong.</li>
+          <li><strong>Cổng hải quan dấu "=":</strong> Chuyển vế bắt buộc ĐỔI DẤU.</li>
+          <li>$(A + B)^2 = A^2 + 2AB + B^2$</li>
+          <li>$(A - B)^2 = A^2 - 2AB + B^2$</li>
+          <li>$A^2 - B^2 = (A - B)(A + B)$</li>
+          <li>$A^3 - B^3 = (A - B)(A^2 + AB + B^2)$</li>
+          <li>$A^3 + B^3 = (A + B)(A^2 - AB + B^2)$</li>
+        </ul>
+      </div>
+      <div class="hb-card">
+        <h3>2. Nhân tử, Tìm x &amp; Cực trị</h3>
+        <ul>
+          <li><strong>4 bước phân tích nhân tử:</strong> (1) Nhân tử chung → (2) Dùng HĐT → (3) Nhóm 2-2 hoặc 3-1 → (4) Tách hạng tử.</li>
+          <li><strong>Tìm x:</strong> $A \cdot B = 0 \Leftrightarrow A = 0$ hoặc $B = 0$.</li>
+          <li><strong>Cẩn thận bẫy bình phương:</strong> $A^2 = m \ (m > 0)$ có <strong>2 trường hợp</strong>: $A = \sqrt{m}$ hoặc $A = -\sqrt{m}$.</li>
+          <li><strong>Ép tổng bình phương:</strong> $A^2 + B^2 = 0 \Leftrightarrow A = 0$ và $B = 0$.</li>
+          <li><strong>Cực trị:</strong> $(x - a)^2 + m \ge m$ (Nhỏ nhất bằng $m$).</li>
+        </ul>
+      </div>
+      <div class="hb-card">
+        <h3>3. Tứ giác đặc biệt &amp; Tam giác</h3>
+        <ul>
+          <li><strong>Hình chữ nhật:</strong> Tứ giác có 3 góc vuông. Thêm <em>1 đường chéo là phân giác</em> (hoặc 2 cạnh kề bằng nhau) $\Rightarrow$ <strong>Hình vuông</strong>.</li>
+          <li><strong>Hình thoi:</strong> 4 cạnh bằng nhau $\Rightarrow$ 2 đường chéo <strong>vuông góc</strong>.</li>
+          <li><strong>Đường trung bình:</strong> Nối 2 trung điểm $\Rightarrow$ song song và bằng $\frac{1}{2}$ cạnh đáy ($BC = 2 \cdot MN$).</li>
+          <li><strong>Trung tuyến cạnh huyền $\Delta$ vuông:</strong> $AM = \frac{1}{2} BC$.</li>
+        </ul>
+      </div>
+      <div class="hb-card">
+        <h3>4. Thalès, Phân giác &amp; Biểu đồ</h3>
+        <ul>
+          <li><strong>Thalès thuận:</strong> $MN \parallel BC \Rightarrow \frac{AM}{MB} = \frac{AN}{NC}$ hoặc $\frac{AM}{AB} = \frac{AN}{AC}$.</li>
+          <li><strong>Thalès đảo:</strong> Nếu $\frac{AM}{AB} = \frac{AN}{AC} \Rightarrow MN \parallel BC$.</li>
+          <li><strong>Phân giác $AD$:</strong> $\frac{DB}{DC} = \frac{AB}{AC}$ và $\frac{S_{\Delta ABD}}{S_{\Delta ACD}} = \frac{AB}{AC}$.</li>
+          <li><strong>Bẫy Biểu đồ:</strong> Đọc kỹ từ khóa gộp như <em>"từ Khá trở lên = Khá + Tốt"</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20 LONG CHÂU -->
+  <div class="orb-grid" id="orbGrid"></div>
+
+  <!-- KHUNG CÂU HỎI -->
+  <div class="card" id="quizCard">
+    <div class="q-meta">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span class="badge" id="qTopic">Chuyên đề</span>
+        <span class="badge twist" id="qTwistBadge" style="display:none;">⚡ Biến tấu tư duy nhẹ</span>
+      </div>
+      <span class="stop-sign">⏱️ Dừng 3 giây soi dấu!</span>
+    </div>
+
+    <div class="q-text" id="qText"></div>
+    <div class="svg-box" id="svgBox" style="display:none;"></div>
+    <div class="options" id="optionsBox"></div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-hint" onclick="toggleHint()">💡 Mở Gợi ý &amp; Lý thuyết cần nhớ</button>
+    </div>
+
+    <div class="box-hint" id="hintBox"></div>
+    <div class="box-explain" id="explainBox"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-sound" id="prevBtn" onclick="goStep(-1)">⬅ Câu trước</button>
+      <button class="btn btn-next" id="nextBtn" onclick="goStep(1)">Câu tiếp theo ➡</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH TỔNG KẾT -->
+  <div class="card summary-screen" id="summaryScreen">
+    <h2 style="color:var(--gold); font-size:1.6rem;">🏆 HOÀN THÀNH ĐẠI ĐIỆN VĨNH CỬU!</h2>
+    <p id="finalStats" style="font-size:1.15rem;"></p>
+    <p id="finalAdvice" style="color:#fde68a; max-width:680px; margin:12px auto;"></p>
+    <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn btn-next" onclick="reviewFromStart()">🔍 Xem lại các câu</button>
+      <button class="btn btn-handbook" onclick="restartQuiz()">🔄 Luyện lại lần 2 cho thuộc lòng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ======================== BỘ DỮ LIỆU 20 CÂU SÁT ĐỀ CƯƠNG GIÁP BÁT ========================
+const questions = [
+  {
+    id: 1,
+    topic: "Đại số • Cộng trừ đa thức",
+    twist: false,
+    text: "Cho hai đa thức $A = 3x^2 - 2xy + 5$ và $B = x^2 - 4xy + 2$. Kết quả của phép tính $A - B$ là:",
+    options: [
+      "$2x^2 + 2xy + 3$",
+      "$2x^2 - 6xy + 3$",
+      "$2x^2 - 6xy + 7$",
+      "$4x^2 + 2xy + 3$"
+    ],
+    correct: 0,
+    hint: "<strong>Bí kíp phá ngoặc:</strong> Đặt $A - B = (3x^2 - 2xy + 5) - (x^2 - 4xy + 2)$. Khi bỏ dấu ngoặc có dấu <strong>\"−\"</strong> đằng trước, phải ĐỔI DẤU tất cả hạng tử bên trong ngoặc: $-(-4xy)$ thành $+4xy$, $-(+2)$ thành $-2$.",
+    explain: "👍 Bảo Bảo làm rất cẩn thận! <br>Ta có: $A - B = 3x^2 - 2xy + 5 - x^2 + 4xy - 2 = (3x^2 - x^2) + (-2xy + 4xy) + (5 - 2) = 2x^2 + 2xy + 3$.<br><em>(Lỗi hay gặp: quên đổi dấu $-4xy$ thành $+4xy$ dẫn đến $-6xy$.)</em>"
+  },
+  {
+    id: 2,
+    topic: "Đại số • Hằng đẳng thức A² − B²",
+    twist: true,
+    text: "Áp dụng Hằng đẳng thức để tính nhanh giá trị biểu thức $103 \\cdot 97$, ta được kết quả nào sau đây?",
+    options: [
+      "$9999$",
+      "$9991$",
+      "$10009$",
+      "$9909$"
+    ],
+    correct: 1,
+    hint: "<strong>Gợi ý biến tấu nhẹ:</strong> Tách $103 = 100 + 3$ và $97 = 100 - 3$. Áp dụng HĐT số 3: $(A + B)(A - B) = A^2 - B^2$ với $A = 100$, $B = 3$.",
+    explain: "🔥 Tuyệt vời! Đây là chiêu biến tấu nhẹ từ HĐT $A^2 - B^2$:<br>$103 \\cdot 97 = (100 + 3)(100 - 3) = 100^2 - 3^2 = 10000 - 9 = 9991$."
+  },
+  {
+    id: 3,
+    topic: "Đại số • Hằng đẳng thức A³ − B³",
+    twist: false,
+    text: "Viết biểu thức $8x^3 - 1$ dưới dạng tích bằng hằng đẳng thức hiệu hai lập phương:",
+    options: [
+      "$(2x - 1)(4x^2 + 4x + 1)$",
+      "$(2x - 1)(4x^2 - 2x + 1)$",
+      "$(2x - 1)(4x^2 + 2x + 1)$",
+      "$(2x + 1)(4x^2 - 2x + 1)$"
+    ],
+    correct: 2,
+    hint: "<strong>Công thức cần thuộc:</strong> $8x^3 - 1 = (2x)^3 - 1^3$. Áp dụng $A^3 - B^3 = (A - B)(A^2 + AB + B^2)$ (chú ý trong ngoặc vuông không có số 2 ở $AB$, chỉ có $2x \\cdot 1 = 2x$).",
+    explain: "🎯 Chính xác! $8x^3 - 1 = (2x)^3 - 1^3 = (2x - 1)((2x)^2 + 2x \\cdot 1 + 1^2) = (2x - 1)(4x^2 + 2x + 1)$.<br><em>(Nhớ kỹ: ngoặc thứ hai là bình phương thiếu nên là $+2x$, không phải $+4x$!)</em>"
+  },
+  {
+    id: 4,
+    topic: "Đại số • Phân tích nhân tử (4 bước)",
+    twist: true,
+    text: "Phân tích đa thức $x^2 - 2xy + y^2 - 9$ thành nhân tử, ta được kết quả nào?",
+    options: [
+      "$(x - y - 9)(x - y + 9)$",
+      "$(x - y - 3)(x - y + 3)$",
+      "$(x + y - 3)(x + y + 3)$",
+      "$(x - y - 3)^2$"
+    ],
+    correct: 1,
+    hint: "<strong>Chiêu thức nhóm 3 − 1:</strong> Nhóm 3 hạng tử đầu $(x^2 - 2xy + y^2) - 9$. Ba hạng tử đầu chính là $(x - y)^2$, còn $9 = 3^2$. Sau đó dùng $A^2 - B^2$!",
+    explain: "👏 Chuẩn xác từng bước! <br>$x^2 - 2xy + y^2 - 9 = (x^2 - 2xy + y^2) - 3^2 = (x - y)^2 - 3^2 = (x - y - 3)(x - y + 3)$."
+  },
+  {
+    id: 5,
+    topic: "Đại số • Tìm x (Phương trình tích)",
+    twist: false,
+    text: "Tìm tất cả các giá trị của $x$ thỏa mãn $x(x - 5) + 2(x - 5) = 0$:",
+    options: [
+      "$x = 5$ hoặc $x = 2$",
+      "$x = -5$ hoặc $x = -2$",
+      "$x = 5$ hoặc $x = -2$",
+      "$x = 5$ hoặc $x = 0$"
+    ],
+    correct: 2,
+    hint: "<strong>2 bước Ninja:</strong> Bước 1 đặt nhân tử chung $(x - 5)$ ra ngoài: $(x - 5)(x + 2) = 0$. Bước 2 cho từng ngoặc bằng $0$. Qua <strong>Cổng hải quan dấu \"=\"</strong> nhớ ĐỔI DẤU!",
+    explain: "⚡ Rất tốt! $(x - 5)(x + 2) = 0 \\Rightarrow x - 5 = 0$ hoặc $x + 2 = 0$.<br>Chuyển vế đổi dấu ta được $x = 5$ hoặc $x = -2$."
+  },
+  {
+    id: 6,
+    topic: "Đại số • Rút gọn phân thức",
+    twist: false,
+    text: "Với điều kiện $x \\neq 0$ và $x \\neq -4$, kết quả rút gọn phân thức $\\frac{x^2 - 16}{x^2 + 4x}$ là:",
+    options: [
+      "$\\frac{x - 4}{x}$",
+      "$\\frac{x + 4}{x}$",
+      "$x - 4$",
+      "$\\frac{x - 16}{x}$"
+    ],
+    correct: 0,
+    hint: "<strong>Lý thuyết:</strong> Phân tích cả tử và mẫu thành nhân tử rồi mới gạch phần giống nhau!<br>Tử: $x^2 - 16 = x^2 - 4^2 = (x - 4)(x + 4)$.<br>Mẫu: $x^2 + 4x = x(x + 4)$.",
+    explain: "🌟 Quá chuẩn! $\\frac{x^2 - 16}{x^2 + 4x} = \\frac{(x - 4)(x + 4)}{x(x + 4)} = \\frac{x - 4}{x}$.<br><em>(Cẩn thận không được rút gọn $x^2$ với $x^2$ khi đang có phép cộng/trừ!)</em>"
+  },
+  {
+    id: 7,
+    topic: "Đại số • Tìm x dạng A² = m",
+    twist: true,
+    text: "Tìm $x$ biết $(x - 3)^2 = 16$:",
+    options: [
+      "$x = 7$",
+      "$x = 7$ hoặc $x = -7$",
+      "$x = 7$ hoặc $x = -1$",
+      "$x = 19$ hoặc $x = -13$"
+    ],
+    correct: 2,
+    hint: "<strong>Bẫy thiếu nghiệm:</strong> Có hai số bình phương lên bằng $16$, đó là $4$ và $-4$! Nên phải xét đủ 2 trường hợp: $x - 3 = 4$ hoặc $x - 3 = -4$.",
+    explain: "🛡️ Né bẫy thành công! <br>• Trường hợp 1: $x - 3 = 4 \\Rightarrow x = 4 + 3 = 7$.<br>• Trường hợp 2: $x - 3 = -4 \\Rightarrow x = -4 + 3 = -1$."
+  },
+  {
+    id: 8,
+    topic: "Nâng cao • Cực trị chi phí thực tế",
+    twist: true,
+    text: "Một máy in có chi phí vận hành (tính theo nghìn đồng) được cho bởi công thức $C = x^2 - 8x + 50$ ($x$ là số giờ chạy). Chi phí vận hành thấp nhất có thể đạt được là bao nhiêu nghìn đồng?",
+    options: [
+      "$50$ nghìn đồng",
+      "$34$ nghìn đồng",
+      "$4$ nghìn đồng",
+      "$42$ nghìn đồng"
+    ],
+    correct: 1,
+    hint: "<strong>Chiêu tách HĐT điểm 9:</strong> Ta cần tạo ra $(x - 4)^2 = x^2 - 8x + 16$. Hãy tách số $50 = 16 + 34$ nhé!",
+    explain: "💎 Xuất sắc! Ta biến đổi: $C = (x^2 - 8x + 16) + 34 = (x - 4)^2 + 34$.<br>Vì $(x - 4)^2 \\ge 0$ với mọi $x$, nên $C \\ge 34$. Chi phí thấp nhất là $34$ nghìn đồng (khi $x = 4$)."
+  },
+  {
+    id: 9,
+    topic: "Nâng cao • Domino Hằng đẳng thức",
+    twist: false,
+    text: "Rút gọn biểu thức Domino: $P = (x - 1)(x + 1)(x^2 + 1)(x^4 + 1) - x^8$, ta được kết quả là:",
+    options: [
+      "$1$",
+      "$2x^8 - 1$",
+      "$-1$",
+      "$-2$"
+    ],
+    correct: 2,
+    hint: "<strong>Hiệu ứng Domino:</strong> Bắt cặp từ trái sang phải bằng HĐT $(A-B)(A+B) = A^2 - B^2$:<br>$(x - 1)(x + 1) = x^2 - 1$, rồi nhân tiếp với $(x^2 + 1)$ ra $x^4 - 1$...",
+    explain: "🐉 Long Châu phát sáng! <br>$(x-1)(x+1) = x^2-1 \\Rightarrow (x^2-1)(x^2+1) = x^4-1 \\Rightarrow (x^4-1)(x^4+1) = x^8-1$.<br>Khi đó $P = (x^8 - 1) - x^8 = -1$."
+  },
+  {
+    id: 10,
+    topic: "Nâng cao • Ép tổng bình phương = 0",
+    twist: true,
+    text: "Tìm $x, y$ thỏa mãn $(2x - 6)^2 + (y + 2)^2 = 0$. Khi đó giá trị của tổng $x + y$ bằng:",
+    options: [
+      "$1$",
+      "$5$",
+      "$-1$",
+      "$4$"
+    ],
+    correct: 0,
+    hint: "<strong>Bí kíp $A^2 + B^2 = 0$:</strong> Hai số bình phương không âm cộng lại bằng $0$ thì từng số bên trong phải bằng $0$: $2x - 6 = 0$ và $y + 2 = 0$.",
+    explain: "🔥 Chính xác! Ta có $2x - 6 = 0 \\Rightarrow 2x = 6 \\Rightarrow x = 3$; và $y + 2 = 0 \\Rightarrow y = -2$.<br>Vậy $x + y = 3 + (-2) = 1$."
+  },
+  {
+    id: 11,
+    topic: "Thống kê • Biểu đồ đoạn thẳng",
+    twist: false,
+    text: "Quan sát biểu đồ đoạn thẳng ghi lại điểm kiểm tra Toán của Bảo Bảo qua 4 tuần ôn tập. Giai đoạn nào điểm số tăng nhanh nhất và tăng thêm bao nhiêu điểm?",
+    svg: `<svg width="360" height="195" viewBox="0 0 360 195">
+      <rect width="360" height="195" rx="10" fill="#0f172a"/>
+      <line x1="48" y1="20" x2="48" y2="155" stroke="#64748b" stroke-width="2"/>
+      <line x1="48" y1="155" x2="330" y2="155" stroke="#64748b" stroke-width="2"/>
+      <line x1="48" y1="115" x2="330" y2="115" stroke="#1e293b" stroke-dasharray="4"/>
+      <line x1="48" y1="75" x2="330" y2="75" stroke="#1e293b" stroke-dasharray="4"/>
+      <line x1="48" y1="35" x2="330" y2="35" stroke="#1e293b" stroke-dasharray="4"/>
+      <text x="18" y="158" fill="#94a3b8" font-size="11">0</text>
+      <text x="18" y="118" fill="#94a3b8" font-size="11">4</text>
+      <text x="18" y="78" fill="#94a3b8" font-size="11">6</text>
+      <text x="18" y="38" fill="#94a3b8" font-size="11">9</text>
+      <polyline points="85,100 160,75 235,68 310,42" fill="none" stroke="#22d3ee" stroke-width="3.5"/>
+      <circle cx="85" cy="100" r="5" fill="#fbbf24"/><text x="76" y="90" fill="#fbbf24" font-size="12" font-weight="bold">5</text>
+      <circle cx="160" cy="75" r="5" fill="#fbbf24"/><text x="152" y="65" fill="#fbbf24" font-size="12" font-weight="bold">6</text>
+      <circle cx="235" cy="68" r="5" fill="#fbbf24"/><text x="223" y="58" fill="#fbbf24" font-size="12" font-weight="bold">6,5</text>
+      <circle cx="310" cy="42" r="5" fill="#34d399"/><text x="298" y="32" fill="#34d399" font-size="12" font-weight="bold">8,5</text>
+      <text x="65" y="175" fill="#cbd5e1" font-size="11">Tuần 1</text>
+      <text x="140" y="175" fill="#cbd5e1" font-size="11">Tuần 2</text>
+      <text x="215" y="175" fill="#cbd5e1" font-size="11">Tuần 3</text>
+      <text x="290" y="175" fill="#cbd5e1" font-size="11">Tuần 4</text>
+    </svg>`,
+    options: [
+      "Tuần 1 sang Tuần 2, tăng 1 điểm",
+      "Tuần 2 sang Tuần 3, tăng 0,5 điểm",
+      "Tuần 3 sang Tuần 4, tăng 2 điểm",
+      "Tuần 3 sang Tuần 4, tăng 1,5 điểm"
+    ],
+    correct: 2,
+    hint: "<strong>Cách đọc biểu đồ:</strong> Tính hiệu số giữa hai tuần liên tiếp:<br>• Tuần 1 → 2: $6 - 5 = 1$<br>• Tuần 2 → 3: $6{,}5 - 6 = 0{,}5$<br>• Tuần 3 → 4: $8{,}5 - 6{,}5 = ?$",
+    explain: "📈 Chính xác! Đoạn thẳng từ Tuần 3 sang Tuần 4 dốc lên mạnh nhất, tăng thêm $8{,}5 - 6{,}5 = 2$ điểm."
+  },
+  {
+    id: 12,
+    topic: "Thống kê • Biểu đồ quạt tròn (Bẫy gộp)",
+    twist: true,
+    text: "Biểu đồ quạt tròn biểu diễn xếp loại học lực của $40$ học sinh lớp 8A. Hỏi số học sinh đạt từ <strong>Khá trở lên</strong> là bao nhiêu em?",
+    svg: `<svg width="340" height="175" viewBox="0 0 340 175">
+      <rect width="340" height="175" rx="10" fill="#0f172a"/>
+      <g transform="translate(95,88)">
+        <circle r="64" fill="#3b82f6"/>
+        <path d="M0,0 L0,-64 A64,64 0 0,1 64,0 Z" fill="#10b981"/>
+        <path d="M0,0 L64,0 A64,64 0 1,1 -52,37 Z" fill="#f59e0b"/>
+        <path d="M0,0 L-52,37 A64,64 0 0,1 -20,-60 Z" fill="#6366f1"/>
+        <path d="M0,0 L-20,-60 A64,64 0 0,1 0,-64 Z" fill="#f43f5e"/>
+        <circle r="18" fill="#0f172a"/>
+      </g>
+      <rect x="185" y="28" width="14" height="14" fill="#10b981" rx="3"/><text x="206" y="40" fill="#e2e8f0" font-size="12">Tốt: 25%</text>
+      <rect x="185" y="58" width="14" height="14" fill="#f59e0b" rx="3"/><text x="206" y="70" fill="#e2e8f0" font-size="12">Khá: 45%</text>
+      <rect x="185" y="88" width="14" height="14" fill="#6366f1" rx="3"/><text x="206" y="100" fill="#e2e8f0" font-size="12">Đạt: 25%</text>
+      <rect x="185" y="118" width="14" height="14" fill="#f43f5e" rx="3"/><text x="206" y="130" fill="#e2e8f0" font-size="12">Chưa đạt: 5%</text>
+    </svg>`,
+    options: [
+      "$18$ học sinh",
+      "$10$ học sinh",
+      "$28$ học sinh",
+      "$30$ học sinh"
+    ],
+    correct: 2,
+    hint: "<strong>Bẫy thống kê kinh điển:</strong> \"Từ Khá trở lên\" nghĩa là gồm cả <strong>Khá + Tốt</strong>! Hãy cộng $45\\% + 25\\%$ rồi nhân với $40$ học sinh.",
+    explain: "🛡️ Đọc đề siêu tỉnh táo! Tỉ lệ học sinh từ Khá trở lên là $45\\% + 25\\% = 70\\%$.<br>Số học sinh là: $40 \\cdot \\frac{70}{100} = 28$ học sinh."
+  },
+  {
+    id: 13,
+    topic: "Hình học • Trung tuyến tam giác vuông",
+    twist: true,
+    text: "Cho $\\Delta ABC$ vuông tại $A$ có $AB = 6\\text{ cm}, AC = 8\\text{ cm}$. Gọi $M$ là trung điểm của cạnh huyền $BC$. Độ dài đường trung tuyến $AM$ bằng:",
+    svg: `<svg width="310" height="165" viewBox="0 0 310 165">
+      <rect width="310" height="165" rx="10" fill="#0f172a"/>
+      <polygon points="55,135 55,35 245,135" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="2.5"/>
+      <rect x="55" y="121" width="14" height="14" fill="none" stroke="#fbbf24" stroke-width="2"/>
+      <line x1="55" y1="135" x2="150" y2="85" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="5"/>
+      <circle cx="150" cy="85" r="4" fill="#fbbf24"/>
+      <text x="38" y="144" fill="#fbbf24" font-size="14" font-weight="bold">A</text>
+      <text x="38" y="34" fill="#e2e8f0" font-size="14" font-weight="bold">B</text>
+      <text x="252" y="142" fill="#e2e8f0" font-size="14" font-weight="bold">C</text>
+      <text x="155" y="77" fill="#fbbf24" font-size="14" font-weight="bold">M</text>
+      <text x="20" y="90" fill="#34d399" font-size="12">6 cm</text>
+      <text x="135" y="152" fill="#34d399" font-size="12">8 cm</text>
+    </svg>`,
+    options: [
+      "$10\\text{ cm}$",
+      "$5\\text{ cm}$",
+      "$7\\text{ cm}$",
+      "$3{,}5\\text{ cm}$"
+    ],
+    correct: 1,
+    hint: "<strong>2 bước kết hợp:</strong><br>Bước 1: Dùng định lí Pythagore tính cạnh huyền $BC$: $BC^2 = AB^2 + AC^2 = 6^2 + 8^2 = 100 \\Rightarrow BC = 10\\text{ cm}$.<br>Bước 2: Đường trung tuyến ứng với cạnh huyền bằng <strong>một nửa</strong> cạnh huyền!",
+    explain: "📐 Rất bài bản! Ta có $BC = \\sqrt{6^2 + 8^2} = 10\\text{ cm}$.<br>Vì $AM$ là trung tuyến ứng với cạnh huyền $BC$ nên $AM = \\frac{1}{2} BC = \\frac{10}{2} = 5\\text{ cm}$."
+  },
+  {
+    id: 14,
+    topic: "Hình học • Đường trung bình tam giác",
+    twist: true,
+    text: "Cho $\\Delta ABC$, gọi $M$ và $N$ lần lượt là trung điểm của $AB$ và $AC$. Biết $MN = 5\\text{ cm}$ và cạnh đáy $BC = 3x - 2\\ (\\text{cm})$. Giá trị của $x$ bằng:",
+    svg: `<svg width="300" height="165" viewBox="0 0 300 165">
+      <rect width="300" height="165" rx="10" fill="#0f172a"/>
+      <polygon points="145,22 45,138 255,138" fill="rgba(251,191,36,0.07)" stroke="#22d3ee" stroke-width="2.5"/>
+      <line x1="95" y1="80" x2="200" y2="80" stroke="#fbbf24" stroke-width="2.5"/>
+      <text x="140" y="16" fill="#e2e8f0" font-size="14" font-weight="bold">A</text>
+      <text x="30" y="145" fill="#e2e8f0" font-size="14" font-weight="bold">B</text>
+      <text x="260" y="145" fill="#e2e8f0" font-size="14" font-weight="bold">C</text>
+      <text x="76" y="82" fill="#fbbf24" font-size="14" font-weight="bold">M</text>
+      <text x="206" y="82" fill="#fbbf24" font-size="14" font-weight="bold">N</text>
+      <text x="132" y="73" fill="#fbbf24" font-size="12">5 cm</text>
+      <text x="128" y="155" fill="#34d399" font-size="12">3x − 2</text>
+    </svg>`,
+    options: [
+      "$x = 3$",
+      "$x = 4$",
+      "$x = 6$",
+      "$x = 2$"
+    ],
+    correct: 1,
+    hint: "<strong>Bí kíp Đường trung bình:</strong> $MN$ là đường trung bình nên đáy $BC$ gấp đôi $MN$: $BC = 2 \\cdot MN = 2 \\cdot 5 = 10\\text{ cm}$. Từ đó giải $3x - 2 = 10$.",
+    explain: "✨ Tuyệt vời! Vì $BC = 2 \\cdot MN = 10\\text{ cm}$ nên $3x - 2 = 10 \\Rightarrow 3x = 12 \\Rightarrow x = 4$."
+  },
+  {
+    id: 15,
+    topic: "Hình học • Tứ giác đặc biệt (HCN → Hình vuông)",
+    twist: false,
+    text: "Cho $\\Delta ABC$ vuông tại $A$. Từ điểm $D$ trên cạnh $BC$, kẻ $DE \\perp AB$ ($E \\in AB$) và $DF \\perp AC$ ($F \\in AC$). Tứ giác $AEDF$ là hình chữ nhật. Để $AEDF$ trở thành <strong>Hình vuông</strong> thì cần thêm điều kiện nào?",
+    svg: `<svg width="300" height="165" viewBox="0 0 300 165">
+      <rect width="300" height="165" rx="10" fill="#0f172a"/>
+      <polygon points="55,140 55,25 250,140" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+      <rect x="55" y="74" width="66" height="66" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="2"/>
+      <line x1="55" y1="140" x2="121" y2="74" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4"/>
+      <text x="38" y="146" fill="#fbbf24" font-size="14" font-weight="bold">A</text>
+      <text x="38" y="26" fill="#e2e8f0" font-size="14" font-weight="bold">B</text>
+      <text x="255" y="145" fill="#e2e8f0" font-size="14" font-weight="bold">C</text>
+      <text x="38" y="78" fill="#fbbf24" font-size="14" font-weight="bold">E</text>
+      <text x="118" y="156" fill="#fbbf24" font-size="14" font-weight="bold">F</text>
+      <text x="126" y="72" fill="#f43f5e" font-size="14" font-weight="bold">D</text>
+    </svg>`,
+    options: [
+      "$D$ là trung điểm của $BC$",
+      "$AD$ là đường cao của $\\Delta ABC$",
+      "$AD$ là tia phân giác của $\\widehat{BAC}$",
+      "$AB = AC$"
+    ],
+    correct: 2,
+    hint: "<strong>Dấu hiệu nhận biết Hình vuông:</strong> Hình chữ nhật $AEDF$ có đường chéo là $AD$. Hình chữ nhật có <em>một đường chéo là tia phân giác của một góc</em> thì trở thành hình vuông!",
+    explain: "🏰 Mở khóa cổng Tứ giác! Hình chữ nhật $AEDF$ sẽ là Hình vuông khi $AD$ là tia phân giác của $\\widehat{EAF}$ (tức là $\\widehat{BAC}$)."
+  },
+  {
+    id: 16,
+    topic: "Hình học • Tứ giác đặc biệt (Hình thoi)",
+    twist: false,
+    text: "Một cánh cổng xếp bảo vệ có các mắt lưới tạo bởi tứ giác $ABCD$ có bốn cạnh bằng nhau $AB = BC = CD = DA = 20\\text{ cm}$. Khẳng định nào sau đây ĐÚNG về tứ giác $ABCD$?",
+    svg: `<svg width="280" height="150" viewBox="0 0 280 150">
+      <rect width="280" height="150" rx="10" fill="#0f172a"/>
+      <polygon points="140,20 225,75 140,130 55,75" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="2.5"/>
+      <line x1="140" y1="20" x2="140" y2="130" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4"/>
+      <line x1="55" y1="75" x2="225" y2="75" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4"/>
+      <rect x="140" y="65" width="10" height="10" fill="none" stroke="#f43f5e" stroke-width="1.8"/>
+      <text x="135" y="14" fill="#e2e8f0" font-size="13" font-weight="bold">A</text>
+      <text x="232" y="79" fill="#e2e8f0" font-size="13" font-weight="bold">B</text>
+      <text x="135" y="145" fill="#e2e8f0" font-size="13" font-weight="bold">C</text>
+      <text x="38" y="79" fill="#e2e8f0" font-size="13" font-weight="bold">D</text>
+    </svg>`,
+    options: [
+      "$ABCD$ là hình chữ nhật nên $AC = BD$",
+      "$ABCD$ là hình thoi nên hai đường chéo $AC$ và $BD$ vuông góc với nhau",
+      "$ABCD$ là hình vuông nên các góc đều bằng $90^\\circ$",
+      "$ABCD$ chỉ là hình bình hành, hai đường chéo không vuông góc"
+    ],
+    correct: 1,
+    hint: "<strong>Lý thuyết:</strong> Tứ giác có 4 cạnh bằng nhau là <strong>Hình thoi</strong>. Tính chất đặc trưng của hình thoi là hai đường chéo vuông góc với nhau tại trung điểm của mỗi đường.",
+    explain: "💎 Chuẩn xác! Vì $AB = BC = CD = DA$ nên $ABCD$ là hình thoi, suy ra $AC \\perp BD$."
+  },
+  {
+    id: 17,
+    topic: "Hình học • Định lí Thalès thuận",
+    twist: false,
+    text: "Cho $\\Delta ABC$ có $MN \\parallel BC$ ($M \\in AB, N \\in AC$). Biết $AM = 4\\text{ cm}, MB = 6\\text{ cm}, AN = 6\\text{ cm}$. Độ dài đoạn thẳng $NC$ bằng:",
+    svg: `<svg width="300" height="165" viewBox="0 0 300 165">
+      <rect width="300" height="165" rx="10" fill="#0f172a"/>
+      <polygon points="145,20 45,142 255,142" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+      <line x1="105" y1="69" x2="189" y2="69" stroke="#fbbf24" stroke-width="2.5"/>
+      <text x="140" y="15" fill="#e2e8f0" font-size="13" font-weight="bold">A</text>
+      <text x="30" y="148" fill="#e2e8f0" font-size="13" font-weight="bold">B</text>
+      <text x="260" y="148" fill="#e2e8f0" font-size="13" font-weight="bold">C</text>
+      <text x="87" y="72" fill="#fbbf24" font-size="13" font-weight="bold">M</text>
+      <text x="195" y="72" fill="#fbbf24" font-size="13" font-weight="bold">N</text>
+      <text x="108" y="45" fill="#34d399" font-size="12">4</text>
+      <text x="62" y="112" fill="#34d399" font-size="12">6</text>
+      <text x="172" y="45" fill="#34d399" font-size="12">6</text>
+      <text x="225" y="112" fill="#f43f5e" font-size="12">NC = ?</text>
+    </svg>`,
+    options: [
+      "$4\\text{ cm}$",
+      "$8\\text{ cm}$",
+      "$9\\text{ cm}$",
+      "$15\\text{ cm}$"
+    ],
+    correct: 2,
+    hint: "<strong>Bí kíp nhân chéo tỉ lệ thức:</strong> Vì $MN \\parallel BC$ nên $\\frac{AM}{MB} = \\frac{AN}{NC}$, thay số: $\\frac{4}{6} = \\frac{6}{NC}$. Rồi nhân chéo: $4 \\cdot NC = 6 \\cdot 6 = 36$.",
+    explain: "⚔️ Rất chính xác! Áp dụng định lí Thalès thuận: $\\frac{4}{6} = \\frac{6}{NC} \\Rightarrow NC = \\frac{6 \\cdot 6}{4} = \\frac{36}{4} = 9\\text{ cm}$."
+  },
+  {
+    id: 18,
+    topic: "Hình học • Định lí Thalès đảo",
+    twist: true,
+    text: "Cho $\\Delta ABC$ có $AB = 10\\text{ cm}, AC = 15\\text{ cm}$. Lấy điểm $M \\in AB$ sao cho $AM = 4\\text{ cm}$ và điểm $N \\in AC$ sao cho $AN = 6\\text{ cm}$. Khẳng định nào sau đây đúng?",
+    svg: `<svg width="300" height="165" viewBox="0 0 300 165">
+      <rect width="300" height="165" rx="10" fill="#0f172a"/>
+      <polygon points="145,20 45,142 255,142" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+      <line x1="105" y1="69" x2="189" y2="69" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="5"/>
+      <text x="140" y="15" fill="#e2e8f0" font-size="13" font-weight="bold">A</text>
+      <text x="30" y="148" fill="#e2e8f0" font-size="13" font-weight="bold">B</text>
+      <text x="260" y="148" fill="#e2e8f0" font-size="13" font-weight="bold">C</text>
+      <text x="87" y="72" fill="#fbbf24" font-size="13" font-weight="bold">M</text>
+      <text x="195" y="72" fill="#fbbf24" font-size="13" font-weight="bold">N</text>
+      <text x="90" y="45" fill="#fbbf24" font-size="11">AM=4 (AB=10)</text>
+      <text x="168" y="45" fill="#fbbf24" font-size="11">AN=6 (AC=15)</text>
+    </svg>`,
+    options: [
+      "$MN \\parallel BC$ vì $\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{2}{5}$",
+      "$MN$ không song song với $BC$ vì $\\frac{4}{10} \\neq \\frac{6}{15}$",
+      "$MN = \\frac{1}{2} BC$ vì $MN$ là đường trung bình",
+      "$MN \\perp AB$"
+    ],
+    correct: 0,
+    hint: "<strong>Kiểm tra tỉ số Thalès đảo:</strong> Rút gọn hai phân số $\\frac{AM}{AB} = \\frac{4}{10}$ và $\\frac{AN}{AC} = \\frac{6}{15}$ xem chúng có bằng nhau không!",
+    explain: "🎯 Quá chuẩn! Ta có $\\frac{AM}{AB} = \\frac{4}{10} = \\frac{2}{5}$ và $\\frac{AN}{AC} = \\frac{6}{15} = \\frac{2}{5}$. Vì $\\frac{AM}{AB} = \\frac{AN}{AC}$ nên $MN \\parallel BC$ theo định lí Thalès đảo."
+  },
+  {
+    id: 19,
+    topic: "Toán thực tế • Đo chiều cao Cây Thông Noel",
+    twist: false,
+    text: "Dịp Giáng Sinh, Bảo Bảo dùng một chiếc cọc $CD$ cao $1{,}5\\text{ m}$ cắm vuông góc với mặt đất và đo được bóng của cọc dài $DE = 2\\text{ m}$. Cùng lúc đó, bóng của Cây Thông Noel khổng lồ $AB$ dài $BE = 12\\text{ m}$. Hỏi Cây Thông Noel cao bao nhiêu mét?",
+    svg: `<svg width="360" height="175" viewBox="0 0 360 175">
+      <rect width="360" height="175" rx="10" fill="#0f172a"/>
+      <line x1="25" y1="145" x2="335" y2="145" stroke="#94a3b8" stroke-width="2"/>
+      <!-- Cây thông Noel -->
+      <polygon points="85,24 55,75 115,75" fill="#10b981"/>
+      <polygon points="85,55 48,108 122,108" fill="#059669"/>
+      <polygon points="85,82 40,132 130,132" fill="#047857"/>
+      <rect x="80" y="132" width="10" height="13" fill="#b45309"/>
+      <circle cx="85" cy="20" r="4.5" fill="#fbbf24"/>
+      <!-- Cọc CD -->
+      <line x1="255" y1="115" x2="255" y2="145" stroke="#fbbf24" stroke-width="3.5"/>
+      <!-- Tia nắng -->
+      <line x1="85" y1="24" x2="305" y2="145" stroke="#fde047" stroke-width="1.8" stroke-dasharray="5"/>
+      <text x="68" y="20" fill="#e2e8f0" font-size="12" font-weight="bold">A</text>
+      <text x="72" y="160" fill="#e2e8f0" font-size="12" font-weight="bold">B</text>
+      <text x="250" y="108" fill="#fbbf24" font-size="12" font-weight="bold">C</text>
+      <text x="250" y="160" fill="#fbbf24" font-size="12" font-weight="bold">D</text>
+      <text x="308" y="158" fill="#e2e8f0" font-size="12" font-weight="bold">E</text>
+      <text x="150" y="162" fill="#22d3ee" font-size="11">Bóng BE = 12 m</text>
+      <text x="264" y="133" fill="#34d399" font-size="11">1,5 m</text>
+      <text x="268" y="160" fill="#f43f5e" font-size="11">DE=2m</text>
+    </svg>`,
+    options: [
+      "$8\\text{ m}$",
+      "$9\\text{ m}$",
+      "$16\\text{ m}$",
+      "$10{,}5\\text{ m}$"
+    ],
+    correct: 1,
+    hint: "<strong>Hệ quả Thalès:</strong> Vì cây và cọc cùng vuông góc mặt đất nên $CD \\parallel AB$. Suy ra $\\frac{AB}{CD} = \\frac{BE}{DE}$, thay số: $\\frac{AB}{1{,}5} = \\frac{12}{2}$.",
+    explain: "🎄 Giáng Sinh rực rỡ! Vì $CD \\parallel AB$ nên $\\frac{AB}{1{,}5} = \\frac{12}{2} = 6 \\Rightarrow AB = 6 \\cdot 1{,}5 = 9\\text{ m}$."
+  },
+  {
+    id: 20,
+    topic: "Hình học • Phân giác & Tỉ số diện tích (Boss cuối)",
+    twist: true,
+    text: "Cho $\\Delta ABC$ có $AD$ là đường phân giác trong của $\\widehat{BAC}$ ($D \\in BC$). Biết $AB = 6\\text{ cm}$ và $AC = 9\\text{ cm}$. Tỉ số diện tích $\\frac{S_{\\Delta ABD}}{S_{\\Delta ACD}}$ bằng bao nhiêu?",
+    svg: `<svg width="310" height="165" viewBox="0 0 310 165">
+      <rect width="310" height="165" rx="10" fill="#0f172a"/>
+      <polygon points="120,24 45,138 255,138" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="2.5"/>
+      <line x1="120" y1="24" x2="129" y2="138" stroke="#fbbf24" stroke-width="2.5"/>
+      <line x1="120" y1="24" x2="120" y2="138" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3"/>
+      <text x="115" y="17" fill="#e2e8f0" font-size="13" font-weight="bold">A</text>
+      <text x="30" y="144" fill="#e2e8f0" font-size="13" font-weight="bold">B</text>
+      <text x="260" y="144" fill="#e2e8f0" font-size="13" font-weight="bold">C</text>
+      <text x="132" y="154" fill="#fbbf24" font-size="13" font-weight="bold">D</text>
+      <text x="64" y="78" fill="#34d399" font-size="12">6 cm</text>
+      <text x="195" y="78" fill="#34d399" font-size="12">9 cm</text>
+    </svg>`,
+    options: [
+      "$\\frac{3}{2}$",
+      "$\\frac{4}{9}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{1}{2}$"
+    ],
+    correct: 2,
+    hint: "<strong>Bí kíp kết nối 2 kiến thức:</strong><br>1) Hai tam giác $\\Delta ABD$ và $\\Delta ACD$ có chung đường cao hạ từ $A$, nên $\\frac{S_{\\Delta ABD}}{S_{\\Delta ACD}} = \\frac{BD}{DC}$.<br>2) Theo tính chất đường phân giác $AD$: $\\frac{BD}{DC} = \\frac{AB}{AC}$.",
+    explain: "👑 CHÚC MỪNG BẢO BẢO ĐÃ HẠ GỤC BOSS CUỐI!<br>Ta có $\\frac{S_{\\Delta ABD}}{S_{\\Delta ACD}} = \\frac{BD}{DC} = \\frac{AB}{AC} = \\frac{6}{9} = \\frac{2}{3}$."
+  }
+];
+
+// ======================== BỘ RENDER TOÁN AN TOÀN 100% OFFLINE ========================
+function parseLatexFragment(tex) {
+  let s = tex.trim();
+  // Xử lý \text{...}
+  s = s.replace(/\\text\{([^{}]*)\}/g, '$1');
+  // Xử lý \widehat{...}
+  s = s.replace(/\\widehat\{([^{}]*)\}/g, '∠$1');
+  // Xử lý \sqrt{...}
+  s = s.replace(/\\sqrt\{([^{}]*)\}/g, '√($1)');
+  // Xử lý \frac{A}{B} hỗ trợ lồng ngoặc đơn giản
+  for (let pass = 0; pass < 3; pass++) {
+    s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,
+      '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+  }
+  // Ký hiệu toán học
+  s = s
+    .replace(/\\Delta/g, 'Δ')
+    .replace(/\\perp/g, '⊥')
+    .replace(/\\parallel/g, '∥')
+    .replace(/\\cdot/g, '·')
+    .replace(/\\neq/g, '≠')
+    .replace(/\\ge/g, '≥')
+    .replace(/\\le/g, '≤')
+    .replace(/\\Rightarrow/g, '⇒')
+    .replace(/\\Leftrightarrow/g, '⇔')
+    .replace(/\\in/g, '∈')
+    .replace(/\\pm/g, '±')
+    .replace(/\\circ/g, '°')
+    .replace(/\\left/g, '')
+    .replace(/\\right/g, '')
+    .replace(/\\ /g, ' ')
+    .replace(/\\,/g, ' ');
+  // Số mũ & chỉ số
+  s = s.replace(/\^\{([^{}]*)\}/g, '<sup>$1</sup>');
+  s = s.replace(/\^([0-9a-zA-Z])/g, '<sup>$1</sup>');
+  s = s.replace(/_\{([^{}]*)\}/g, '<sub>$1</sub>');
+  s = s.replace(/_([0-9a-zA-Z])/g, '<sub>$1</sub>');
+  return s;
+}
+
+function parseMathOffline(htmlStr) {
+  return htmlStr.replace(/\$([^$]+)\$/g, (_, tex) => parseLatexFragment(tex));
+}
+
+function setMathHTML(el, rawHtml) {
+  el.dataset.rawMath = rawHtml;
+  if (window.mjReady && window.MathJax && typeof MathJax.typesetPromise === 'function') {
+    el.innerHTML = rawHtml;
+    MathJax.typesetPromise([el]).catch(() => {
+      el.innerHTML = parseMathOffline(rawHtml);
+    });
+  } else {
+    el.innerHTML = parseMathOffline(rawHtml);
+  }
+}
+
+function refreshAllMath() {
+  if (!window.mjReady || !window.MathJax) return;
+  const targets = document.querySelectorAll('[data-raw-math]');
+  targets.forEach(el => { el.innerHTML = el.dataset.rawMath; });
+  MathJax.typesetPromise(Array.from(targets)).catch(() => {});
+}
+
+// ======================== ÂM THANH WEB AUDIO API ========================
+let soundEnabled = true;
+let audioCtx = null;
+function playTone(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now); osc.stop(now + 0.38);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now); osc.stop(now + 0.28);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.start(now); osc.stop(now + 0.1);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 Âm thanh: BẬT' : '🔇 Âm thanh: TẮT';
+  if (soundEnabled) playTone('click');
+}
+
+function toggleHandbook() {
+  playTone('click');
+  const panel = document.getElementById('handbookPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) {
+    panel.querySelectorAll('li').forEach(li => {
+      if (!li.dataset.rawMath) setMathHTML(li, li.innerHTML);
+    });
+  }
+}
+
+// ======================== LOGIC GAME 20 LONG CHÂU ========================
+let currentIdx = 0;
+let streak = 0;
+const userAnswers = new Array(questions.length).fill(null);
+
+function renderOrbs() {
+  const grid = document.getElementById('orbGrid');
+  grid.innerHTML = '';
+  let score = 0;
+  questions.forEach((q, idx) => {
+    const div = document.createElement('div');
+    div.className = 'orb';
+    div.textContent = idx + 1;
+    if (idx === currentIdx) div.classList.add('active');
+    if (userAnswers[idx] !== null) {
+      if (userAnswers[idx] === q.correct) {
+        div.classList.add('correct');
+        score++;
+      } else {
+        div.classList.add('wrong');
+      }
+    }
+    div.onclick = () => {
+      playTone('click');
+      currentIdx = idx;
+      document.getElementById('summaryScreen').classList.remove('show');
+      document.getElementById('quizCard').style.display = 'block';
+      renderQuestion();
+    };
+    grid.appendChild(div);
+  });
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('streakVal').textContent = streak;
+  document.getElementById('curIdxVal').textContent = currentIdx + 1;
+}
+
+function renderQuestion() {
+  const q = questions[currentIdx];
+  document.getElementById('qTopic').textContent = q.topic;
+  document.getElementById('qTwistBadge').style.display = q.twist ? 'inline-block' : 'none';
+  setMathHTML(document.getElementById('qText'), `Câu ${q.id}: ${q.text}`);
+
+  const svgBox = document.getElementById('svgBox');
+  if (q.svg) {
+    svgBox.style.display = 'flex';
+    svgBox.innerHTML = q.svg;
+  } else {
+    svgBox.style.display = 'none';
+    svgBox.innerHTML = '';
+  }
+
+  const hintBox = document.getElementById('hintBox');
+  hintBox.classList.remove('show');
+  setMathHTML(hintBox, q.hint);
+
+  const optionsBox = document.getElementById('optionsBox');
+  optionsBox.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  const answered = userAnswers[currentIdx] !== null;
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (answered) {
+      btn.disabled = true;
+      if (i === q.correct) btn.classList.add('selected-correct');
+      else if (i === userAnswers[currentIdx]) btn.classList.add('selected-wrong');
+    }
+    const spanL = document.createElement('span');
+    spanL.className = 'opt-letter';
+    spanL.textContent = letters[i];
+    const spanT = document.createElement('span');
+    setMathHTML(spanT, opt);
+    btn.appendChild(spanL);
+    btn.appendChild(spanT);
+    btn.onclick = () => selectOption(i);
+    optionsBox.appendChild(btn);
+  });
+
+  const explainBox = document.getElementById('explainBox');
+  if (answered) {
+    showExplanation(userAnswers[currentIdx] === q.correct);
+  } else {
+    explainBox.classList.remove('show');
+  }
+
+  document.getElementById('prevBtn').disabled = currentIdx === 0;
+  document.getElementById('nextBtn').textContent = currentIdx === questions.length - 1 ? '🏁 Hoàn thành & Xem tổng kết' : 'Câu tiếp theo ➡';
+  renderOrbs();
+}
+
+function selectOption(choiceIdx) {
+  if (userAnswers[currentIdx] !== null) return;
+  const q = questions[currentIdx];
+  userAnswers[currentIdx] = choiceIdx;
+  const isCorrect = choiceIdx === q.correct;
+
+  if (isCorrect) {
+    streak++;
+    playTone('correct');
+  } else {
+    streak = 0;
+    playTone('wrong');
+  }
+  renderQuestion();
+}
+
+function showExplanation(isCorrect) {
+  const q = questions[currentIdx];
+  const explainBox = document.getElementById('explainBox');
+  const statusLine = isCorrect
+    ? `<div class="explain-status" style="color:var(--green)">✅ CHÍNH XÁC! Bảo Bảo đã thu thập thêm 1 Long Châu Tri Thức!</div>`
+    : `<div class="explain-status" style="color:#fda4af">💛 CỐ GẮNG RẤT TỐT! Con bị vướng nhẹ ở bước biến đổi hoặc dấu âm — hãy đọc kỹ bí kíp giải chuẩn dưới đây để lần sau không nhầm nhé:</div>`;
+  setMathHTML(explainBox, statusLine + q.explain);
+  explainBox.classList.add('show');
+}
+
+function toggleHint() {
+  playTone('click');
+  document.getElementById('hintBox').classList.toggle('show');
+}
+
+function goStep(delta) {
+  playTone('click');
+  if (delta === 1 && currentIdx === questions.length - 1) {
+    showSummary();
+    return;
+  }
+  const next = currentIdx + delta;
+  if (next >= 0 && next < questions.length) {
+    currentIdx = next;
+    renderQuestion();
+  }
+}
+
+function showSummary() {
+  document.getElementById('quizCard').style.display = 'none';
+  const screen = document.getElementById('summaryScreen');
+  screen.classList.add('show');
+  const totalCorrect = userAnswers.filter((ans, i) => ans === questions[i].correct).length;
+  const unanswered = userAnswers.filter(ans => ans === null).length;
+  document.getElementById('finalStats').innerHTML =
+    `Bảo Bảo đã thắp sáng <strong style="color:var(--gold); font-size:1.3rem;">${totalCorrect} / 20</strong> Long Châu Tri Thức!` +
+    (unanswered > 0 ? `<br><span style="color:#fda4af">(Còn ${unanswered} câu con chưa chọn đáp án)</span>` : '');
+  let msg = '';
+  if (totalCorrect >= 17) {
+    msg = 'Rồng Trí Tuệ và Phượng Hoàng Lửa vỗ cánh chúc mừng! Con đã nắm rất chắc đề cương Giáp Bát. Nhớ đọc lại Cẩm Nang mỗi tối để giữ phong độ nhé!';
+  } else if (totalCorrect >= 12) {
+    msg = 'Kiên trì là sức mạnh! Con đã vượt qua phần lớn thử thách, hãy bấm vào các viên Long Châu màu đỏ để xem lại những câu sai và nháp lại thật cẩn thận dấu âm nhé.';
+  } else {
+    msg = 'Không sao cả, "Ôn cố tri tân"! Con hãy mở lại bảng Cẩm Nang Học Thuộc ở trên, đọc thật kỹ từng công thức rồi làm lại vòng 2 để tăng số Long Châu nhé!';
+  }
+  document.getElementById('finalAdvice').textContent = msg;
+}
+
+function reviewFromStart() {
+  currentIdx = 0;
+  document.getElementById('summaryScreen').classList.remove('show');
+  document.getElementById('quizCard').style.display = 'block';
+  renderQuestion();
+}
+
+function restartQuiz() {
+  for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+  streak = 0;
+  currentIdx = 0;
+  document.getElementById('summaryScreen').classList.remove('show');
+  document.getElementById('quizCard').style.display = 'block';
+  renderQuestion();
+}
+
+// Khởi chạy
+renderQuestion();
+</script>
+</body>
+</html>
