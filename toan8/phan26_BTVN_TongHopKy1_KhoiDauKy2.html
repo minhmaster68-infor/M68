@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tháp Tinh Vân Kỳ II: Tổng Hợp Kỳ I & Khởi Đầu Kỳ II – Lê Bảo Bảo</title>
+  <script>
+    window.mathJaxReady = false;
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      startup: {
+        typeset: false,
+        ready: () => {
+          MathJax.startup.defaultReady();
+          window.mathJaxReady = true;
+          if (typeof window.onMathJaxReadyCallback === 'function') {
+            window.onMathJaxReadyCallback();
+          }
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-deep: #060916;
+      --bg-card: #0f172a;
+      --bg-panel: #16223f;
+      --cyan: #00f5d4;
+      --gold: #ffd166;
+      --pink: #ff4d8d;
+      --purple: #9d4edd;
+      --green: #38ef7d;
+      --red: #ff5c77;
+      --text: #eef4ff;
+      --muted: #a6b4d0;
+      --border: rgba(0, 245, 212, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #1d1442 0%, #09132b 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 18px 16px 64px; }
+
+    /* Hero Story Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.12), rgba(157, 78, 221, 0.18), rgba(255, 77, 141, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 0 30px rgba(0, 245, 212, 0.14);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .guardian-box { display: flex; align-items: center; gap: 14px; }
+    .guardian-svg {
+      width: 74px; height: 74px; flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.45));
+    }
+    .hero h1 {
+      margin: 0; font-size: 1.32rem;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .story-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: rgba(157, 78, 221, 0.14);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      font-size: 0.93rem;
+    }
+    .motto-strip {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--cyan);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Tabs */
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 15px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text); font-weight: 700; cursor: pointer;
+      transition: all 0.2s; font-size: 0.92rem;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--cyan), #00bbf9);
+      color: #06101f; border-color: transparent;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
+    }
+    .sound-btn {
+      padding: 8px 14px; border-radius: 10px;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      background: rgba(255, 209, 102, 0.12);
+      color: var(--gold); cursor: pointer; font-weight: 600;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .grid-cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .card.warn {
+      border-color: rgba(255, 77, 141, 0.55);
+      background: linear-gradient(160deg, rgba(255, 77, 141, 0.08), var(--bg-card) 45%);
+    }
+    .card.new-term {
+      border-color: rgba(157, 78, 221, 0.6);
+      background: linear-gradient(160deg, rgba(157, 78, 221, 0.1), var(--bg-card) 45%);
+    }
+    .card-title {
+      margin: 0 0 10px; font-size: 1.12rem; color: var(--cyan);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .card.warn .card-title { color: var(--pink); }
+    .card.new-term .card-title { color: #d8a7ff; }
+    .pill {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700;
+      background: rgba(0, 245, 212, 0.15); color: var(--cyan);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+    }
+    .pill.pink { background: rgba(255, 77, 141, 0.15); color: var(--pink); border-color: rgba(255, 77, 141, 0.4); }
+    .pill.gold { background: rgba(255, 209, 102, 0.15); color: var(--gold); border-color: rgba(255, 209, 102, 0.4); }
+
+    .rule-list { margin: 8px 0 0; padding-left: 20px; }
+    .rule-list li { margin-bottom: 9px; }
+    .svg-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 12px;
+    }
+    .svg-box {
+      background: #090f20; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 10px; text-align: center;
+    }
+    .svg-box svg { max-width: 100%; height: auto; }
+    .svg-caption { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), #ff758f);
+      color: #fff; border: none; padding: 12px 24px; border-radius: 12px;
+      font-size: 0.98rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 0 18px rgba(255, 77, 141, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    /* Quiz HUD */
+    .hud {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .hud-stats { display: flex; gap: 14px; flex-wrap: wrap; font-weight: 700; font-size: 0.94rem; }
+    .progress-wrap {
+      width: 100%; height: 10px; background: #090f20;
+      border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+      transition: width 0.3s ease;
+    }
+    .q-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .q-dot {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16); background: var(--bg-card);
+      color: var(--text); font-weight: 700; cursor: pointer; font-size: 0.88rem;
+    }
+    .q-dot.current { border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 209, 102, 0.45); }
+    .q-dot.correct { background: rgba(56, 239, 125, 0.22); border-color: var(--green); color: var(--green); }
+    .q-dot.wrong { background: rgba(255, 92, 119, 0.22); border-color: var(--red); color: var(--red); }
+
+    .quiz-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .q-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+    }
+    .q-stage {
+      font-size: 0.85rem; font-weight: 700; color: var(--cyan);
+      background: rgba(0, 245, 212, 0.12); padding: 4px 10px; border-radius: 999px;
+    }
+    .q-stage.term2 { color: #e2baff; background: rgba(157, 78, 221, 0.25); }
+    .q-text { font-size: 1.07rem; font-weight: 600; margin: 8px 0 14px; }
+    .q-svg {
+      background: #090f20; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 10px; margin-bottom: 14px; text-align: center;
+    }
+    .q-svg svg { max-width: 100%; height: auto; }
+
+    .options-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .opt-btn {
+      text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.18); background: var(--bg-panel);
+      color: var(--text); cursor: pointer; font-size: 0.98rem;
+      display: flex; align-items: center; gap: 10px; transition: all 0.18s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--cyan); background: rgba(0, 245, 212, 0.1); }
+    .opt-btn.selected-correct { background: rgba(56, 239, 125, 0.18); border-color: var(--green); color: #d9ffe8; }
+    .opt-btn.selected-wrong { background: rgba(255, 92, 119, 0.18); border-color: var(--red); color: #ffe0e6; }
+    .opt-btn.reveal-correct { border-color: var(--green); box-shadow: 0 0 10px rgba(56, 239, 125, 0.3); }
+    .opt-letter {
+      width: 28px; height: 28px; border-radius: 7px; background: rgba(255,255,255,0.08);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; flex-shrink: 0; color: var(--gold);
+    }
+
+    .hint-toggle {
+      background: rgba(0, 245, 212, 0.1); border: 1px dashed var(--cyan);
+      color: var(--cyan); padding: 8px 14px; border-radius: 10px;
+      cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    }
+    .hint-box {
+      display: none; margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(0, 245, 212, 0.08); border: 1px solid rgba(0, 245, 212, 0.3); font-size: 0.94rem;
+    }
+    .hint-box.open { display: block; }
+
+    .explain-box {
+      display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+      background: #0d1629; border-left: 5px solid var(--cyan); font-size: 0.96rem;
+    }
+    .explain-box.open { display: block; }
+    .explain-box.is-wrong { border-left-color: var(--pink); }
+    .explain-box.is-correct { border-left-color: var(--green); }
+
+    .q-actions {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-top: 16px;
+    }
+    .btn-sec {
+      padding: 9px 16px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2); background: var(--bg-panel);
+      color: var(--text); cursor: pointer; font-weight: 600;
+    }
+    .summary-card {
+      display: none; margin-top: 18px;
+      background: linear-gradient(145deg, rgba(0, 245, 212, 0.14), rgba(157, 78, 221, 0.18));
+      border: 2px solid var(--gold); border-radius: 18px; padding: 22px; text-align: center;
+    }
+    .summary-card.open { display: block; }
+
+    /* Offline Math Fallback */
+    .math-inline { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.04em; color: #fff; }
+    .math-frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; margin: 0 3px; font-size: 0.9em; line-height: 1.1;
+    }
+    .math-frac .num { border-bottom: 1px solid #eef4ff; padding: 0 3px 1px; }
+    .math-frac .den { padding: 1px 3px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-top">
+        <div class="guardian-box">
+          <svg class="guardian-svg" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00f5d4"/><stop offset="100%" stop-color="#9d4edd"/>
+              </linearGradient>
+              <linearGradient id="gPink" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff4d8d"/><stop offset="100%" stop-color="#ffd166"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="#0b132b" stroke="url(#gCyan)" stroke-width="2.5"/>
+            <polygon points="50,12 62,36 88,40 68,58 74,84 50,70 26,84 32,58 12,40 38,36" fill="none" stroke="url(#gPink)" stroke-width="2" opacity="0.85"/>
+            <path d="M25,65 C22,42 38,24 56,26 C46,34 45,42 50,50 C40,50 32,56 25,65 Z" fill="url(#gCyan)"/>
+            <path d="M75,35 C78,58 62,76 44,74 C54,66 55,58 50,50 C60,50 68,44 75,35 Z" fill="url(#gPink)"/>
+            <circle cx="50" cy="50" r="8" fill="#ffd166"/>
+          </svg>
+          <div>
+            <h1>THÁP TINH VÂN KỲ II: TỔNG HỢP KỲ I &amp; KHỞI ĐẦU KỲ II</h1>
+            <p class="hero-sub">Học sinh: <b>Lê Bảo Bảo</b> • Hộ Thần Rồng Trí Tuệ &amp; Phượng Hoàng Lửa • Toán 8 Kết Nối Tri Thức</p>
+          </div>
+        </div>
+        <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 Âm thanh: BẬT</button>
+      </div>
+      <div class="story-box">
+        🐉🔥 <b>Mạch truyện tiếp diễn:</b> Xin chúc mừng Bảo Bảo đã cùng Rồng Trí Tuệ và Phượng Hoàng Lửa vượt qua <i>Đại Điện Vĩnh Cửu (Kỳ thi Học kỳ I)</i>! Trước mắt con là cánh cổng <b>Tháp Tinh Vân Học Kỳ II</b>. Để mở khóa sức mạnh mới (<i>Phân thức đại số &amp; Tam giác đồng dạng</i>), con cần rèn lại 4 vũ khí Kỳ I, tiêu diệt các bẫy dấu âm cũ và thu thập đủ <b>20 Tinh Vân Châu</b>!
+      </div>
+      <div class="motto-strip">
+        <span>📜 <i>"Ôn cố tri tân – Dục tốc tắc bất đạt – Ngọc bất trác bất thành khí"</i></span>
+        <span>🎖️ Cấp bậc hiện tại: <b id="rankTitle" style="color:var(--gold)">Tập Sự Tinh Vân</b></span>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="top-bar">
+      <div class="tabs">
+        <button class="tab-btn active" id="btnTab1" onclick="switchTab('k1')">🛡️ 1. Tổng Hợp Kỳ I &amp; Vá Lỗi</button>
+        <button class="tab-btn" id="btnTab2" onclick="switchTab('k2')">🚀 2. Khởi Đầu Kỳ II (Phân Thức &amp; Đồng Dạng)</button>
+        <button class="tab-btn" id="btnTab3" onclick="switchTab('quiz')">⚔️ 3. Đấu Trường 20 Thử Thách</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: TỔNG HỢP KỲ I & 4 LỖI CẦN KHẮC PHỤC -->
+    <div class="section active" id="secK1">
+      <div class="grid-cards">
+        <div class="card warn math-content">
+          <h2 class="card-title">⚠️ Cảnh Báo 4 Bẫy Kỳ I Phải Diệt Tận Gốc Trước Khi Sang Kỳ II <span class="pill pink">Rất quan trọng</span></h2>
+          <ul class="rule-list">
+            <li><b>1. Bẫy Dấu Âm &amp; Phá Ngoặc:</b> Phía trước ngoặc là dấu "$-$" $\Rightarrow$ Đổi dấu <b>TẤT CẢ</b> số hạng bên trong: $-(A - B + C) = -A + B - C$. Sang Kỳ II làm <i>Trừ phân thức</i> rất hay dính bẫy này!</li>
+            <li><b>2. Bẫy Cổng Hải Quan Dấu Bằng:</b> Khi chuyển vế qua dấu "$=$" hoặc "$\neq$", bắt buộc phải <b>ĐỔI DẤU</b> ($x - 5 \neq 0 \Leftrightarrow x \neq 5$).</li>
+            <li><b>3. Bẫy Quên HĐT &amp; Nhân Tử:</b> Sang Kỳ II rút gọn phân thức bắt buộc phải phân tích được tử/mẫu thành nhân tử. <b>Cấm rút gọn số hạng khi đang có dấu $+$ hoặc $-$!</b></li>
+            <li><b>4. Bẫy Đọc Đề Nhanh Ẩu:</b> Luôn dừng $3$ giây soi dấu và gạch chân dữ kiện trước khi nhân chéo hay giải toán lời văn.</li>
+          </ul>
+        </div>
+
+        <div class="card math-content">
+          <h2 class="card-title">🛡️ Kho Vũ Khí Kỳ I Mang Sang Kỳ II <span class="pill gold">Nền tảng không thể quên</span></h2>
+          <ul class="rule-list">
+            <li><b>7 Hằng đẳng thức cốt lõi:</b> $(A \pm B)^2 = A^2 \pm 2AB + B^2$ &nbsp;|&nbsp; $A^2 - B^2 = (A - B)(A + B)$ &nbsp;|&nbsp; $A^3 \pm B^3 = (A \pm B)(A^2 \mp AB + B^2)$.</li>
+            <li><b>4 Bước Ninja Phân tích nhân tử:</b> ① Đặt nhân tử chung $\rightarrow$ ② Hằng đẳng thức $\rightarrow$ ③ Nhóm hạng tử (2–2, 3–1) $\rightarrow$ ④ Tách hạng tử.</li>
+            <li><b>Định lí Thalès &amp; Đường phân giác (cầu nối sang Tam giác đồng dạng):</b>
+              <br>• Nếu $MN \parallel BC$ ($M \in AB, N \in AC$) $\Rightarrow \frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$ và $\frac{AM}{MB} = \frac{AN}{NC}$.
+              <br>• Đường phân giác $AD$ của $\Delta ABC$ $\Rightarrow \frac{DB}{DC} = \frac{AB}{AC}$ (<i>Gần đi với Gần</i>).
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:18px;">
+        <button class="btn-primary" onclick="switchTab('k2')">🚀 Tiếp Tục: Xem Bí Kíp Khởi Đầu Học Kỳ II ➔</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: KIẾN THỨC KHỞI ĐẦU KỲ II -->
+    <div class="section" id="secK2">
+      <div class="grid-cards">
+        <div class="card new-term math-content">
+          <h2 class="card-title">🌌 Chương VI (Kỳ II): Phân Thức Đại Số – Bí Kíp Mở Màn <span class="pill">Chương mới</span></h2>
+          <ul class="rule-list">
+            <li><b>1. Phân thức đại số là gì?</b> Là biểu thức có dạng $\frac{A}{B}$, với $A, B$ là các đa thức và <b>$B$ khác đa thức $0$</b> ($A$ là tử thức, $B$ là mẫu thức). Mọi đa thức đều coi là phân thức có mẫu bằng $1$.</li>
+            <li><b>2. Luật Cấm Mẫu Bằng 0 (Điều kiện xác định – ĐKXĐ):</b>
+              <br>Phân thức $\frac{A}{B}$ xác định khi <b>$B \neq 0$</b>.
+              <br>• <i>Ví dụ 1:</i> $\frac{2x + 1}{x - 5}$ xác định khi $x - 5 \neq 0 \Leftrightarrow x \neq 5$.
+              <br>• <i>Ví dụ 2:</i> $\frac{x}{x^2 - 9}$ xác định khi $x^2 - 9 \neq 0 \Leftrightarrow (x - 3)(x + 3) \neq 0 \Leftrightarrow x \neq 3$ và $x \neq -3$.
+            </li>
+            <li><b>3. Hai phân thức bằng nhau (Chiêu Nhân Chéo):</b>
+              $$\frac{A}{B} = \frac{C}{D} \iff A \cdot D = B \cdot C$$
+            </li>
+            <li><b>4. Tính chất cơ bản &amp; Chiêu Đổi Dấu "Trừ Kép":</b>
+              <br>• Nhân (hoặc chia) cả tử và mẫu với cùng một đa thức khác $0$ thì được phân thức mới bằng phân thức đã cho.
+              <br>• <b>Chiêu Trừ Kép:</b> Đổi dấu <b>CẢ TỬ VÀ MẪU</b> thì phân thức không đổi: $\frac{A}{B} = \frac{-A}{-B}$. (Ví dụ: $\frac{x - 1}{2 - x} = \frac{1 - x}{x - 2}$).
+            </li>
+            <li><b>5. Rút gọn &amp; Quy đồng mẫu thức:</b> Luôn dùng 4 bước phân tích nhân tử cho tử và mẫu trước, rồi mới gạch bỏ nhân tử chung!</li>
+          </ul>
+        </div>
+
+        <div class="card math-content">
+          <h2 class="card-title">📐 Cầu Nối Hình Học Kỳ II (Chương IX): Từ Thalès Sang Tam Giác Đồng Dạng <span class="pill gold">Mở đầu Chương IX</span></h2>
+          <ul class="rule-list">
+            <li><b>Tam giác đồng dạng ($\Delta ABC \sim \Delta DEF$):</b> Giống như phóng to hoặc thu nhỏ một bức ảnh! Ba cặp góc tương ứng bằng nhau và ba cặp cạnh tương ứng tỉ lệ:
+              $$\frac{AB}{DE} = \frac{BC}{EF} = \frac{CA}{FD} = k \quad (\text{gọi là tỉ số đồng dạng})$$
+            </li>
+            <li><b>Cầu nối trực tiếp từ Thalès Kỳ I:</b> Nếu đường thẳng $MN \parallel BC$ ($M \in AB, N \in AC$) thì ta có ngay $\Delta AMN \sim \Delta ABC$! (Lưu ý: viết <b>đúng thứ tự đỉnh tương ứng</b>!).</li>
+          </ul>
+          <div class="svg-row">
+            <div class="svg-box">
+              <svg viewBox="0 0 280 155">
+                <polygon points="85,18 22,135 148,135" fill="rgba(0,245,212,0.08)" stroke="#00f5d4" stroke-width="2"/>
+                <polygon points="215,52 178,125 252,125" fill="rgba(255,77,141,0.1)" stroke="#ff4d8d" stroke-width="2"/>
+                <text x="80" y="13" fill="#00f5d4" font-size="12" font-weight="bold">A</text>
+                <text x="10" y="142" fill="#00f5d4" font-size="12" font-weight="bold">B</text>
+                <text x="152" y="142" fill="#00f5d4" font-size="12" font-weight="bold">C</text>
+                <text x="210" y="45" fill="#ff4d8d" font-size="12" font-weight="bold">D</text>
+                <text x="166" y="132" fill="#ff4d8d" font-size="12" font-weight="bold">E</text>
+                <text x="256" y="132" fill="#ff4d8d" font-size="12" font-weight="bold">F</text>
+                <text x="148" y="88" fill="#ffd166" font-size="18" font-weight="bold">~</text>
+              </svg>
+              <div class="svg-caption">$\Delta ABC \sim \Delta DEF$: Hình dạng giống hệt nhau, chỉ khác kích thước!</div>
+            </div>
+            <div class="svg-box">
+              <svg viewBox="0 0 260 155">
+                <polygon points="120,18 35,138 225,138" fill="none" stroke="#eef4ff" stroke-width="2"/>
+                <line x1="77.5" y1="78" x2="172.5" y2="78" stroke="#00f5d4" stroke-width="2.6"/>
+                <text x="115" y="13" fill="#ffd166" font-size="12" font-weight="bold">A</text>
+                <text x="22" y="144" fill="#eef4ff" font-size="12" font-weight="bold">B</text>
+                <text x="229" y="144" fill="#eef4ff" font-size="12" font-weight="bold">C</text>
+                <text x="60" y="79" fill="#00f5d4" font-size="12" font-weight="bold">M</text>
+                <text x="178" y="79" fill="#00f5d4" font-size="12" font-weight="bold">N</text>
+                <text x="118" y="72" fill="#00f5d4" font-size="11">//</text>
+                <text x="122" y="133" fill="#00f5d4" font-size="11">//</text>
+              </svg>
+              <div class="svg-caption">Khi $MN \parallel BC \Rightarrow \Delta AMN \sim \Delta ABC$ (đúng thứ tự đỉnh).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:18px;">
+        <button class="btn-primary" onclick="switchTab('quiz')">⚔️ Tiến Vào Đấu Trường 20 Thử Thách Ngay!</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: QUIZ 20 CÂU -->
+    <div class="section" id="secQuiz">
+      <div class="hud">
+        <div class="hud-stats">
+          <span>✨ Tinh Vân Châu: <span id="scoreText" style="color:var(--cyan)">0</span> / 20</span>
+          <span>🔥 Chuỗi đúng: <span id="streakText" style="color:var(--gold)">0</span></span>
+          <span>📝 Đã làm: <span id="doneText" style="color:var(--pink)">0</span> / 20</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-sec" style="padding:5px 10px; font-size:0.84rem;" onclick="switchTab('k1')">🛡️ Xem Kỳ I</button>
+          <button class="btn-sec" style="padding:5px 10px; font-size:0.84rem;" onclick="switchTab('k2')">🚀 Xem Kỳ II</button>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+
+      <div class="q-nav" id="qNav"></div>
+      <div class="quiz-card" id="quizCard"></div>
+
+      <div class="summary-card" id="summaryCard">
+        <h2 style="color:var(--gold); margin-top:0;">🏆 HOÀN THÀNH CHẶNG KHAI MỞ THÁP TINH VÂN KỲ II!</h2>
+        <p id="summaryMsg" style="font-size:1.08rem;"></p>
+        <p style="color:var(--cyan);"><i>"Dục tốc tắc bất đạt" – Bảo Bảo hãy đọc kỹ lời giải ở những câu còn nhầm và rèn thói quen soi dấu trước khi bước vào các bài mới Học kỳ II nhé!</i></p>
+        <button class="btn-primary" onclick="resetAllQuiz()">🔁 Chinh Phục Lại Từ Đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================== WEB AUDIO API ==================
+    let soundOn = true;
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(freq, dur, type = 'sine', delay = 0) {
+      if (!soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(0.13, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + dur);
+    }
+    function playCorrectSound() { playTone(523.25, 0.14, 'triangle', 0); playTone(659.25, 0.14, 'triangle', 0.1); playTone(783.99, 0.22, 'triangle', 0.2); }
+    function playWrongSound() { playTone(250, 0.16, 'sawtooth', 0); playTone(200, 0.22, 'sawtooth', 0.14); }
+    function playVictorySound() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.24, 'triangle', i * 0.12)); }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundToggle').textContent = soundOn ? '🔊 Âm thanh: BẬT' : '🔇 Âm thanh: TẮT';
+    }
+
+    // ================== CHỐNG LỖI CÔNG THỨC TOÁN ($...$) ==================
+    function parseMath(str) {
+      if (!str) return '';
+      return str.replace(/\$([^$]+)\$/g, function(_, expr) {
+        let html = expr
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\\Delta/g, 'Δ')
+          .replace(/\\sim/g, '∽')
+          .replace(/\\parallel/g, '∥')
+          .replace(/\\perp/g, '⊥')
+          .replace(/\\cdot/g, '·')
+          .replace(/\\times/g, '×')
+          .replace(/\\neq/g, '≠')
+          .replace(/\\pm/g, '±')
+          .replace(/\\mp/g, '∓')
+          .replace(/\\ge/g, '≥')
+          .replace(/\\le/g, '≤')
+          .replace(/\\Rightarrow/g, '⇒')
+          .replace(/\\iff/g, '⇔')
+          .replace(/\\Leftrightarrow/g, '⇔')
+          .replace(/\\in/g, '∈')
+          .replace(/\\circ/g, '°')
+          .replace(/\\quad/g, ' ')
+          .replace(/\\\{/g, '{').replace(/\\\}/g, '}')
+          .replace(/\\widehat\{([^{}]+)\}/g, '∠$1')
+          .replace(/\\text\{([^{}]+)\}/g, ' $1')
+          .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)')
+          .replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>')
+          .replace(/\^([0-9a-zA-Z])/g, '<sup>$1</sup>')
+          .replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>')
+          .replace(/_([0-9a-zA-Z])/g, '<sub>$1</sub>')
+          .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="math-frac"><span class="num">$1</span><span class="den">$2</span></span>')
+          .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="math-frac"><span class="num">$1</span><span class="den">$2</span></span>');
+        return '<span class="math-inline">' + html + '</span>';
+      });
+    }
+
+    function applyMath(container) {
+      if (!container) return;
+      if (window.mathJaxReady && window.MathJax && typeof MathJax.typesetPromise === 'function') {
+        MathJax.typesetPromise([container]).catch(() => {
+          container.innerHTML = parseMath(container.innerHTML);
+        });
+      } else {
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && node.nodeValue.includes('$')) textNodes.push(node);
+        }
+        textNodes.forEach(tn => {
+          const span = document.createElement('span');
+          span.innerHTML = parseMath(tn.nodeValue);
+          tn.parentNode.replaceChild(span, tn);
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.math-content').forEach(el => {
+        el.dataset.rawHtml = el.innerHTML;
+        applyMath(el);
+      });
+      renderNav();
+      renderQuestion();
+    });
+
+    window.onMathJaxReadyCallback = function () {
+      document.querySelectorAll('.math-content').forEach(el => {
+        if (el.dataset.rawHtml) el.innerHTML = el.dataset.rawHtml;
+        MathJax.typesetPromise([el]);
+      });
+      renderQuestion();
+    };
+
+    // ================== 20 CÂU HỎI (10 TỔNG HỢP KỲ I + 10 KHỞI ĐẦU KỲ II) ==================
+    const questions = [
+      // --- PHẦN 1: TỔNG HỢP KỲ I & DIỆT LỖI KINH ĐIỂN (1 - 10) ---
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • Diệt Lỗi Phá Ngoặc",
+        text: "Kết quả rút gọn của $(4x^2 - 3x + 2) - (2x^2 - 5x + 6)$ là:",
+        options: ["$2x^2 + 2x - 4$", "$2x^2 - 8x + 8$", "$2x^2 - 2x - 4$", "$6x^2 + 2x - 4$"],
+        correct: 0,
+        hint: "Dừng 3 giây soi dấu! Phá ngoặc có dấu <b>$-$</b> phía trước thì $-5x$ thành $+5x$, còn $+6$ thành $-6$.",
+        explain: "Rất cẩn thận! Ta có: $4x^2 - 3x + 2 - 2x^2 + 5x - 6 = (4x^2 - 2x^2) + (-3x + 5x) + (2 - 6) = 2x^2 + 2x - 4$. Giữ vững thói quen đổi dấu đủ mọi số hạng nhé!"
+      },
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • Cổng Hải Quan Dấu Bằng",
+        text: "Giá trị của $x$ thỏa mãn $5x - 7 = 2x + 8$ là:",
+        options: ["$x = \\frac{1}{3}$", "$x = 5$", "$x = \\frac{15}{7}$", "$x = -5$"],
+        correct: 1,
+        hint: "Đưa $2x$ sang vế trái thành $-2x$, đưa $-7$ sang vế phải thành $+7$ (Cổng hải quan dấu bằng!).",
+        explain: "Tuyệt vời! Chuyển vế đổi dấu: $5x - 2x = 8 + 7 \\Leftrightarrow 3x = 15 \\Leftrightarrow x = 5$."
+      },
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • HĐT Kết Hợp Dấu Trừ",
+        text: "Rút gọn biểu thức $(x + 3)^2 - (x - 1)(x + 1)$ ta được:",
+        options: ["$6x + 8$", "$6x + 10$", "$8$", "$-6x + 10$"],
+        correct: 1,
+        hint: "Khai triển $(x+3)^2 = x^2 + 6x + 9$, còn $(x-1)(x+1) = x^2 - 1$. Đặt $x^2 - 1$ trong ngoặc rồi mới trừ!",
+        explain: "Chính xác! $(x^2 + 6x + 9) - (x^2 - 1) = x^2 + 6x + 9 - x^2 + 1 = 6x + 10$. Nhớ bẫy $-(-1) = +1$ nha Bảo Bảo!"
+      },
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • Phân Tích Nhân Tử",
+        text: "Phân tích đa thức $3x^2 - 12$ thành nhân tử (kỹ năng chuẩn bị cho mẫu thức Kỳ II) ta được:",
+        options: ["$3(x^2 - 4)$", "$3(x - 4)(x + 4)$", "$3(x - 2)(x + 2)$", "$(3x - 2)(x + 2)$"],
+        correct: 2,
+        hint: "Bước 1: Đặt $3$ làm nhân tử chung $\\Rightarrow 3(x^2 - 4)$. Bước 2: Dùng HĐT $A^2 - B^2$ phân tích tiếp $x^2 - 4$!",
+        explain: "Chuẩn 4 bước Ninja! $3x^2 - 12 = 3(x^2 - 4) = 3(x - 2)(x + 2)$. Kỹ năng này sang Chương Phân thức dùng liên tục!"
+      },
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • HĐT Bình Phương",
+        text: "Đa thức $x^2 - 6x + 9$ viết dưới dạng bình phương của một hiệu là:",
+        options: ["$(x + 3)^2$", "$(x - 9)^2$", "$(x - 3)(x + 3)$", "$(x - 3)^2$"],
+        correct: 3,
+        hint: "Soi dấu hạng tử giữa: $-6x = -2 \\cdot x \\cdot 3$, và $9 = 3^2$.",
+        explain: "Đúng rồi! $x^2 - 2 \\cdot x \\cdot 3 + 3^2 = (x - 3)^2$."
+      },
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • Phương Trình Tích",
+        text: "Tất cả các giá trị của $x$ thỏa mãn $x^2 - 5x = 0$ là:",
+        options: ["$x = 5$", "$x = 0; x = -5$", "$x = 0; x = 5$", "$x = -5$"],
+        correct: 2,
+        hint: "Đừng chia hai vế cho $x$ kẻo mất nghiệm $x = 0$! Hãy đặt $x$ làm nhân tử chung.",
+        explain: "Rất tỉnh táo! $x(x - 5) = 0 \\Leftrightarrow x = 0$ hoặc $x - 5 = 0 \\Leftrightarrow x \\in \\{0; 5\\}$."
+      },
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • Tứ Giác Đặc Biệt",
+        text: "Một hình bình hành có hai đường chéo vuông góc với nhau thì hình bình hành đó là:",
+        options: ["Hình chữ nhật", "Hình thoi", "Hình thang cân", "Hình bình hành thường"],
+        correct: 1,
+        hint: "Nhớ dấu hiệu nhận biết: Đường chéo bằng nhau $\\rightarrow$ Hình chữ nhật; Đường chéo vuông góc $\\rightarrow$ ...",
+        explain: "Chính xác! Hình bình hành có hai đường chéo vuông góc là <b>Hình thoi</b>."
+      },
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • Định Lí Thalès",
+        text: "Cho $\\Delta ABC$, đường thẳng $MN \\parallel BC$ ($M \\in AB, N \\in AC$). Biết $AM = 4\\text{ cm}, MB = 2\\text{ cm}, AN = 6\\text{ cm}$. Độ dài $NC$ bằng:",
+        svg: `<svg viewBox="0 0 260 165">
+                <polygon points="120,20 35,145 225,145" fill="none" stroke="#eef4ff" stroke-width="2"/>
+                <line x1="63" y1="103" x2="190" y2="103" stroke="#00f5d4" stroke-width="2.5"/>
+                <text x="115" y="14" fill="#ffd166" font-size="13" font-weight="bold">A</text>
+                <text x="20" y="152" fill="#eef4ff" font-size="13" font-weight="bold">B</text>
+                <text x="230" y="152" fill="#eef4ff" font-size="13" font-weight="bold">C</text>
+                <text x="44" y="105" fill="#00f5d4" font-size="13" font-weight="bold">M</text>
+                <text x="196" y="105" fill="#00f5d4" font-size="13" font-weight="bold">N</text>
+                <text x="74" y="62" fill="#ffd166" font-size="12">4</text>
+                <text x="36" y="128" fill="#ffd166" font-size="12">2</text>
+                <text x="160" y="62" fill="#ff4d8d" font-size="12">6</text>
+                <text x="212" y="128" fill="#ff4d8d" font-size="12">?</text>
+              </svg>`,
+        options: ["$3\\text{ cm}$", "$4\\text{ cm}$", "$12\\text{ cm}$", "$2\\text{ cm}$"],
+        correct: 0,
+        hint: "Theo định lí Thalès: $\\frac{AM}{MB} = \\frac{AN}{NC} \\Rightarrow \\frac{4}{2} = \\frac{6}{NC}$.",
+        explain: "Chuẩn xác! $\\frac{4}{2} = \\frac{6}{NC} \\Rightarrow NC = \\frac{2 \\cdot 6}{4} = 3\\text{ cm}$."
+      },
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • Đường Phân Giác",
+        text: "Cho $\\Delta ABC$ có $AB = 8\\text{ cm}, AC = 12\\text{ cm}$, đường phân giác $AD$ ($D \\in BC$). Biết $BD = 4\\text{ cm}$, độ dài $DC$ là:",
+        svg: `<svg viewBox="0 0 260 165">
+                <polygon points="105,20 35,145 230,145" fill="none" stroke="#eef4ff" stroke-width="2"/>
+                <line x1="105" y1="20" x2="113" y2="145" stroke="#ffd166" stroke-width="2.4" stroke-dasharray="5,3"/>
+                <text x="100" y="14" fill="#ffd166" font-size="13" font-weight="bold">A</text>
+                <text x="20" y="152" fill="#eef4ff" font-size="13" font-weight="bold">B</text>
+                <text x="234" y="152" fill="#eef4ff" font-size="13" font-weight="bold">C</text>
+                <text x="108" y="162" fill="#ffd166" font-size="13" font-weight="bold">D</text>
+                <text x="52" y="75" fill="#00f5d4" font-size="12" font-weight="bold">8</text>
+                <text x="174" y="75" fill="#ff4d8d" font-size="12" font-weight="bold">12</text>
+                <text x="68" y="138" fill="#00f5d4" font-size="12" font-weight="bold">4</text>
+                <text x="165" y="138" fill="#ff4d8d" font-size="12" font-weight="bold">?</text>
+              </svg>`,
+        options: ["$6\\text{ cm}$", "$8\\text{ cm}$", "$2{,}6\\text{ cm}$", "$5\\text{ cm}$"],
+        correct: 0,
+        hint: "Quy tắc Gần đi với Gần: $\\frac{BD}{DC} = \\frac{AB}{AC} \\Rightarrow \\frac{4}{DC} = \\frac{8}{12}$.",
+        explain: "Xuất sắc! $\\frac{4}{DC} = \\frac{8}{12} \\Rightarrow DC = \\frac{4 \\cdot 12}{8} = 6\\text{ cm}$."
+      },
+      {
+        term2: false,
+        stage: "Tổng Hợp Kỳ I • Tư Duy Cực Trị",
+        text: "Giá trị nhỏ nhất của biểu thức $A = (x - 4)^2 + 7$ là:",
+        options: ["$4$", "$-4$", "$7$", "$23$"],
+        correct: 2,
+        hint: "Vì $(x - 4)^2 \\ge 0$ với mọi $x$, nên khi cộng thêm $7$ thì $A \\ge ...$",
+        explain: "Chính xác! $(x - 4)^2 \\ge 0 \\Rightarrow (x - 4)^2 + 7 \\ge 7$. Vậy giá trị nhỏ nhất là $7$ (khi $x = 4$)."
+      },
+
+      // --- PHẦN 2: KHỞI ĐẦU HỌC KỲ II (11 - 20) ---
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • Nhận Diện Phân Thức",
+        text: "Biểu thức nào sau đây <b>KHÔNG PHẢI</b> là phân thức đại số?",
+        options: ["$\\frac{x + 1}{x - 2}$", "$\\frac{2x^2 - 1}{3}$", "$\\frac{x + 5}{0}$", "$x^2 - 3x + 1$"],
+        correct: 2,
+        hint: "Nhớ định nghĩa: Phân thức có dạng $\\frac{A}{B}$ với $A, B$ là đa thức và <b>$B$ phải khác đa thức $0$</b>!",
+        explain: "Rất chính xác! Trong $\\frac{x + 5}{0}$, mẫu thức bằng $0$ nên vi phạm điều kiện mẫu khác đa thức $0$. Còn $x^2 - 3x + 1 = \\frac{x^2 - 3x + 1}{1}$ vẫn là một phân thức nhé!"
+      },
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • Luật Cấm Mẫu Bằng 0 (ĐKXĐ)",
+        text: "Điều kiện xác định của phân thức $\\frac{2x + 1}{x - 5}$ là:",
+        options: ["$x \\neq -5$", "$x \\neq 5$", "$x \\neq -\\frac{1}{2}$", "$x = 5$"],
+        correct: 1,
+        hint: "Cho mẫu thức khác $0$: $x - 5 \\neq 0$, rồi dùng Cổng hải quan dấu bằng (chuyển $-5$ sang phải đổi dấu).",
+        explain: "Chuẩn xác! Phân thức xác định khi mẫu thức $x - 5 \\neq 0 \\Leftrightarrow x \\neq 5$. (Nhớ: điều kiện xác định chỉ xét mẫu, không xét tử $2x + 1$!)."
+      },
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • ĐKXĐ Kết Hợp HĐT",
+        text: "Điều kiện xác định của phân thức $\\frac{x}{x^2 - 9}$ là:",
+        options: ["$x \\neq 3$", "$x \\neq 9$", "$x \\neq 3$ và $x \\neq -3$", "$x \\neq 0$"],
+        correct: 2,
+        hint: "Phân tích mẫu thành nhân tử: $x^2 - 9 = (x - 3)(x + 3) \\neq 0$. Cả hai ngoặc đều phải khác $0$!",
+        explain: "Rất vững kiến thức Kỳ I sang Kỳ II! $x^2 - 9 \\neq 0 \\Leftrightarrow (x - 3)(x + 3) \\neq 0 \\Leftrightarrow x \\neq 3$ và $x \\neq -3$."
+      },
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • Giá Trị Phân Thức",
+        text: "Giá trị của phân thức $P = \\frac{x + 2}{x - 1}$ tại $x = 3$ là:",
+        options: ["$\\frac{5}{2}$", "$\\frac{1}{2}$", "$5$", "$\\frac{5}{4}$"],
+        correct: 0,
+        hint: "Kiểm tra $x = 3$ thỏa mãn ĐKXĐ ($3 - 1 = 2 \\neq 0$), rồi thay $x = 3$ vào cả tử và mẫu.",
+        explain: "Chính xác! Tại $x = 3$ (khác $1$), ta có $P = \\frac{3 + 2}{3 - 1} = \\frac{5}{2}$."
+      },
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • Hai Phân Thức Bằng Nhau",
+        text: "Cho đẳng thức $\\frac{x}{2} = \\frac{x^2 + 3x}{A}$ (với $x \\neq 0$). Đa thức $A$ thích hợp là:",
+        options: ["$x + 3$", "$2x + 3$", "$2x + 6$", "$x^2 + 3$"],
+        correct: 2,
+        hint: "Từ $x$ thành $x^2 + 3x = x(x + 3)$, tử đã nhân thêm $(x + 3)$ thì mẫu $2$ cũng phải nhân thêm $(x + 3)$!",
+        explain: "Quá hay! Vì $x^2 + 3x = x(x + 3)$ nên tử đã nhân thêm $(x + 3)$. Vậy mẫu $A = 2(x + 3) = 2x + 6$. (Nếu dùng nhân chéo: $x \\cdot A = 2x(x + 3) \\Rightarrow A = 2x + 6$)."
+      },
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • Chiêu Đổi Dấu Trừ Kép",
+        text: "Phân thức nào sau đây bằng với phân thức $\\frac{x - 1}{2 - x}$?",
+        options: ["$\\frac{x - 1}{x - 2}$", "$\\frac{1 - x}{x - 2}$", "$\\frac{1 - x}{2 - x}$", "$\\frac{x + 1}{x - 2}$"],
+        correct: 1,
+        hint: "Chiêu Trừ Kép: Muốn đổi dấu mẫu $(2 - x)$ thành $(x - 2)$ thì cũng phải đổi dấu tử $(x - 1)$ thành $(1 - x)$!",
+        explain: "Tuyệt đỉnh! Đổi dấu cả tử và mẫu: $\\frac{x - 1}{2 - x} = \\frac{-(x - 1)}{-(2 - x)} = \\frac{1 - x}{x - 2}$."
+      },
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • Rút Gọn Phân Thức",
+        text: "Rút gọn phân thức $\\frac{x^2 - 4x + 4}{x^2 - 4}$ (với $x \\neq \\pm 2$) ta được:",
+        options: ["$\\frac{x - 2}{x + 2}$", "$\\frac{x + 2}{x - 2}$", "$\\frac{-4x + 4}{-4}$", "$\\frac{1}{x + 2}$"],
+        correct: 0,
+        hint: "Dùng HĐT phân tích tử thành $(x - 2)^2$ và mẫu thành $(x - 2)(x + 2)$, sau đó rút gọn nhân tử $(x - 2)$.",
+        explain: "Xuất sắc! Tử $= (x - 2)^2$, Mẫu $= (x - 2)(x + 2)$. Chia cả tử và mẫu cho $(x - 2)$ được $\\frac{x - 2}{x + 2}$."
+      },
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • Tìm Mẫu Thức Chung",
+        text: "Mẫu thức chung đơn giản nhất của hai phân thức $\\frac{1}{2x - 4}$ và $\\frac{3}{x^2 - 4}$ là:",
+        options: ["$(x - 2)(x + 2)$", "$2(x - 2)$", "$2(x - 2)(x + 2)$", "$2(x - 2)^2(x + 2)$"],
+        correct: 2,
+        hint: "Phân tích: $2x - 4 = 2(x - 2)$ và $x^2 - 4 = (x - 2)(x + 2)$. Lấy tích của nhân tử số và các nhân tử chữ chung-riêng với số mũ lớn nhất.",
+        explain: "Chuẩn luôn! $2x - 4 = 2(x - 2)$ và $x^2 - 4 = (x - 2)(x + 2)$, vậy $\\text{MTC} = 2(x - 2)(x + 2)$."
+      },
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • Tam Giác Đồng Dạng",
+        text: "Cho $\\Delta ABC \\sim \\Delta DEF$ theo tỉ số đồng dạng $k = 2$ (tức là $\\frac{AB}{DE} = 2$). Biết $DE = 5\\text{ cm}$, độ dài cạnh $AB$ là:",
+        svg: `<svg viewBox="0 0 280 145">
+                <polygon points="75,15 18,125 132,125" fill="rgba(0,245,212,0.08)" stroke="#00f5d4" stroke-width="2"/>
+                <polygon points="215,52 182,115 248,115" fill="rgba(255,77,141,0.1)" stroke="#ff4d8d" stroke-width="2"/>
+                <text x="70" y="12" fill="#00f5d4" font-size="12" font-weight="bold">A</text>
+                <text x="6" y="132" fill="#00f5d4" font-size="12" font-weight="bold">B</text>
+                <text x="136" y="132" fill="#00f5d4" font-size="12" font-weight="bold">C</text>
+                <text x="26" y="72" fill="#ffd166" font-size="12" font-weight="bold">?</text>
+                <text x="210" y="46" fill="#ff4d8d" font-size="12" font-weight="bold">D</text>
+                <text x="170" y="122" fill="#ff4d8d" font-size="12" font-weight="bold">E</text>
+                <text x="252" y="122" fill="#ff4d8d" font-size="12" font-weight="bold">F</text>
+                <text x="175" y="84" fill="#ffd166" font-size="11" font-weight="bold">5cm</text>
+              </svg>`,
+        options: ["$2{,}5\\text{ cm}$", "$7\\text{ cm}$", "$10\\text{ cm}$", "$5\\text{ cm}$"],
+        correct: 2,
+        hint: "Từ $\\frac{AB}{DE} = 2$ và $DE = 5$, hãy tính $AB = 2 \\cdot DE$.",
+        explain: "Rất tốt! $\\frac{AB}{5} = 2 \\Rightarrow AB = 2 \\cdot 5 = 10\\text{ cm}$."
+      },
+      {
+        term2: true,
+        stage: "Khởi Đầu Kỳ II • Từ Thalès Sang Đồng Dạng",
+        text: "Cho $\\Delta ABC$, lấy $M \\in AB, N \\in AC$ sao cho $MN \\parallel BC$. Khẳng định nào sau đây <b>ĐÚNG</b> (chú ý thứ tự đỉnh)?",
+        svg: `<svg viewBox="0 0 260 155">
+                <polygon points="120,18 35,138 225,138" fill="none" stroke="#eef4ff" stroke-width="2"/>
+                <line x1="77.5" y1="78" x2="172.5" y2="78" stroke="#00f5d4" stroke-width="2.5"/>
+                <text x="115" y="13" fill="#ffd166" font-size="12" font-weight="bold">A</text>
+                <text x="22" y="144" fill="#eef4ff" font-size="12" font-weight="bold">B</text>
+                <text x="229" y="144" fill="#eef4ff" font-size="12" font-weight="bold">C</text>
+                <text x="60" y="79" fill="#00f5d4" font-size="12" font-weight="bold">M</text>
+                <text x="178" y="79" fill="#00f5d4" font-size="12" font-weight="bold">N</text>
+              </svg>`,
+        options: ["$\\Delta AMN \\sim \\Delta ACB$", "$\\Delta AMN \\sim \\Delta ABC$", "$\\Delta AMN = \\Delta ABC$", "$\\Delta AMN$ không đồng dạng với $\\Delta ABC$"],
+        correct: 1,
+        hint: "Vì $MN \\parallel BC$ nên $\\widehat{M} = \\widehat{B}$ (đồng vị), $\\widehat{N} = \\widehat{C}$ (đồng vị), góc $A$ chung. Vậy $M$ ứng với $B$, $N$ ứng với $C$!",
+        explain: "Chúc mừng Bảo Bảo đã hoàn thành câu 20! Ghi đúng thứ tự đỉnh tương ứng là $A \\leftrightarrow A, M \\leftrightarrow B, N \\leftrightarrow C$, nên ta viết $\\Delta AMN \\sim \\Delta ABC$."
+      }
+    ];
+
+    // ================== RENDER & LOGIC ==================
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let streak = 0;
+
+    function switchTab(tab) {
+      document.getElementById('secK1').classList.toggle('active', tab === 'k1');
+      document.getElementById('secK2').classList.toggle('active', tab === 'k2');
+      document.getElementById('secQuiz').classList.toggle('active', tab === 'quiz');
+      document.getElementById('btnTab1').classList.toggle('active', tab === 'k1');
+      document.getElementById('btnTab2').classList.toggle('active', tab === 'k2');
+      document.getElementById('btnTab3').classList.toggle('active', tab === 'quiz');
+      if (tab === 'quiz') renderQuestion();
+    }
+
+    function updateRank(score) {
+      let rank = 'Tập Sự Tinh Vân';
+      if (score >= 18) rank = 'Đại Cao Thủ Long Phụng Kỳ II';
+      else if (score >= 13) rank = 'Hộ Vệ Rồng Phượng';
+      else if (score >= 7) rank = 'Chiến Binh Tinh Vân';
+      document.getElementById('rankTitle').textContent = rank;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('qNav');
+      nav.innerHTML = '';
+      questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'q-dot';
+        if (idx === currentIdx) btn.classList.add('current');
+        if (userAnswers[idx] !== null) {
+          btn.classList.add(userAnswers[idx] === q.correct ? 'correct' : 'wrong');
+        }
+        btn.textContent = idx + 1;
+        btn.onclick = () => { currentIdx = idx; renderNav(); renderQuestion(); };
+        nav.appendChild(btn);
+      });
+
+      const correctCount = userAnswers.filter((a, i) => a === questions[i].correct).length;
+      const doneCount = userAnswers.filter(a => a !== null).length;
+      document.getElementById('scoreText').textContent = correctCount;
+      document.getElementById('doneText').textContent = doneCount;
+      document.getElementById('streakText').textContent = streak;
+      document.getElementById('progressBar').style.width = `${(doneCount / questions.length) * 100}%`;
+      updateRank(correctCount);
+
+      const summary = document.getElementById('summaryCard');
+      if (doneCount === questions.length) {
+        summary.classList.add('open');
+        document.getElementById('summaryMsg').innerHTML =
+          `Bảo Bảo đã thu thập <b>${correctCount} / 20 Tinh Vân Châu</b> (${Math.round(correctCount * 5)}%)! ` +
+          (correctCount >= 16 ? "Con đã khởi động Học kỳ II cực kỳ ấn tượng!" : "Hãy đọc lại hộp giải thích ở những câu còn nhầm và làm lại thêm một lượt cho chắc tay nhé!");
+      } else {
+        summary.classList.remove('open');
+      }
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIdx];
+      const ans = userAnswers[currentIdx];
+      const card = document.getElementById('quizCard');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let cls = 'opt-btn';
+        if (ans !== null) {
+          if (idx === ans && ans === q.correct) cls += ' selected-correct';
+          else if (idx === ans && ans !== q.correct) cls += ' selected-wrong';
+          else if (idx === q.correct) cls += ' reveal-correct';
+        }
+        return `<button class="${cls}" ${ans !== null ? 'disabled' : ''} onclick="selectOption(${idx})">
+                  <span class="opt-letter">${letters[idx]}</span>
+                  <span>${opt}</span>
+                </button>`;
+      }).join('');
+
+      const svgHtml = q.svg ? `<div class="q-svg">${q.svg}</div>` : '';
+
+      let explainHtml = '';
+      if (ans !== null) {
+        const isCorrect = ans === q.correct;
+        explainHtml = `
+          <div class="explain-box open ${isCorrect ? 'is-correct' : 'is-wrong'}">
+            <div style="font-weight:700; margin-bottom:6px; color:${isCorrect ? 'var(--green)' : 'var(--pink)'};">
+              ${isCorrect ? '✅ CHÍNH XÁC! +1 Tinh Vân Châu' : '💡 CHƯA ĐÚNG RỒI – CÙNG THẦY SOI LẠI BƯỚC GIẢI NHÉ!'}
+            </div>
+            <div>${q.explain}</div>
+          </div>`;
+      }
+
+      card.innerHTML = `
+        <div class="q-meta">
+          <span class="q-stage ${q.term2 ? 'term2' : ''}">Câu ${currentIdx + 1}/20 • ${q.stage}</span>
+          <span style="color:var(--muted); font-size:0.86rem;">Dừng 3 giây soi dấu trước khi bấm!</span>
+        </div>
+        <div class="q-text">${q.text}</div>
+        ${svgHtml}
+        <div class="options-grid">${optionsHtml}</div>
+        <div>
+          <button class="hint-toggle" onclick="toggleHint()">💡 Xem Gợi Ý &amp; Bí Kíp Cần Nhớ</button>
+          <div class="hint-box" id="hintBox">${q.hint}</div>
+        </div>
+        ${explainHtml}
+        <div class="q-actions">
+          <div>
+            <button class="btn-sec" onclick="prevQ()" ${currentIdx === 0 ? 'disabled' : ''}>⬅ Câu trước</button>
+            ${ans !== null ? `<button class="btn-sec" onclick="retryCurrent()">🔄 Làm lại câu này</button>` : ''}
+          </div>
+          <button class="btn-primary" style="padding:9px 18px; font-size:0.95rem;" onclick="nextQ()">
+            ${currentIdx === questions.length - 1 ? '🏁 Xem Tổng Kết' : 'Câu tiếp theo ➔'}
+          </button>
+        </div>
+      `;
+      applyMath(card);
+    }
+
+    function selectOption(idx) {
+      if (userAnswers[currentIdx] !== null) return;
+      userAnswers[currentIdx] = idx;
+      if (idx === questions[currentIdx].correct) {
+        streak++;
+        playCorrectSound();
+      } else {
+        streak = 0;
+        playWrongSound();
+      }
+      if (userAnswers.filter(a => a !== null).length === questions.length) {
+        setTimeout(playVictorySound, 300);
+      }
+      renderNav();
+      renderQuestion();
+    }
+
+    function toggleHint() {
+      const box = document.getElementById('hintBox');
+      if (box) box.classList.toggle('open');
+    }
+    function retryCurrent() { userAnswers[currentIdx] = null; renderNav(); renderQuestion(); }
+    function prevQ() { if (currentIdx > 0) { currentIdx--; renderNav(); renderQuestion(); } }
+    function nextQ() {
+      if (currentIdx < questions.length - 1) { currentIdx++; renderNav(); renderQuestion(); }
+      else { document.getElementById('summaryCard').scrollIntoView({ behavior: 'smooth' }); }
+    }
+    function resetAllQuiz() {
+      userAnswers = new Array(questions.length).fill(null);
+      currentIdx = 0;
+      streak = 0;
+      renderNav();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
